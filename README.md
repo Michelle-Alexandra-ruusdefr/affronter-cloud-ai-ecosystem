@@ -442,6 +442,131 @@ Multiple Microsoft Copilots and Atlassian Rovo Agents work in parallel:
 
 ---
 
+## Repository-Struktur
+
+Gerüst des Affronter Cloud AI-Ecosystem: 16 Hauptordner mit 80 Unterordnern, jeder Ordner mit eigener `README.md`. Die Inhalte werden schrittweise gefüllt. Aussagen tragen die Status-Etiketten `[BELEGT]` · `[ANGABE]` · `[GEPLANT]` · `[OFFEN]`.
+
+> **Keine Secrets in diesem Repository.**
+
+```text
+affronter-cloud-ai-ecosystem/
+├── 00-governance/  README.md
+│   ├── principles/  README.md
+│   ├── naming-conventions/  README.md
+│   ├── decision-records/  README.md
+│   └── glossary/  README.md
+├── 01-vision-mars/  README.md
+│   ├── vision-statement/  README.md
+│   ├── mars-motifs/  README.md
+│   └── long-term-roadmap/  README.md
+├── 02-organization/  README.md
+│   ├── ai-development-digital-services/  README.md
+│   ├── mars-cosmetics-perfumes/  README.md
+│   └── naming-and-branding/  README.md
+├── 03-portfolio/  README.md
+│   ├── affronter-group-com/  README.md
+│   ├── kosmetik-welten-de/  README.md
+│   ├── unisex-parfuem-de/  README.md
+│   ├── cms-blogger-eu/  README.md
+│   ├── red-ecosystem-com/  README.md
+│   ├── affronter-gmbh-com/  README.md
+│   └── hitozon-com/  README.md
+├── 04-mcp-hub/  README.md
+│   ├── catalog-and-sources/  README.md
+│   ├── explorer-categories-tags/  README.md
+│   ├── health-reachability/  README.md
+│   ├── docker-source/  README.md
+│   ├── access-roles/  README.md
+│   ├── gateway/  README.md
+│   ├── editor/  README.md
+│   ├── deduplication/  README.md
+│   ├── marketplace-frontend/  README.md
+│   └── registry-copilot/  README.md
+├── 05-ai-agents/  README.md
+│   ├── team-and-roles/  README.md
+│   ├── role-prompts/  README.md
+│   ├── skills-suite/  README.md
+│   ├── handover-and-memory/  README.md
+│   └── changelog/  README.md
+├── 06-security/  README.md
+│   ├── security-rules/  README.md
+│   ├── owasp-release-gate/  README.md
+│   ├── secrets-policy/  README.md
+│   ├── incident-response/  README.md
+│   ├── hardening-checklists/  README.md
+│   └── xdr-products/  README.md
+├── 07-legal-compliance/  README.md
+│   ├── eu-ai-act/  README.md
+│   ├── gdpr-privacy/  README.md
+│   ├── legal-pages/  README.md
+│   ├── ip-trademarks/  README.md
+│   ├── platform-terms/  README.md
+│   └── review-log/  README.md
+├── 08-design-system/  README.md
+│   ├── mars-brand-kit/  README.md
+│   ├── css-tokens/  README.md
+│   ├── magiccards/  README.md
+│   ├── pills-and-chips/  README.md
+│   ├── mega-menu-os/  README.md
+│   └── accessibility/  README.md
+├── 09-content-seo/  README.md
+│   ├── editorial-templates/  README.md
+│   ├── blog-magazine/  README.md
+│   ├── multilingual/  README.md
+│   ├── seo-plugin/  README.md
+│   └── metadata-workflows/  README.md
+├── 10-commerce-payments/  README.md
+│   ├── prestashop-hitozon/  README.md
+│   ├── woocommerce/  README.md
+│   ├── checkout-stripe-paypal-sepa/  README.md
+│   ├── pricing-models/  README.md
+│   └── marketplaces/  README.md
+├── 11-infrastructure/  README.md
+│   ├── hosting-all-inkl/  README.md
+│   ├── dns-and-mail/  README.md
+│   ├── cron-jobs/  README.md
+│   ├── backups-rollback/  README.md
+│   ├── github-and-vercel/  README.md
+│   └── local-dev-windows/  README.md
+├── 12-release-ops/  README.md
+│   ├── release-gates/  README.md
+│   ├── test-evidence/  README.md
+│   ├── rollback-plans/  README.md
+│   └── version-register/  README.md
+├── 13-documentation/  README.md
+│   ├── paper-docs/  README.md
+│   ├── module-sheets/  README.md
+│   ├── shift-handover/  README.md
+│   └── readme-standards/  README.md
+├── 14-roadmap/  README.md
+│   ├── now-next-later/  README.md
+│   ├── open-questions/  README.md
+│   └── risks/  README.md
+├── 15-prompt-library/  README.md
+│   ├── master-prompt/  README.md
+│   ├── task-prompts/  README.md
+│   └── agent-briefings/  README.md
+```
+
+- [00-governance/](00-governance/) – Grundregeln, Begriffe und Entscheidungen des gesamten Ökosystems
+- [01-vision-mars/](01-vision-mars/) – Vision Computing Planet Mars (Leitbild, kein Tatsachenbericht)
+- [02-organization/](02-organization/) – Die Firmen und ihre Rollen im Ökosystem
+- [03-portfolio/](03-portfolio/) – Eine Akte je Domain und Projekt
+- [04-mcp-hub/](04-mcp-hub/) – MCP-Katalog, Gateway, Editor und Marktplatz auf affronter-group.com
+- [05-ai-agents/](05-ai-agents/) – Das KI-Agenten-Team und seine Arbeitsweise
+- [06-security/](06-security/) – Security Rules und Prüfverfahren
+- [07-legal-compliance/](07-legal-compliance/) – Recht und Datenschutz als Orientierung, nicht als Rechtsberatung
+- [08-design-system/](08-design-system/) – Premium-Design im Mars-Stil
+- [09-content-seo/](09-content-seo/) – Redaktion, Blog, SEO, Mehrsprachigkeit
+- [10-commerce-payments/](10-commerce-payments/) – Shops, Marktplätze und Zahlungen
+- [11-infrastructure/](11-infrastructure/) – Hosting, Betrieb, Werkzeuge
+- [12-release-ops/](12-release-ops/) – Freigabe und Nachweise
+- [13-documentation/](13-documentation/) – Dokumentation und Übergaben
+- [14-roadmap/](14-roadmap/) – Kurzfristige Planung, offene Fragen und Risiken
+- [15-prompt-library/](15-prompt-library/) – Wiederverwendbare Prompts
+
+---
+
 ## 📄 License
 
 Licensed under the **[Apache License 2.0](LICENSE)** · © 2026 Affronter II | AI-Development and Digital Services GmbH  

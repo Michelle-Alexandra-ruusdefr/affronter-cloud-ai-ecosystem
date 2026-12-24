@@ -1,0 +1,15 @@
+# Affronter: keine Geheimnisse und keine Exporte im Repository
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+wp-config.php
+parameters.php
+*.sql
+*.sql.gz
+*.zip
+*.bak
+*.log
+.vscode/settings.json
