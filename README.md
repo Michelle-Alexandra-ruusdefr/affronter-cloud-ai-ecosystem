@@ -1,6 +1,6 @@
 # 🚀 Affronter Cloud AI-Ecosystem
 
-[![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge)](LICENSE)
 [![WordPress](https://img.shields.io/badge/WordPress-6.x-21759B?style=for-the-badge&logo=wordpress)](https://wordpress.org)
 [![PrestaShop](https://img.shields.io/badge/PrestaShop-9.2.1-DF0067?style=for-the-badge&logo=prestashop)](https://prestashop.com)
 [![Drupal](https://img.shields.io/badge/Drupal-10.x-0678BE?style=for-the-badge&logo=drupal)](https://drupal.org)
@@ -246,37 +246,26 @@ The **Affronter Cloud AI-Ecosystem** is a comprehensive suite of AI-powered tool
 
 ### 5-Phase Process
 
-```mermaid
-graph LR
-    A[1. Understand] --> B[2. Plan]
-    B --> C[3. Build]
-    C --> D[4. Validate]
-    D --> E[5. Report]
-    E -.-> A
-```
+| Phase | Step | Focus |
+|:-----:|------|-------|
+| 1 | **Understand** | Read, analyze, verify requirements |
+| 2 | **Plan** | Security approach, architecture, OWASP mapping |
+| 3 | **Build** | Code with security controls, documentation |
+| 4 | **Validate** | Syntax check, security review, testing |
+| 5 | **Report** | Changelog, handover docs, next steps |
 
-1. **Understand**: Read, analyze, verify requirements
-2. **Plan**: Security approach, architecture, OWASP mapping
-3. **Build**: Code with security controls, documentation
-4. **Validate**: Syntax check, security review, testing
-5. **Report**: Changelog, handover docs, next steps
+> 🔁 After **Report**, the cycle starts again at **Understand**.
 
 ### 4-Step Patch Discipline
 
-```mermaid
-graph TD
-    A[Change Request] --> B{Risk Assessment}
-    B -->|Low| C[Test Environment]
-    B -->|Medium/High| D[Security Review]
-    D --> C
-    C --> E[Backup & Rollback Plan]
-    E --> F[Apply Patch]
-    F --> G[Validate]
-    G --> H{Success?}
-    H -->|Yes| I[Document & Deploy]
-    H -->|No| J[Rollback]
-    J --> A
-```
+| Stage | Action | Decision / Outcome |
+|:-----:|--------|--------------------|
+| 1 | **Change Request** | Risk assessment: **Low** → go to stage 3 · **Medium/High** → stage 2 |
+| 2 | **Security Review** | Mandatory for Medium/High risk, then continue with stage 3 |
+| 3 | **Test Environment** | Prepare and test the change before touching live |
+| 4 | **Backup & Rollback Plan** | Create backup and define rollback path |
+| 5 | **Apply Patch** | Minimal, reversible change |
+| 6 | **Validate** | Success → **Document & Deploy** · Failure → **Rollback** and return to stage 1 |
 
 1. **Backup**: Always backup before changes (e.g., WPvivid)
 2. **Test First**: Test environment before live
@@ -455,8 +444,9 @@ Multiple Microsoft Copilots and Atlassian Rovo Agents work in parallel:
 
 ## 📄 License
 
-**Proprietary** · © 2026 Affronter II | AI-Development and Digital Services GmbH  
-All rights reserved. Unauthorized copying, distribution, or modification is prohibited.
+Licensed under the **[Apache License 2.0](LICENSE)** · © 2026 Affronter II | AI-Development and Digital Services GmbH  
+
+The license covers the contents of this repository. It does not grant any rights to the names, logos, or trademarks of Affronter II | AI-Development and Digital Services GmbH.
 
 ---
 
