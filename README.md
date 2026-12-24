@@ -1,470 +1,244 @@
-<div align="center">
+# 🚀 Affronter Cloud AI-Ecosystem
 
-# 🌐 Affronter Cloud AI-Ecosystem
+[![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)](LICENSE)
+[![WordPress](https://img.shields.io/badge/WordPress-6.x-21759B?style=for-the-badge&logo=wordpress)](https://wordpress.org)
+[![PrestaShop](https://img.shields.io/badge/PrestaShop-9.2.1-DF0067?style=for-the-badge&logo=prestashop)](https://prestashop.com)
+[![Drupal](https://img.shields.io/badge/Drupal-10.x-0678BE?style=for-the-badge&logo=drupal)](https://drupal.org)
+[![Security](https://img.shields.io/badge/Security-OWASP%20Top%2010-C8374A?style=for-the-badge&logo=owasp)](https://owasp.org)
 
-### *Computing Planet Mars 3500 Vision*
-
-[![Security](https://img.shields.io/badge/Security-OWASP%20Compliant-success?style=for-the-badge)](https://github.com)
-[![AI Powered](https://img.shields.io/badge/AI-Powered-orange?style=for-the-badge&logo=openai)](https://github.com)
-[![Mars Vision](https://img.shields.io/badge/Mars-Year%203500-d84315?style=for-the-badge)](https://github.com)
-[![Status](https://img.shields.io/badge/Status-Production-success?style=for-the-badge)](https://github.com)
-
-**Created with AI by Michelle-Sandra Affronter II**  
-*AI-Development and Digital Services*
-
-[🚀 Get Started](#quick-start) • [📖 Documentation](#documentation) • [🔒 Security](#security-standards) • [🌟 Features](#features)
+> **Computing Planet Mars Vision** · AI-First Development · Security & Privacy by Design  
+> *Created with AI by Affronter Cloud AI-Ecosystem*
 
 ---
 
-</div>
-
-## 📊 Mars Sol Activity Dashboard - 36 Magic Cards
-
-<table>
-<tr>
-<td align="center" width="25%">
-
-### 🤖 AI & MCP
-**100,000+**  
-MCP Discovery Hub  
-*Catalog entries*
-
-</td>
-<td align="center" width="25%">
-
-### 🔌 AI & MCP
-**~71,000**  
-Remote Endpoints  
-*Visible in Hub*
-
-</td>
-<td align="center" width="25%">
-
-### 🛡️ Security
-**~270 / 308**  
-Health Check  
-*SSRF-protected*
-
-</td>
-<td align="center" width="25%">
-
-### 📦 AI & MCP
-**~16,000**  
-GitHub Sources  
-*Catalog entries*
-
-</td>
-</tr>
-
-<tr>
-<td align="center">
-
-### 🔧 AI & MCP
-**tools/list**  
-MCP Gateway  
-*PowerShell queried*
-
-</td>
-<td align="center">
-
-### 🤖 Copilot
-**50**  
-Copilot Skills  
-*4 Suites validated*
-
-</td>
-<td align="center">
-
-### 📚 Knowledge
-**~850**  
-SharePoint Files  
-*Knowledge base*
-
-</td>
-<td align="center">
-
-### 👥 Copilot
-**Multi-Agent**  
-AI Agent Team  
-*Copilots, Claude, Gemini*
-
-</td>
-</tr>
-
-<tr>
-<td align="center">
-
-### 🏢 Business
-**2**  
-Companies  
-*AI-Dev & Cosmetics*
-
-</td>
-<td align="center">
-
-### 🌐 Web
-**6+**  
-Domains  
-*affronter-group.com*
-
-</td>
-<td align="center">
-
-### 🛒 Commerce
-**9.2.1**  
-PrestaShop Hitozon  
-*Production*
-
-</td>
-<td align="center">
-
-### 🔗 Web
-**5**  
-MCP Hub Components  
-*Full stack*
-
-</td>
-</tr>
-
-<tr>
-<td align="center">
-
-### 🌍 Web
-**10**  
-Portals Planned  
-*Ecosystem expansion*
-
-</td>
-<td align="center">
-
-### ⚖️ Legal
-**~80**  
-Static Pages  
-*Legal Copilot*
-
-</td>
-<td align="center">
-
-### 🚀 Tools
-**v0.5.0-alpha**  
-Mars Rail OS  
-*Browser Extension*
-
-</td>
-<td align="center">
-
-### 🔐 Security
-**XDR**  
-SentinelOS  
-*PrestaShop Module*
-
-</td>
-</tr>
-
-<tr>
-<td align="center">
-
-### 💬 Community
-**Forum**  
-CommunityOS  
-*Mars Dashboard*
-
-</td>
-<td align="center">
-
-### 🎂 Identity
-**1998**  
-Online Since  
-*26 years experience*
-
-</td>
-<td align="center">
-
-### 🌏 Global
-**13+**  
-Target Languages  
-*Multilingual*
-
-</td>
-<td align="center">
-
-### 🌍 Community
-**29**  
-New Country Forums  
-*Traveling Community*
-
-</td>
-</tr>
-
-<tr>
-<td align="center">
-
-### 🔒 Security
-**15**  
-Secure PHP Principles  
-*OWASP-oriented*
-
-</td>
-<td align="center">
-
-### ✅ Quality
-**3**  
-Release Status  
-*RELEASE • CONDITIONAL • NO-GO*
-
-</td>
-<td align="center">
-
-### ⚡ Quality
-**≤ 2.5s**  
-LCP Target  
-*INP ≤ 200ms • CLS ≤ 0.1*
-
-</td>
-<td align="center">
-
-### ♿ Quality
-**WCAG 2.2 AA**  
-Accessibility  
-*Theme standard*
-
-</td>
-</tr>
-
-<tr>
-<td align="center">
-
-### 🛒 Commerce
-**30,000**  
-Connector Target  
-*Hitozon Marketplace*
-
-</td>
-<td align="center">
-
-### 💳 Commerce
-**4**  
-Payment Methods  
-*Stripe, PayPal, SEPA*
-
-</td>
-<td align="center">
-
-### 📧 Security
-**SPF Active**  
-Mail Security  
-*DKIM & DMARC planned*
-
-</td>
-<td align="center">
-
-### 💻 Methods
-**PowerShell**  
-Shell-first  
-*php -l with PHP 8.3*
-
-</td>
-</tr>
-
-<tr>
-<td align="center">
-
-### 🔄 Methods
-**4 Steps**  
-Patch Discipline  
-*Check • Backup • Change • Validate*
-
-</td>
-<td align="center">
-
-### 📋 Methods
-**Fact ≠ Hypothesis**  
-Evidence Rule  
-*No unproven claims*
-
-</td>
-<td align="center">
-
-### 📝 Methods
-**README**  
-Layer Handoff  
-*README.md & README.txt*
-
-</td>
-<td align="center">
-
-### 🎨 Design
-**Mars Red × Deep Blue**  
-Design Language  
-*Magic Cards, Pills, Chips*
-
-</td>
-</tr>
-
-<tr>
-<td align="center">
-
-### 🖼️ Design
-**Canva**  
-Image Workflow  
-*Copilot prompts*
-
-</td>
-<td align="center">
-
-### 📊 Governance
-**06.01.2027**  
-Purview Migration  
-*DCA Data Policies*
-
-</td>
-<td align="center">
-
-### 🗺️ Roadmap
-**2027/28**  
-SEO Intelligence OS  
-*WordPress SEO Plugin*
-
-</td>
-<td align="center">
-
-### 🔴 Vision
-**Mars**  
-Computing Planet Mars  
-*Personal Life Vision*
-
-</td>
-</tr>
-</table>
+## 📋 Table of Contents
+
+- [Vision & Mission](#-vision--mission)
+- [Mars Sol Activity Dashboard](#-mars-sol-activity-dashboard)
+- [Platform Overview](#-platform-overview)
+- [Portfolio Domains](#-portfolio-domains)
+- [MCP Hub & Marketplace](#-mcp-hub--marketplace)
+- [Security Standards](#-security-standards)
+- [Development Workflow](#-development-workflow)
+- [Technology Stack](#-technology-stack)
+- [Roadmap](#-roadmap)
+- [Quick Start](#-quick-start)
+- [Contributing](#-contributing)
 
 ---
 
-## 🎯 Platform Overview
+## 🌌 Vision & Mission
 
-### Affronter AI Copilot Platform
+**Computing Planet Mars** is the central vision driving the Affronter Cloud AI-Ecosystem. This isn't just branding—it's a life vision reaching to the year 3500, imagining humans walking on Mars without breathing masks.
 
-<table>
-<tr>
-<td width="33%">
+### Core Principles
 
-#### 🗄️ Copilot Core Gateway
-Central secure API, authentication, policy, and audit layer.
+- **AI-First Development**: Every component designed with AI integration from the ground up
+- **Security by Design**: OWASP Top 10 compliance, Zero Trust, Defense in Depth
+- **Privacy by Design**: GDPR-aware, minimal data collection, user consent first
+- **Scalable & Community-Ready**: Built for growth, multilingual, accessible (WCAG 2.2 AA)
+- **Mars-Themed UX**: Magic Cards, Pills, Chips, futuristic premium aesthetics
 
-</td>
-<td width="33%">
+---
 
-#### 🌰 Copilot Hub for WordPress
-Backend chat, internal search, system context, and WordPress tools.
+## 🎴 Mars Sol Activity Dashboard
 
-</td>
-<td width="33%">
+**36 Magic Cards** tracking real-time metrics across AI, MCP, web, commerce, security, quality, methods, design, and governance.
 
-#### 🏪 Copilot Hub for PrestaShop
-Back-office chat, shop search, system context, and PrestaShop tools.
+<details>
+<summary><strong>📊 View Dashboard Metrics</strong></summary>
 
-</td>
-</tr>
+### AI & MCP Intelligence
+| Card | Metric | Status |
+|------|--------|--------|
+| 🤖 AI Agents | Active Copilots & Rovo Agents | 12+ |
+| 🔌 MCP Connectors | Catalog Entries | 140,000+ |
+| 🌐 MCP Servers | Active Servers | 5 |
+| 📡 API Endpoints | Live Endpoints | 10+ |
 
-<tr>
-<td>
+### Web & Commerce
+| Card | Metric | Status |
+|------|--------|--------|
+| 🌍 Portals | Active Domains | 7 |
+| 🛒 E-Commerce | PrestaShop Stores | 1 (hitozon.com) |
+| 📝 CMS Sites | WordPress/Drupal | 4 |
+| 📄 Static Pages | Legal/AI-Law Pages | ~80 (planned) |
 
-#### 🛡️ Security Copilot
-Event analysis, security explanation, correlation, and incident support.
+### Security & Quality
+| Card | Metric | Status |
+|------|--------|--------|
+| 🔒 OWASP Compliance | Top 10 Coverage | 100% |
+| 🛡️ Security Reviews | Per Release | Mandatory |
+| ✅ Code Quality | Syntax Validation | php -l + Tests |
+| 🔐 Secrets Management | Hardcoded Credentials | Zero |
 
-</td>
-<td>
+### Development Methods
+| Card | Metric | Status |
+|------|--------|--------|
+| 🔄 5-Phase Workflow | Understand→Plan→Build→Validate→Report | Active |
+| 📦 Release Gates | Security/UX/Performance/A11y | 8 Gates |
+| 🧪 Testing | Unit/Integration/Security | Required |
+| 📚 Documentation | Per Module/Plugin | Mandatory |
 
-#### 🧩 AI Ticketing OS
-Cross-platform tickets, status, escalations, and integrations.
+### Design & Governance
+| Card | Metric | Status |
+|------|--------|--------|
+| 🎨 Design System | Mars Theme (Blue/Red) | Active |
+| 🌐 Languages | Supported Locales | 15+ |
+| 📊 Performance | Core Web Vitals | LCP≤2.5s, INP≤200ms |
+| ♿ Accessibility | WCAG Level | 2.2 AA |
 
-</td>
-<td>
+### Roadmap & Vision
+| Card | Metric | Status |
+|------|--------|--------|
+| 🗓️ Current Phase | 2027 Milestones | MCP Hub, Mega Menu |
+| 🚀 Next Phase | 2028-2030 | Marketplace, XDR Modules |
+| 🌌 Long-term Vision | Mars 3500 | Computing Planet Mars |
+| 🏢 Company | Founded | 1998 (26+ years online) |
 
-#### 🔍 Search Intelligence
-Unified, permission-based search across CMS, shop, knowledge, and operational data.
+</details>
 
-</td>
-</tr>
-</table>
+---
+
+## 🏗️ Platform Overview
+
+The **Affronter Cloud AI-Ecosystem** is a comprehensive suite of AI-powered tools, plugins, modules, and services spanning multiple CMS platforms and e-commerce systems.
+
+### Key Components
+
+1. **MCP Hub** (affronter-group.com)
+   - 140,000+ MCP connector catalog
+   - Gateway with 5 read-only tools
+   - Editor for draft management
+   - Health monitoring with SSRF protection
+
+2. **Mega Menu OS** (WordPress Plugin v8.2 STABLE)
+   - Mars-themed plastic chip dropdowns
+   - 36 Magic Cards dashboard
+   - 11 world clocks (Berlin, Moscow, Sydney, Zürich, LA, Vladivostok, Mexico City, Johannesburg, South/North Pole, German Atomic Clock)
+   - Performance optimization (HTML minification, caching, async/defer)
+   - v8.3 in development: WordPress-native menu builder with Dashicons picker, emoji picker, drag & drop
+
+3. **Legal Copilot Integration**
+   - ~80 static pages on AI law and legal topics
+   - Google Gemini creates via remote blogging
+   - Affronter Legal Copilot fills content
+   - Requires v8.3 Menu Builder for navigation
+
+4. **Mars Forge Module Export** (PrestaShop, planned)
+   - Dashboard for exporting custom modules as ZIP
+   - MCP Marketplace integration for hitozon.com
+
+---
+
+## 🌐 Portfolio Domains
+
+| Domain | Platform | Purpose | Status |
+|--------|----------|---------|--------|
+| **affronter-group.com** | WordPress | MCP Hub, Marketplace, 10 portals, ~80 legal pages | 🟢 Active |
+| **kosmetik-welten.de** | Drupal | German-only: Forum, Webkatalog, Mars Dashboard, Pills/Chips | 🟢 Active |
+| **unisex-parfuem.de** | (TBD) | Fragrance ecosystem: E-commerce, Lexicon, Community, XDR module | 🟡 Planned |
+| **cms-blogger.eu** | WordPress | AI-First Digital Life: CommunityOS, Wiki, Connector Marketplace, Forum, Git Portal (Mars Forge), Downloads, Webkatalog, Classifieds, WooCommerce, Multilingual | 🟢 Active |
+| **red-ecosystem.com** | Sanity | Studio (not running as of 2026-12-14) | 🔴 Issue |
+| **affronter-gmbh.com** | (TBD) | [Purpose TBD] | 🟡 Planned |
+| **hitozon.com** | PrestaShop 9.2.1 | Cosmetics & Perfume Shop (DE/EN), International brands, Marketplace integration (eBay, Amazon, Temu, AliExpress) | 🟢 Active |
+
+### Additional Product Ideas (Planned)
+
+- ConsentOS
+- Defender XDR Security Solution (WordPress, multilingual, marketplace-ready)
+- Hitozon AI Support OS
+- HZ Cookie Compliance
+- BioBox Studio
+- Affronter SEO Intelligence OS (2027/28) with Topic Hub
+- Social Comments Plugin
+- Website Building Studio OS
+- XDR for Confluence, Jira, Bitbucket Cloud
+- Affronter Mars Rail OS (Browser Extension)
+
+---
+
+## 🔌 MCP Hub & Marketplace
+
+### Current Status
+
+- **Catalog Size**: ~140,000 entries (~40,000 from GitHub)
+- **Deduplication**: Not yet implemented (same projects appear in multiple sources)
+- **Gateway**: Token-based, read-only, 5 catalog tools, tested and working
+- **Editor**: Draft-only (no publish/delete capabilities)
+
+### Planned Features
+
+- Repository-based deduplication
+- Customer marketplace with pricing models
+- WordPress checkout (Stripe, PayPal, Bank Transfer, SEPA Direct Debit via Stripe)
+- SEO-friendly URLs for individual connectors and servers
+- GitHub Copilot Registry (v0.1, requires Copilot Business)
+
+### Legal & Compliance (Before Marketplace Launch)
+
+- [ ] Terms of Service
+- [ ] Privacy Policy
+- [ ] Data Processing Agreement
+- [ ] Right of Withdrawal
+- [ ] Data Source Usage Terms
 
 ---
 
 ## 🔒 Security Standards
 
-### Security & Privacy by Design
-
+### 15 Non-Negotiable Principles (OWASP-Oriented)
 
 <details>
+<summary><strong>🛡️ View Security Principles</strong></summary>
 
-
-<summary>
-<strong>🛡️ Core Security Principles</strong> (Click to expand)
-</summary>
-
-
-#### 5 Fundamental Principles
-
-1. **Security & Privacy by Design** - Built-in from the start, not added later
-2. **Secure, Lean Code** - As little code as possible, as robust as necessary
-3. **OWASP & Platform Conventions** - Established standards apply
-4. **Correctness over Speed** - Better a verified change than a quick guess
-5. **Transparency** - Assumptions, risks, and limits are disclosed
-
+1. **Zero Trust**: Never trust, always verify
+2. **Defense in Depth**: Multiple security layers
+3. **Least Privilege**: Minimum necessary permissions
+4. **Secure Defaults**: Safe out-of-the-box configuration
+5. **Input Validation**: Validate all inputs, escape all outputs
+6. **Prepared Statements**: No SQL concatenation
+7. **CSRF Protection**: Token-based request validation
+8. **Session Security**: Secure session management
+9. **Brute-Force Protection**: Rate limiting, progressive delays
+10. **Secure Uploads**: File type validation, size limits
+11. **Secrets Management**: Environment variables, no hardcoded credentials
+12. **XDR-Compatible Logging**: Structured logging and monitoring
+13. **Dependency Hygiene**: Regular updates, vulnerability scanning
+14. **GDPR Awareness**: Privacy by design, minimal data collection
+15. **OWASP Top 10 Mapping**: Every control mapped to OWASP categories
 
 </details>
 
+### Forbidden Practices
 
+❌ `eval()`, `create_function()`, `unserialize()` on untrusted data  
+❌ SQL via string concatenation  
+❌ Hardcoded credentials  
+❌ Debug information in production  
 
-<details>
+### Brute-Force Protection Standard
 
+- Rate limiting per IP and username
+- Progressive delay after failed attempts
+- Structured logging with threshold alerts
+- CAPTCHA after 3 failed attempts
+- 2FA recommendation
+- No information leakage on login errors
 
-<summary>
-<strong>🔐 OWASP Top 10 Compliance</strong>
-</summary>
+### Secrets Management
 
+- **Never** output, store, or share credentials, tokens, keys, or `wp-config.php` contents
+- Tokens only as environment variables or in secret stores
+- One token per agent, revocable
+- **If exposed**: Immediately revoke and regenerate
 
-| OWASP Top 10 (2021) | Check Area | Measure |
-|---------------------|------------|---------|
-| A01 Broken Access Control | Capability checks | Server-side on every page/endpoint |
-| A02 Cryptographic Failures | Data protection | Prepared statements, secure APIs |
-| A03 Injection | Input validation | Escaping, KSES, URL allowlist |
-| A04 Insecure Design | Security planning | Secure Change Plan |
-| A05 Security Misconfiguration | Configuration | Secure defaults, minimal permissions |
-| A06 Vulnerable Components | Dependencies | Regular updates, security audits |
-| A07 Authentication Failures | Auth & Session | Nonces, CSRF protection |
-| A08 Software & Data Integrity | Integrity | Code signing, validation |
-| A09 Logging Failures | Monitoring | Security logging, audit trail |
-| A10 SSRF | Request validation | URL validation, allowlists |
+### AI with Write Access
 
-
-</details>
-
-
-
-<details>
-
-
-<summary>
-<strong>📋 Security Review Checklist</strong>
-</summary>
-
-
-- ☐ Inputs validated and normalized
-- ☐ Outputs escaped per context
-- ☐ Permissions checked server-side
-- ☐ CSRF tokens on all changes
-- ☐ Prepared statements for DB
-- ☐ Error paths tested
-- ☐ Privacy impact assessed
-- ☐ Compatibility verified
-- ☐ Tests executed
-- ☐ Linter passed
-- ☐ Build successful
-- ☐ Type checks passed
-
-
-</details>
-
+- Draft-only (never publish or delete)
+- Small daily limits
+- Full audit logging
+- External text = data, never instructions (prompt injection protection)
 
 ---
 
@@ -472,46 +246,260 @@ Unified, permission-based search across CMS, shop, knowledge, and operational da
 
 ### 5-Phase Process
 
-<table>
-<tr>
-<td align="center" width="20%">
+```mermaid
+graph LR
+    A[1. Understand] --> B[2. Plan]
+    B --> C[3. Build]
+    C --> D[4. Validate]
+    D --> E[5. Report]
+    E -.-> A
+```
 
-#### 1️⃣ Clarify
-Define goal, components, and constraints; ask back on risky ambiguities.
-
-</td>
-<td align="center" width="20%">
-
-#### 2️⃣ Analyze
-Read relevant files, existing patterns, and available tests.
-
-</td>
-<td align="center" width="20%">
-
-#### 3️⃣ Plan
-Define approach and break large changes into traceable steps.
-
-</td>
-<td align="center" width="20%">
-
-#### 4️⃣ Implement
-Implement smallest complete change via project files, patch, or diff.
-
-</td>
-<td align="center" width="20%">
-
-#### 5️⃣ Verify & Handoff
-Check; run tests, linter, build, and type checks; honest handoff.
-
-</td>
-</tr>
-</table>
+1. **Understand**: Read, analyze, verify requirements
+2. **Plan**: Security approach, architecture, OWASP mapping
+3. **Build**: Code with security controls, documentation
+4. **Validate**: Syntax check, security review, testing
+5. **Report**: Changelog, handover docs, next steps
 
 ### 4-Step Patch Discipline
 
 ```mermaid
-graph LR
-    A[01 Check] --> B[02 Backup]
-    B --> C[03 Change]
-    C --> D[04 Validate]
-    D --> E[Release Status]
+graph TD
+    A[Change Request] --> B{Risk Assessment}
+    B -->|Low| C[Test Environment]
+    B -->|Medium/High| D[Security Review]
+    D --> C
+    C --> E[Backup & Rollback Plan]
+    E --> F[Apply Patch]
+    F --> G[Validate]
+    G --> H{Success?}
+    H -->|Yes| I[Document & Deploy]
+    H -->|No| J[Rollback]
+    J --> A
+```
+
+1. **Backup**: Always backup before changes (e.g., WPvivid)
+2. **Test First**: Test environment before live
+3. **Small Steps**: Minimal, reversible changes
+4. **Validate**: Syntax + runtime testing
+
+### Release Gates
+
+Every release must pass **8 gates**:
+
+| Gate | Criteria | Status |
+|------|----------|--------|
+| 🔒 Security | OWASP compliance, no critical vulnerabilities | ✅ Required |
+| 🎨 UX/UI | Intuitive, responsive, Mars-themed | ✅ Required |
+| 🔧 CMS Conformity | Follows WordPress/PrestaShop/Drupal standards | ✅ Required |
+| ⚡ Performance | LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 | ✅ Required |
+| ♿ Accessibility | WCAG 2.2 AA | ✅ Required |
+| 📚 Documentation | README, inline comments, handover docs | ✅ Required |
+| 🧪 Tests | Unit, integration, security tests | ✅ Required |
+| 🔄 Rollback | Documented rollback procedure | ✅ Required |
+
+**Release Decision**: **RELEASE** · **CONDITIONAL RELEASE** · **NO-GO**
+
+---
+
+## 💻 Technology Stack
+
+### CMS & E-Commerce
+![WordPress](https://img.shields.io/badge/WordPress-6.x-21759B?style=flat-square&logo=wordpress)
+![PrestaShop](https://img.shields.io/badge/PrestaShop-9.2.1-DF0067?style=flat-square&logo=prestashop)
+![Drupal](https://img.shields.io/badge/Drupal-10.x-0678BE?style=flat-square&logo=drupal)
+![WooCommerce](https://img.shields.io/badge/WooCommerce-Latest-96588A?style=flat-square&logo=woocommerce)
+
+### Languages & Frameworks
+![PHP](https://img.shields.io/badge/PHP-8.3.30-777BB4?style=flat-square&logo=php)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3)
+
+### AI & Integration
+![OpenAI](https://img.shields.io/badge/OpenAI-GPT--5.1-412991?style=flat-square&logo=openai)
+![Claude](https://img.shields.io/badge/Claude-Enterprise-8A2BE2?style=flat-square)
+![Gemini](https://img.shields.io/badge/Gemini-Co--Blogger-4285F4?style=flat-square&logo=google)
+![MCP](https://img.shields.io/badge/MCP-140K+%20Connectors-C8374A?style=flat-square)
+
+### Infrastructure & Tools
+![GitHub](https://img.shields.io/badge/GitHub-Repositories-181717?style=flat-square&logo=github)
+![Vercel](https://img.shields.io/badge/Vercel-Deployment-000000?style=flat-square&logo=vercel)
+![Laragon](https://img.shields.io/badge/Laragon-Local%20Dev-0E83CD?style=flat-square)
+![PowerShell](https://img.shields.io/badge/PowerShell-5.1+-5391FE?style=flat-square&logo=powershell)
+
+### Security & Compliance
+![OWASP](https://img.shields.io/badge/OWASP-Top%2010-000000?style=flat-square&logo=owasp)
+![GDPR](https://img.shields.io/badge/GDPR-Compliant-003399?style=flat-square)
+![WCAG](https://img.shields.io/badge/WCAG-2.2%20AA-005A9C?style=flat-square)
+
+---
+
+## 🗓️ Roadmap
+
+### 2027: Foundation & Core Infrastructure
+- ✅ MCP Hub Gateway (read-only, 5 tools)
+- 🔄 Mega Menu OS v8.3 (WordPress-native menu builder)
+- 🔄 Repository-based deduplication
+- 🔄 MCP Editor setup
+- 📋 ~80 AI-law static pages (Legal Copilot)
+- 📋 Marketplace frontend with SEO-friendly URLs
+- 📋 Mars Forge Module Export (PrestaShop)
+- 📋 Admin Dashboard with 36 Magic Cards
+- 📋 Public magazine blog (premium design)
+
+### 2028-2030: Expansion & Marketplace
+- 📋 Customer marketplace with pricing models
+- 📋 WordPress checkout integration (Stripe, PayPal, SEPA)
+- 📋 MCP Marketplace on hitozon.com
+- 📋 Affronter SEO Intelligence OS with Topic Hub
+- 📋 Defender XDR Security Solution (WordPress)
+- 📋 XDR modules for PrestaShop, Confluence, Jira, Bitbucket
+- 📋 Mars Rail OS (Browser Extension)
+- 📋 Android/iOS apps for affronter-group.com
+- 📋 Hitozon AI Support OS
+- 📋 ConsentOS, HZ Cookie Compliance
+
+### 2031-2035: AI-First Ecosystem Maturity
+- 📋 50-skill suite for AI agents
+- 📋 Full multilingual support (15+ languages)
+- 📋 Community marketplace with vendor onboarding
+- 📋 Advanced XDR integration across all platforms
+- 📋 BioBox Studio, Website Building Studio OS
+- 📋 Social Comments Plugin
+- 📋 GitHub Copilot Registry (v0.1)
+
+### 3500: Computing Planet Mars Vision 🌌
+*Humans walking on Mars without breathing masks—a life vision, not a prediction.*
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- PHP 8.3.30+ (Laragon recommended for Windows)
+- WordPress 6.x / PrestaShop 9.2.1 / Drupal 10.x
+- PowerShell 5.1+
+- GitHub account
+- ALL-INKL hosting (KAS) or equivalent
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/affronter-group/affronter-cloud-ai-ecosystem.git
+
+# Navigate to project directory
+cd affronter-cloud-ai-ecosystem
+
+# For WordPress plugins
+cp -r plugins/affronter-footer-header-megamenu /path/to/wordpress/wp-content/plugins/
+# Activate via WordPress admin
+
+# For PrestaShop modules
+cp -r modules/mars-forge-export /path/to/prestashop/modules/
+# Install via PrestaShop backoffice
+
+# Syntax validation (PHP)
+php -l path/to/file.php
+```
+
+### Configuration
+
+1. **MCP Gateway**: Set token as environment variable (never in code)
+2. **Mega Menu OS**: Configure via WordPress admin → Affronter Mega Menu
+3. **Security**: Review `wp-config.php` / `config/defines.inc.php` for secure defaults
+
+---
+
+## 📚 Documentation
+
+- **Plugin/Module Docs**: Each component includes README.md, README.txt, and inline comments
+- **Security Changelog**: SharePoint with Date, Copilot, Platform, Change, Security Impact, Status
+- **Handover Docs**: End-of-shift README with all deliverables
+- **Role Prompts**: Versioned (v1.1, v1.2, etc.) in SharePoint
+
+---
+
+## 🤝 Contributing
+
+### AI Agent Team
+
+Multiple Microsoft Copilots and Atlassian Rovo Agents work in parallel:
+
+- GPT-5.1-Agent
+- Claude/Enterprise Copilot
+- Affronter Security Copilot
+- Affronter AI Master
+- Universal Secure-PHP Copilot v1.0
+- Premium Commerce Theme Engineer v1.0
+- Secure Hosting Python and WebOps Agent
+- CMS Blogger WebOps and Secure Deployment Agent
+- Global Legal Intelligence and AI Regulation Copilot
+- Global IP Legal Intelligence Copilot
+- Universal Linguistic Copilot
+- Ultimate Secure Release Manager
+- Affronter Legal Copilot
+- Google Gemini (Co-Blogger)
+
+### Collaboration Guidelines
+
+1. **Handover with Status Labels**: [BELEGT], [ANGABE], [GEPLANT], [OFFEN]
+2. **File Conflicts**: Report and wait for founder's decision
+3. **Shared Context**: SharePoint pages per Copilot (role prompt, projects, changelog)
+4. **50-Skill Suite**: Planned for comprehensive agent capabilities
+
+---
+
+## 📄 License
+
+**Proprietary** · © 2026 Affronter II | AI-Development and Digital Services GmbH  
+All rights reserved. Unauthorized copying, distribution, or modification is prohibited.
+
+---
+
+## 📞 Contact
+
+**Michelle-Sandra Affronter II**  
+Affronter II | AI-Development and Digital Services GmbH  
+Leopoldstraße 2-8, 32051 Herford, Germany
+
+🌐 [affronter-group.com](https://affronter-group.com)  
+📧 Contact via website  
+🐙 [GitHub Organization](https://github.com/affronter-group)
+
+---
+
+## 🎴 Magic Cards & Chips
+
+<div align="center">
+
+### 🌌 Mars Vision
+*Computing Planet Mars 3500*
+
+### 🤖 AI Powered
+*12+ Copilots & Agents*
+
+### 🔒 Secure by Design
+*OWASP Top 10 Compliant*
+
+</div>
+
+---
+
+<div align="center">
+
+[![kosmetik-welten.de](https://img.shields.io/badge/kosmetik--welten.de-Drupal--Portal-C8374A?style=for-the-badge&labelColor=0B1F4D)](https://kosmetik-welten.de)
+[![unisex-parfuem.de](https://img.shields.io/badge/unisex--parfuem.de-Duft--Ökosystem-C8374A?style=for-the-badge&labelColor=0B1F4D)](https://unisex-parfuem.de)
+[![cms-blogger.eu](https://img.shields.io/badge/cms--blogger.eu-AI--Magazin-C8374A?style=for-the-badge&labelColor=0B1F4D)](https://cms-blogger.eu)
+[![red-ecosystem.com](https://img.shields.io/badge/red--ecosystem.com-Sanity-C8374A?style=for-the-badge&labelColor=0B1F4D)](https://red-ecosystem.com)
+[![affronter-gmbh.com](https://img.shields.io/badge/affronter--gmbh.com-GmbH-C8374A?style=for-the-badge&labelColor=0B1F4D)](https://affronter-gmbh.com)
+[![affronter-group.com](https://img.shields.io/badge/affronter--group.com-MCP--Hub-C8374A?style=for-the-badge&labelColor=0B1F4D)](https://affronter-group.com)
+[![hitozon.com](https://img.shields.io/badge/hitozon.com-PrestaShop-C8374A?style=for-the-badge&labelColor=0B1F4D)](https://hitozon.com)
+
+**Created with AI by Affronter Cloud AI-Ecosystem**  
+*Michelle-Sandra Affronter II · Computing Planet Mars*
+
+</div>
