@@ -256,7 +256,7 @@ The **Affronter Cloud AI-Ecosystem** is a comprehensive suite of AI-powered tool
 
 > 🔁 After **Report**, the cycle starts again at **Understand**.
 
-### 4-Step Patch Discipline
+### 6-Stage Patch Discipline
 
 | Stage | Action | Decision / Outcome |
 |:-----:|--------|--------------------|
