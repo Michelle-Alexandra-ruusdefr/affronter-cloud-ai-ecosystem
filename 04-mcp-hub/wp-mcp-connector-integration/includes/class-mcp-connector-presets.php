@@ -12,251 +12,67 @@ if (!defined('ABSPATH')) {
 
 class MCP_Connector_Presets {
 
+    private static $catalog_cache = null;
+
     /**
-     * Curated 20+ MCP & AI Connector Blueprints for instant 1-click deployment.
+     * Load curated 500 MCP & AI Connector Blueprints from assets/mcp-catalog-500.json.
      */
     public static function get_blueprints() {
+        if (self::$catalog_cache !== null) {
+            return self::$catalog_cache;
+        }
+        $path = MCP_CONNECTOR_PLUGIN_DIR . 'assets/mcp-catalog-500.json';
+        if (file_exists($path)) {
+            $raw = file_get_contents($path);
+            $decoded = json_decode((string) $raw, true);
+            if (is_array($decoded) && !empty($decoded)) {
+                self::$catalog_cache = $decoded;
+                return self::$catalog_cache;
+            }
+        }
+        self::$catalog_cache = array();
+        return self::$catalog_cache;
+    }
+
+    /**
+     * Get single blueprint by ID.
+     */
+    public static function get_blueprint_by_id($id) {
+        $id = sanitize_key($id);
+        foreach (self::get_blueprints() as $bp) {
+            if (($bp['id'] ?? '') === $id) {
+                return $bp;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Get catalog summary counts (total, categories, zero-auth count).
+     */
+    public static function get_catalog_summary() {
+        $all = self::get_blueprints();
+        $cats = array();
+        $zero_auth = 0;
+        $mcp_native = 0;
+        foreach ($all as $item) {
+            $cat = $item['category'] ?? 'Other';
+            if (!isset($cats[$cat])) {
+                $cats[$cat] = 0;
+            }
+            $cats[$cat]++;
+            if (($item['auth_type'] ?? '') === 'none') {
+                $zero_auth++;
+            }
+            if (in_array($item['transport'] ?? '', array('streamable-http', 'sse', 'stdio-bridge'), true)) {
+                $mcp_native++;
+            }
+        }
         return array(
-            array(
-                'id'          => 'affronter-mcp-hub',
-                'category'    => 'Affronter Ecosystem',
-                'name'        => 'Affronter MCP Hub Gateway',
-                'type'        => 'affronter',
-                'transport'   => 'streamable-http',
-                'endpoint'    => 'https://affronter-group.com/wp-json/affronter-mcp/v1/mcp',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'affronter,hub,catalog,mars',
-                'description' => 'Affronter Cloud AI-Ecosystem zentraler MCP-Katalog, Editor & Marketplace Gateway.',
-            ),
-            array(
-                'id'          => 'github-mcp',
-                'category'    => 'DevOps & Code',
-                'name'        => 'GitHub Official MCP Server',
-                'type'        => 'github',
-                'transport'   => 'streamable-http',
-                'endpoint'    => 'https://api.githubcopilot.com/mcp/',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'git,repos,issues,pr,actions',
-                'description' => 'Remote GitHub MCP Server für Repositories, Pull Requests, Issues, Code Search & Actions.',
-            ),
-            array(
-                'id'          => 'cloudflare-mcp',
-                'category'    => 'Cloud & Edge',
-                'name'        => 'Cloudflare Workers & Docs MCP',
-                'type'        => 'cloudflare',
-                'transport'   => 'streamable-http',
-                'endpoint'    => 'https://docs.mcp.cloudflare.com/mcp',
-                'auth_type'   => 'none',
-                'auth_header' => 'Authorization',
-                'tags'        => 'edge,workers,d1,r2,kv',
-                'description' => 'Cloudflare Docs & Edge Platform MCP Server (Streamable HTTP, Zero-Auth Docs).',
-            ),
-            array(
-                'id'          => 'google-gemini-api',
-                'category'    => 'AI Models',
-                'name'        => 'Google Gemini / Vertex AI Gateway',
-                'type'        => 'gemini',
-                'transport'   => 'rest',
-                'endpoint'    => 'https://generativelanguage.googleapis.com/v1beta/models',
-                'auth_type'   => 'api_key_header',
-                'auth_header' => 'x-goog-api-key',
-                'tags'        => 'gemini,google,llm,multimodal',
-                'description' => 'Direkter Connector zur Google Gemini REST API für Modell-Discovery & Inferenz.',
-            ),
-            array(
-                'id'          => 'anthropic-claude',
-                'category'    => 'AI Models',
-                'name'        => 'Anthropic Claude API / MCP Bridge',
-                'type'        => 'anthropic',
-                'transport'   => 'rest',
-                'endpoint'    => 'https://api.anthropic.com/v1/models',
-                'auth_type'   => 'api_key_header',
-                'auth_header' => 'x-api-key',
-                'tags'        => 'claude,anthropic,llm',
-                'description' => 'Anthropic API Connector mit x-api-key Header für Agenten-Pipelines.',
-            ),
-            array(
-                'id'          => 'openai-responses',
-                'category'    => 'AI Models',
-                'name'        => 'OpenAI API / Remote MCP',
-                'type'        => 'openai',
-                'transport'   => 'rest',
-                'endpoint'    => 'https://api.openai.com/v1/models',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'openai,gpt,embeddings',
-                'description' => 'OpenAI REST & Responses MCP Connector für Embeddings und Tool-Orchestrierung.',
-            ),
-            array(
-                'id'          => 'firebase-mcp',
-                'category'    => 'Cloud & Edge',
-                'name'        => 'Firebase & Firestore MCP Bridge',
-                'type'        => 'firebase',
-                'transport'   => 'stdio-bridge',
-                'endpoint'    => 'npx -y firebase-tools@latest experimental:mcp',
-                'auth_type'   => 'none',
-                'auth_header' => 'Authorization',
-                'tags'        => 'firebase,firestore,gcp,auth',
-                'description' => 'Lokaler CLI/STDIO MCP Server für Firebase Projekte, Firestore, Auth & Hosting.',
-            ),
-            array(
-                'id'          => 'docker-mcp-toolkit',
-                'category'    => 'DevOps & Code',
-                'name'        => 'Docker MCP Toolkit Gateway',
-                'type'        => 'docker',
-                'transport'   => 'stdio-bridge',
-                'endpoint'    => 'docker mcp gateway run',
-                'auth_type'   => 'none',
-                'auth_header' => 'Authorization',
-                'tags'        => 'docker,containers,catalog,sandbox',
-                'description' => 'Isoliertes Docker MCP Gateway für Container-basierte MCP-Server.',
-            ),
-            array(
-                'id'          => 'n8n-mcp-trigger',
-                'category'    => 'Automation',
-                'name'        => 'n8n Workflow MCP Server',
-                'type'        => 'n8n',
-                'transport'   => 'sse',
-                'endpoint'    => 'https://n8n.example.com/mcp/affronter/sse',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'n8n,workflows,automation,webhooks',
-                'description' => 'Verbindet WordPress mit n8n MCP-Trigger-Nodes für autonome Agent-Workflows.',
-            ),
-            array(
-                'id'          => 'supabase-mcp',
-                'category'    => 'Data & Databases',
-                'name'        => 'Supabase Postgres & Edge MCP',
-                'type'        => 'supabase',
-                'transport'   => 'streamable-http',
-                'endpoint'    => 'https://mcp.supabase.com/mcp',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'postgres,sql,supabase,database',
-                'description' => 'Remote Supabase MCP für SQL-Abfragen, Migrations, Storage und Edge Functions.',
-            ),
-            array(
-                'id'          => 'databricks-mosaic',
-                'category'    => 'Data & Databases',
-                'name'        => 'Databricks Mosaic AI & Genie MCP',
-                'type'        => 'databricks',
-                'transport'   => 'streamable-http',
-                'endpoint'    => 'https://workspace.cloud.databricks.com/api/2.0/mcp/functions',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'databricks,lakehouse,analytics,sql',
-                'description' => 'Enterprise Unity Catalog & Databricks Genie MCP Server.',
-            ),
-            array(
-                'id'          => 'stripe-mcp',
-                'category'    => 'Commerce & SaaS',
-                'name'        => 'Stripe Payments & Billing MCP',
-                'type'        => 'stripe',
-                'transport'   => 'streamable-http',
-                'endpoint'    => 'https://mcp.stripe.com',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'stripe,payments,invoices,ecommerce',
-                'description' => 'Offizieller Stripe MCP Server für Kunden, Rechnungen, Subscriptions & Payment Links.',
-            ),
-            array(
-                'id'          => 'notion-mcp',
-                'category'    => 'Productivity',
-                'name'        => 'Notion Knowledge Base MCP',
-                'type'        => 'notion',
-                'transport'   => 'streamable-http',
-                'endpoint'    => 'https://mcp.notion.com/mcp',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'notion,wiki,docs,knowledge',
-                'description' => 'Notion Remote MCP für Seiten, Datenbanken und Wissensmanagement.',
-            ),
-            array(
-                'id'          => 'slack-mcp',
-                'category'    => 'Productivity',
-                'name'        => 'Slack Ops & Channels MCP',
-                'type'        => 'slack',
-                'transport'   => 'rest',
-                'endpoint'    => 'https://slack.com/api/auth.test',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'slack,chatops,alerts,team',
-                'description' => 'Slack Bot API & ChatOps Connector für Team-Benachrichtigungen & Channel-Reads.',
-            ),
-            array(
-                'id'          => 'linear-mcp',
-                'category'    => 'DevOps & Code',
-                'name'        => 'Linear Issue Tracker MCP',
-                'type'        => 'linear',
-                'transport'   => 'sse',
-                'endpoint'    => 'https://mcp.linear.app/sse',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'linear,sprints,issues,roadmap',
-                'description' => 'Linear MCP Server für Sprints, Roadmaps, Triage und Issue-Automatisierung.',
-            ),
-            array(
-                'id'          => 'huggingface-mcp',
-                'category'    => 'AI Models',
-                'name'        => 'Hugging Face Hub MCP',
-                'type'        => 'huggingface',
-                'transport'   => 'streamable-http',
-                'endpoint'    => 'https://huggingface.co/mcp',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'huggingface,models,datasets,spaces',
-                'description' => 'Durchsuche Modelle, Datasets, Papers und Spaces direkt über Hugging Face MCP.',
-            ),
-            array(
-                'id'          => 'figma-dev-mcp',
-                'category'    => 'Design & Web',
-                'name'        => 'Figma Design-to-Code MCP',
-                'type'        => 'figma',
-                'transport'   => 'streamable-http',
-                'endpoint'    => 'https://mcp.figma.com/mcp',
-                'auth_type'   => 'bearer',
-                'auth_header' => 'Authorization',
-                'tags'        => 'figma,design,tokens,ui',
-                'description' => 'Extrahiere Design-Tokens, Layouts und Komponenten direkt aus Figma.',
-            ),
-            array(
-                'id'          => 'chrome-devtools-mcp',
-                'category'    => 'Design & Web',
-                'name'        => 'Chrome DevTools & Lighthouse MCP',
-                'type'        => 'devtools',
-                'transport'   => 'stdio-bridge',
-                'endpoint'    => 'npx -y chrome-devtools-mcp@latest',
-                'auth_type'   => 'none',
-                'auth_header' => 'Authorization',
-                'tags'        => 'chrome,a11y,cwv,debugging,browser',
-                'description' => 'Browser-Automation, LCP/CWV Performance Traces und Accessibility-Audits.',
-            ),
-            array(
-                'id'          => 'sequential-thinking-mcp',
-                'category'    => 'AI Reasoning',
-                'name'        => 'Sequential Thinking Reference MCP',
-                'type'        => 'reasoning',
-                'transport'   => 'stdio-bridge',
-                'endpoint'    => 'npx -y @modelcontextprotocol/server-sequential-thinking',
-                'auth_type'   => 'none',
-                'auth_header' => 'Authorization',
-                'tags'        => 'reasoning,planning,mcp-reference',
-                'description' => 'Strukturiertes mehrstufiges Problemlösen für komplexe Agenten-Tasks.',
-            ),
-            array(
-                'id'          => 'ollama-local-llm',
-                'category'    => 'Local / Homelab',
-                'name'        => 'Ollama Local Inference Node',
-                'type'        => 'ollama',
-                'transport'   => 'rest',
-                'endpoint'    => 'http://127.0.0.1:11434/api/tags',
-                'auth_type'   => 'none',
-                'auth_header' => 'Authorization',
-                'tags'        => 'ollama,local,homelab,privacy',
-                'description' => 'Lokaler Open-Weights LLM Server (benötigt „Lokale Endpunkte erlauben“ in den Einstellungen).',
-            ),
+            'total'       => count($all),
+            'categories'  => $cats,
+            'zero_auth'   => $zero_auth,
+            'mcp_native'  => $mcp_native,
         );
     }
 

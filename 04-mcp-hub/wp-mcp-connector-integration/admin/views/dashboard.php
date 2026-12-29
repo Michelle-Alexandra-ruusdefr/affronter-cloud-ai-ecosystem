@@ -151,30 +151,64 @@ $theme = $ctx['theme'];
         <div id="mcp-batch-probe-bar" class="mcp-batch-result" hidden></div>
     </section>
 
-    <!-- MARS-PALETTE EXCEL-STYLE CONNECTOR MATRIX -->
+    <!-- 500 MCP CONNECTORS & INTEGRATIONS MEGA-CATALOG LAUNCHPAD -->
+    <?php $cat_sum = $ctx['catalog_summary']; ?>
+    <section class="mcp-section mcp-catalog-launchpad">
+        <div class="mcp-section-head">
+            <h2>🌌 500 MCP-Connectors &amp; Integrationen — Mega-Katalog (<?php echo intval($cat_sum['total']); ?> Vorlagen · <?php echo count($cat_sum['categories']); ?> Kategorien)</h2>
+            <span class="mcp-chip mcp-chip-mars"><?php echo intval($cat_sum['zero_auth']); ?> sofort ohne Auth testbar</span>
+        </div>
+        <p class="mcp-muted" style="margin-top:0;">
+            Installiere gezielt einzelne Dienste, komplette Kategorien, alle <strong><?php echo intval($cat_sum['zero_auth']); ?> Zero-Auth-Integrationen</strong> (sofort 200 OK ohne API-Key — z. B. Cloudflare Docs MCP, Context7 MCP, DeepWiki MCP, NASA Mars API, Open-Meteo, EZB-Kurse) oder direkt das <strong>komplette 500er-Ökosystem</strong> mit automatischer Duplikatsprüfung.
+        </p>
+        <div class="mcp-btn-row" style="margin-top:12px;">
+            <a href="<?php echo esc_url(admin_url('admin.php?page=mcp-connector-list#blueprints')); ?>" class="mcp-pill mcp-pill-mars">
+                🔎 Alle <?php echo intval($cat_sum['total']); ?> MCP-Connectors durchsuchen
+            </a>
+            <button type="button" class="mcp-pill mcp-pill-success" onclick="mcpInstallBatch('zero_auth', '', this)">
+                ⚡ <?php echo intval($cat_sum['zero_auth']); ?> Zero-Auth Connectors sofort installieren
+            </button>
+            <button type="button" class="mcp-pill mcp-pill-navy" onclick="mcpInstallBatch('all_500', '', this)">
+                🚀 Alle <?php echo intval($cat_sum['total']); ?> MCP-Connectors &amp; Integrationen installieren
+            </button>
+        </div>
+    </section>
+
+    <!-- MARS-PALETTE EXCEL-STYLE CONNECTOR MATRIX (500+ Ready with Live Search & Pagination) -->
     <section class="mcp-section">
         <div class="mcp-section-head">
-            <h2>📊 MCP-Flotten-Matrix (Mars-Ocker Excel-Ansicht)</h2>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a href="<?php echo esc_url(admin_url('admin.php?page=mcp-connector-list')); ?>" class="mcp-pill mcp-pill-small mcp-pill-navy">Alle verwalten &amp; 20+ Blueprints →</a>
+            <h2>📊 MCP-Flotten-Matrix (<?php echo count($connectors); ?> installiert · Mars-Ocker Excel-Ansicht)</h2>
+            <div class="mcp-btn-row">
+                <input type="search" id="mcp-dash-search" placeholder="Flotte durchsuchen…" oninput="mcpRenderDashMatrix()" style="padding:6px 12px;border-radius:999px;border:1px solid var(--mcp-border);background:var(--mcp-surface-alt);color:var(--mcp-text);font-size:12px;min-width:190px;" />
+                <select id="mcp-dash-pagesize" onchange="mcpRenderDashMatrix(1)" style="padding:6px 10px;border-radius:999px;border:1px solid var(--mcp-border);background:var(--mcp-surface-alt);color:var(--mcp-text);font-size:12px;">
+                    <option value="25" selected>25 / Seite</option>
+                    <option value="50">50 / Seite</option>
+                    <option value="100">100 / Seite</option>
+                    <option value="250">250 / Seite</option>
+                    <option value="500">Alle 500</option>
+                </select>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=mcp-connector-list')); ?>" class="mcp-pill mcp-pill-small mcp-pill-navy">Flotten-Manager &amp; 500-Katalog →</a>
             </div>
         </div>
 
         <?php if (!empty($connectors)) : ?>
         <div class="mcp-excel-wrapper" tabindex="0" role="region" aria-labelledby="mcp-fleet-caption">
-            <table class="mcp-excel-table">
+            <table class="mcp-excel-table" id="mcp-dash-matrix-table">
                 <caption id="mcp-fleet-caption" class="mcp-sr-only">Übersicht konfigurierter MCP Connectors</caption>
                 <thead>
                     <tr class="mcp-excel-colbar">
-                        <th>#</th><th>A · Connector</th><th>B · Transport</th><th>C · Environment</th><th>D · Health &amp; Latenz</th><th>E · MCP Capabilities</th><th>F · Aktionen</th>
+                        <th>#</th><th>A · Connector</th><th>B · Transport</th><th>C · Auth &amp; Env</th><th>D · Health &amp; Latenz</th><th>E · MCP Capabilities</th><th>F · Aktionen</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach (array_slice($connectors, 0, 12) as $idx => $c) :
+                    <?php foreach ($connectors as $idx => $c) :
                         $tools = json_decode($c->discovered_tools ?? '[]', true);
                         $tcnt  = is_array($tools) ? count($tools) : 0;
+                        $has_key = trim(MCP_Connector_Database::decrypt_secret($c->api_key ?? '')) !== '';
+                        $needs_token = (($c->auth_type ?? 'none') !== 'none') && !$has_key;
+                        $search_str = strtolower($c->name . ' ' . $c->type . ' ' . $c->endpoint . ' ' . $c->transport . ' ' . $c->tags . ' ' . $c->health_status);
                     ?>
-                    <tr>
+                    <tr class="mcp-dash-row" data-id="<?php echo intval($c->id); ?>" data-search="<?php echo esc_attr($search_str); ?>">
                         <th scope="row" class="mcp-excel-rownum"><?php echo intval($idx + 1); ?></th>
                         <td>
                             <strong><?php echo esc_html($c->name); ?></strong>
@@ -184,7 +218,19 @@ $theme = $ctx['theme'];
                             <span class="mcp-chip mcp-chip-navy"><?php echo esc_html($c->transport); ?></span>
                             <span class="mcp-chip mcp-chip-ochre"><?php echo esc_html($c->type); ?></span>
                         </td>
-                        <td><span class="mcp-chip mcp-chip-info"><?php echo esc_html($c->environment); ?></span></td>
+                        <td>
+                            <span class="mcp-chip mcp-chip-info"><?php echo esc_html($c->environment); ?></span>
+                            <?php if ($needs_token) : ?>
+                                <button type="button" class="mcp-chip mcp-chip-warning mcp-token-cta"
+                                        onclick="mcpOpenQuickToken(<?php echo intval($c->id); ?>, '<?php echo esc_js($c->name); ?>', '<?php echo esc_js($c->auth_type); ?>', '<?php echo esc_js($c->auth_header ?: 'Authorization'); ?>', '<?php echo esc_js($c->endpoint); ?>')">
+                                    🔑 Token fehlt
+                                </button>
+                            <?php elseif (($c->auth_type ?? 'none') === 'none') : ?>
+                                <span class="mcp-chip mcp-chip-success">No-Auth</span>
+                            <?php else : ?>
+                                <span class="mcp-chip mcp-chip-success">🔐 Auth OK</span>
+                            <?php endif; ?>
+                        </td>
                         <td>
                             <span class="mcp-status-badge mcp-health-<?php echo esc_attr($c->health_status); ?>"><?php echo esc_html($c->health_status); ?></span>
                             <?php if ($c->last_latency_ms > 0) : ?>
@@ -197,6 +243,12 @@ $theme = $ctx['theme'];
                         </td>
                         <td>
                             <div class="mcp-btn-row">
+                                <?php if ($needs_token) : ?>
+                                    <button type="button" class="mcp-pill mcp-pill-small mcp-pill-warning"
+                                            onclick="mcpOpenQuickToken(<?php echo intval($c->id); ?>, '<?php echo esc_js($c->name); ?>', '<?php echo esc_js($c->auth_type); ?>', '<?php echo esc_js($c->auth_header ?: 'Authorization'); ?>', '<?php echo esc_js($c->endpoint); ?>')">
+                                        🔑 Token
+                                    </button>
+                                <?php endif; ?>
                                 <button type="button" class="mcp-pill mcp-pill-small mcp-pill-ochre" onclick="mcpProbeConnector(<?php echo intval($c->id); ?>, this)">Probe</button>
                                 <button type="button" class="mcp-pill mcp-pill-small mcp-pill-navy" onclick="mcpEditConnector(<?php echo intval($c->id); ?>)">Edit</button>
                                 <a class="mcp-pill mcp-pill-small mcp-pill-mars" href="<?php echo esc_url(admin_url('admin.php?page=mcp-connector-playground&connector_id=' . intval($c->id))); ?>">Run</a>
@@ -207,12 +259,14 @@ $theme = $ctx['theme'];
                 </tbody>
             </table>
         </div>
+        <div id="mcp-dash-pagination" class="mcp-pagination-bar"></div>
         <?php else : ?>
             <div class="mcp-empty-state">
-                <p>Noch keine MCP-Connectors angelegt! Installiere z. B. <strong>Affronter MCP Hub</strong>, <strong>GitHub MCP</strong>, <strong>Cloudflare Docs MCP</strong> oder <strong>n8n</strong> mit einem Klick.</p>
+                <p>Noch keine MCP-Connectors installiert! Nutze oben den <strong>500-Connector Mega-Katalog</strong> (inkl. <?php echo intval($cat_sum['zero_auth']); ?> sofort ohne API-Key testbaren Integrationen) oder lege deinen eigenen Connector an.</p>
                 <div style="display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap;">
                     <button type="button" class="mcp-pill mcp-pill-mars" onclick="mcpOpenAddConnector()">+ Ersten Connector anlegen</button>
-                    <a href="<?php echo esc_url(admin_url('admin.php?page=mcp-connector-list#blueprints')); ?>" class="mcp-pill mcp-pill-navy">🚀 20+ Blueprints öffnen</a>
+                    <button type="button" class="mcp-pill mcp-pill-success" onclick="mcpInstallBatch('zero_auth', '', this)">⚡ <?php echo intval($cat_sum['zero_auth']); ?> Zero-Auth installieren</button>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=mcp-connector-list#blueprints')); ?>" class="mcp-pill mcp-pill-navy">🌌 500-Katalog öffnen</a>
                 </div>
             </div>
         <?php endif; ?>

@@ -1,6 +1,6 @@
-# Affronter MCP Connector Integration — Computing Planet Edition (v2.0.0)
+# Affronter MCP Connector Integration — Computing Planet Edition (v2.1.0)
 
-**Version:** 2.0.0  
+**Version:** 2.1.0  
 **Ecosystem:** Affronter Cloud AI-Ecosystem  
 **Company:** Affronter II | AI-Development and Digital Services GmbH  
 **Head Office:** Leopoldstraße 2–8, 32051 Herford, Deutschland  
@@ -10,37 +10,21 @@
 
 ---
 
-## Highlights & Power-User Features (v2.0.0)
+## Highlights & Power-User Features (v2.1.0)
 
-- **Top Corporate Ecosystem Header**: Displays `Affronter Cloud AI-Ecosystem & Affronter II | AI-Development and Digital Services & Affronter II | Mars Cosmetics and Perfumes` prominently at the top of the plugin dashboard.
-- **Full-Width Computing-Planet Hero Banner (1400 × 650 px)**:
-  - Spans 100% of the WordPress pageview width right at the top of the dashboard.
-  - Upload via **WordPress Media Library** OR **Direct Drag & Drop / File Upload** with automatic `1400 × 650 px` resolution validation.
-  - Focal-point (`object-position`), fit (`cover`/`contain`), scrim opacity, all-pages toggle, and crisp built-in 1400×650 Mars Computing-Planet SVG fallback.
-  - Built-in **Gemini Prompt & Metadata Modal** for 1-click prompt copying.
-- **Signature Affronter Mars Sol Dashboard**:
-  - **Row 1 (5 Mars & Solar System Magic Cards)** with live 1s Mars Sol Date (MSD) & Coordinated Mars Time (MTC) ticker.
-  - **Row 2 (5 Operational MCP Telemetry Magic Cards)** with 3px hover lift.
-  - **10 Live World Clocks** (New York, Berlin, Zürich, Johannesburg, Mexiko-Stadt, Sydney, Moskau, Wladiwostok, Südpol, Nordpol).
-  - **Mars-Palette Excel-Style Tables** & **9-Language Switcher** (`de`, `en`, `ru`, `it`, `es`, `pt`, `fr`, `zh-tw`, `ja`) + **Mars Light / Mars Night** theme toggle.
-- **Real MCP JSON-RPC 2.0 Engine & Capability Discovery**:
-  - Supports `streamable-http` (MCP 2025-03-26), `sse`, `rest`, `stdio-bridge`, and `webhook`.
-  - Automated `initialize` → `tools/list`, `resources/list`, `prompts/list` discovery and caching.
-- **Interactive MCP JSON-RPC 2.0 Playground**:
-  - Fire live JSON-RPC calls against any connector or the built-in WordPress MCP Server, click discovered tools to auto-populate `tools/call` arguments, inspect HTTP status/latency/JSON, and copy as `cURL`.
-- **Built-in WordPress MCP Server (`/wp-json/mcp-connector/v1/mcp`)**:
-  - Exposes safe WordPress tools (`wp_list_posts`, `wp_get_post`, `wp_list_categories_tags`, `wp_list_connectors`, `wp_site_health_info`, and Draft-Only `wp_create_draft`) protected by **SHA-256 Scoped Bearer Tokens** (`read` / `draft` / `admin`).
-- **Universal AI IDE Client Config Generator**:
-  - 1-click export for **Claude Desktop**, **Cursor**, **VS Code / GitHub Copilot**, **Google Antigravity / Gemini**, **Windsurf / Cline**, and **Docker `.env`** (secrets masked as `${ENV_VAR}` by default).
-- **20+ Geek MCP Connector Blueprints & JSON/`mcpServers` Importer**:
-  - 1-click templates for Affronter MCP Hub, GitHub, Cloudflare, Gemini, Anthropic, OpenAI, Firebase, Docker MCP Toolkit, n8n, Supabase, Databricks, Stripe, Notion, Slack, Linear, Hugging Face, Figma, Chrome DevTools, Sequential Thinking, and Ollama.
-- **Zero-Trust Security, Circuit Breaker, Cron Watchdog & Webhook Alerts**:
-  - AES-256-CBC secret encryption at rest, SSRF Guard (cloud metadata always blocked; local dev opt-in), automatic Circuit Breaker with cooldown, WP-Cron health watchdog, Slack/Discord/n8n & email alerts, and secret-redacted Audit Logs.
-- **Geek Command Palette (`⌘K` / `Ctrl+K`) + Shortcodes + WP Dashboard Widget**:
-  - Shortcodes: `[mcp_connector_status]`, `[mcp_mars_sol_clock]`, `[mcp_connector_directory]`.
+- **500 Curated MCP Connectors & Integrations Mega-Catalog (`assets/mcp-catalog-500.json`)**:
+  - 500 unique real-world connectors across **20 categories** (25 per category), including **136 Zero-Auth endpoints** ready to test immediately (`200 OK` without API keys).
+  - Full client-side search, auth/transport filters, pagination (`24 / 60 / 120 / All 500`), 1-click single install, category install (25), Zero-Auth Pack install (136), multi-select batch install, or All-500 install with automatic deduplication.
+- **Smart 401 Authorization Header Assistant & GitHub MCP Fix**:
+  - Automatically sends `MCP-Protocol-Version: 2025-03-26`, auto-strips accidental duplicate `Bearer ` prefixes, flags auth-missing connectors with a `🔑 Token fehlt` badge, and opens a 1-click AES-256-CBC Quick-Token modal when HTTP 401/403 occurs (without falsely tripping the Circuit Breaker).
+- **Chunked Async Batch Probe**:
+  - Probes up to 500+ installed connectors in parallel batches of 4 with live progress bar and Stop control — zero PHP execution timeouts.
+- **Top Corporate Ecosystem Header & Full-Width 1400 × 650 Computing-Planet Banner Studio**:
+  - Displays `Affronter Cloud AI-Ecosystem & Affronter II | AI-Development and Digital Services & Affronter II | Mars Cosmetics and Perfumes` at the top, followed by the full-width 1400×650 banner with Drag & Drop + WP Media Library upload and built-in Gemini Prompt Modal.
+- **Affronter Mars Sol Dashboard + 10 World Clocks + 9 Languages + Mars Night Mode**.
+- **Interactive JSON-RPC 2.0 Playground, Built-in WordPress MCP Server (`/wp-json/mcp-connector/v1/mcp`), Universal AI-IDE Config Generator, Zero-Trust SSRF Guard, Circuit Breaker, Cron Watchdog, SVG Telemetry Charts & `⌘K` Command Palette**.
 
 ## Installation
 
-1. Upload `mcp-connector-integration-2.0.0.zip` via **WordPress Admin → Plugins → Add New → Upload Plugin**.
-2. Activate the plugin (automatically upgrades existing v1.0.0 tables safely via `dbDelta`).
-3. Open **MCP Connectors → Command Center** and upload your Gemini 1400×650 Computing-Planet Banner!
+1. Upload `mcp-connector-integration-2.1.0.zip` via **WordPress Admin → Plugins → Add New → Upload Plugin** (or replace v2.0.0 directly).
+2. Activate the plugin and open **MCP Connectors → Command Center**.

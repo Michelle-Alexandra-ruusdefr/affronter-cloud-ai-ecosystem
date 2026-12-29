@@ -35,8 +35,11 @@ class MCP_Connector_Admin {
         add_action('wp_ajax_mcp_test_all_connectors', array($this, 'ajax_test_all_connectors'));
         add_action('wp_ajax_mcp_playground_call', array($this, 'ajax_playground_call'));
 
-        // Blueprints, Import/Export & Client Config Generator
+        // Blueprints (500 Catalog), Import/Export & Client Config Generator
         add_action('wp_ajax_mcp_install_blueprint', array($this, 'ajax_install_blueprint'));
+        add_action('wp_ajax_mcp_install_blueprint_batch', array($this, 'ajax_install_blueprint_batch'));
+        add_action('wp_ajax_mcp_quick_set_token', array($this, 'ajax_quick_set_token'));
+        add_action('wp_ajax_mcp_get_catalog_json', array($this, 'ajax_get_catalog_json'));
         add_action('wp_ajax_mcp_export_bundle', array($this, 'ajax_export_bundle'));
         add_action('wp_ajax_mcp_import_bundle', array($this, 'ajax_import_bundle'));
         add_action('wp_ajax_mcp_generate_config', array($this, 'ajax_generate_config'));
@@ -155,15 +158,16 @@ class MCP_Connector_Admin {
             }
         }
         return array(
-            'page_slug'     => $page_slug,
-            'settings'      => $settings,
-            'lang'          => $lang,
-            'theme'         => $theme,
-            'banner_url'    => $banner_url,
-            'banner_width'  => $banner_w,
-            'banner_height' => $banner_h,
+            'page_slug'        => $page_slug,
+            'settings'         => $settings,
+            'lang'             => $lang,
+            'theme'            => $theme,
+            'banner_url'       => $banner_url,
+            'banner_width'     => $banner_w,
+            'banner_height'    => $banner_h,
             'banner_is_custom' => !empty($settings['banner_url']),
-            'gemini_pack'   => MCP_Connector_Presets::get_gemini_banner_pack(),
+            'gemini_pack'      => MCP_Connector_Presets::get_gemini_banner_pack(),
+            'catalog_summary'  => MCP_Connector_Presets::get_catalog_summary(),
         );
     }
 
@@ -445,25 +449,159 @@ class MCP_Connector_Admin {
     public function ajax_install_blueprint() {
         $this->verify_ajax_admin();
         $bp_id = sanitize_key($_POST['blueprint_id'] ?? '');
-        foreach (MCP_Connector_Presets::get_blueprints() as $bp) {
-            if ($bp['id'] === $bp_id) {
-                $new_id = MCP_Connector_Database::add_connector(array(
-                    'name'        => $bp['name'],
-                    'type'        => $bp['type'],
-                    'transport'   => $bp['transport'],
-                    'endpoint'    => $bp['endpoint'],
-                    'auth_type'   => $bp['auth_type'],
-                    'auth_header' => $bp['auth_header'],
-                    'tags'        => $bp['tags'],
-                    'description' => $bp['description'],
-                    'status'      => ($bp['auth_type'] === 'none') ? 'active' : 'inactive',
-                ));
-                if ($new_id) {
-                    wp_send_json_success(array('id' => $new_id, 'message' => sprintf('Blueprint „%s“ installiert!', $bp['name'])));
-                }
+        $bp    = MCP_Connector_Presets::get_blueprint_by_id($bp_id);
+        if (!$bp) {
+            wp_send_json_error(array('message' => 'Blueprint nicht gefunden.'));
+        }
+        $new_id = MCP_Connector_Database::add_connector(array(
+            'name'        => $bp['name'],
+            'type'        => $bp['type'],
+            'transport'   => $bp['transport'],
+            'endpoint'    => $bp['endpoint'],
+            'auth_type'   => $bp['auth_type'],
+            'auth_header' => $bp['auth_header'],
+            'tags'        => $bp['tags'],
+            'description' => $bp['description'],
+            'status'      => ($bp['auth_type'] === 'none') ? 'active' : 'inactive',
+        ));
+        if ($new_id) {
+            wp_send_json_success(array(
+                'id'            => $new_id,
+                'auth_required' => ($bp['auth_type'] !== 'none'),
+                'message'       => sprintf('„%s“ installiert!%s', $bp['name'], ($bp['auth_type'] !== 'none') ? ' (Benötigt Auth-Token — klicke auf 🔑 Token setzen)' : ''),
+            ));
+        }
+        wp_send_json_error(array('message' => 'Installation fehlgeschlagen.'));
+    }
+
+    /**
+     * Batch-install connectors from the 500-connector catalog (by IDs, Category, Zero-Auth Pack, or All 500).
+     * Automatically deduplicates against already-installed connectors!
+     */
+    public function ajax_install_blueprint_batch() {
+        $this->verify_ajax_admin();
+        $mode     = sanitize_key($_POST['mode'] ?? 'ids');
+        $category = sanitize_text_field(wp_unslash($_POST['category'] ?? ''));
+        $ids      = isset($_POST['ids']) ? array_map('sanitize_key', (array) $_POST['ids']) : array();
+
+        $all = MCP_Connector_Presets::get_blueprints();
+        $selected = array();
+
+        if ($mode === 'all_500') {
+            $selected = $all;
+        } elseif ($mode === 'zero_auth') {
+            $selected = array_values(array_filter($all, function($b) {
+                return ($b['auth_type'] ?? '') === 'none';
+            }));
+        } elseif ($mode === 'category' && $category !== '') {
+            $selected = array_values(array_filter($all, function($b) use ($category) {
+                return ($b['category'] ?? '') === $category;
+            }));
+        } elseif (!empty($ids)) {
+            $id_set = array_flip($ids);
+            $selected = array_values(array_filter($all, function($b) use ($id_set) {
+                return isset($id_set[$b['id'] ?? '']);
+            }));
+        }
+
+        if (empty($selected)) {
+            wp_send_json_error(array('message' => 'Keine passenden Katalog-Einträge gefunden.'));
+        }
+
+        // Build deduplication index of already installed connectors
+        $existing = MCP_Connector_Database::get_connectors();
+        $seen = array();
+        foreach ($existing as $ex) {
+            $seen[strtolower(trim($ex->name)) . '|' . strtolower(trim($ex->endpoint))] = true;
+        }
+
+        $installed = 0;
+        $skipped   = 0;
+        foreach ($selected as $bp) {
+            $key = strtolower(trim($bp['name'])) . '|' . strtolower(trim($bp['endpoint']));
+            if (isset($seen[$key])) {
+                $skipped++;
+                continue;
+            }
+            $ok = MCP_Connector_Database::add_connector(array(
+                'name'        => $bp['name'],
+                'type'        => $bp['type'],
+                'transport'   => $bp['transport'],
+                'endpoint'    => $bp['endpoint'],
+                'auth_type'   => $bp['auth_type'],
+                'auth_header' => $bp['auth_header'],
+                'tags'        => $bp['tags'],
+                'description' => $bp['description'],
+                'status'      => ($bp['auth_type'] === 'none') ? 'active' : 'inactive',
+            ));
+            if ($ok) {
+                $seen[$key] = true;
+                $installed++;
             }
         }
-        wp_send_json_error(array('message' => 'Blueprint nicht gefunden.'));
+
+        wp_send_json_success(array(
+            'installed' => $installed,
+            'skipped'   => $skipped,
+            'total'     => count($selected),
+            'message'   => sprintf('%d MCP-Connector(s) installiert (%d bereits vorhanden übersprungen)!', $installed, $skipped),
+        ));
+    }
+
+    /**
+     * Quick-Set Authorization Token for any connector (solves 401 in 1 step) and optionally probes immediately.
+     */
+    public function ajax_quick_set_token() {
+        $this->verify_ajax_admin();
+        $id          = intval($_POST['id'] ?? 0);
+        $token       = trim((string) wp_unslash($_POST['api_key'] ?? ''));
+        $auth_type   = sanitize_key($_POST['auth_type'] ?? 'bearer');
+        $auth_header = sanitize_text_field(wp_unslash($_POST['auth_header'] ?? 'Authorization'));
+        $auto_probe  = !empty($_POST['auto_probe']);
+
+        $existing = MCP_Connector_Database::get_connector($id);
+        if (!$existing) {
+            wp_send_json_error(array('message' => 'Connector nicht gefunden.'));
+        }
+        if ($token === '') {
+            wp_send_json_error(array('message' => 'Bitte einen gültigen Token / API-Key eingeben.'));
+        }
+
+        // Auto-strip accidental leading "Bearer " if Bearer auth
+        if ($auth_type === 'bearer') {
+            $token = preg_replace('/^Bearer\s+/i', '', $token);
+        }
+
+        $ok = MCP_Connector_Database::update_connector($id, array(
+            'api_key'     => $token,
+            'auth_type'   => $auth_type,
+            'auth_header' => $auth_header ?: 'Authorization',
+            'status'      => 'active',
+        ));
+        if (!$ok) {
+            wp_send_json_error(array('message' => 'Token konnte nicht gespeichert werden.'));
+        }
+
+        $probe_result = null;
+        if ($auto_probe) {
+            $probe_result = MCP_Connector_Client::probe_and_discover($id);
+        }
+
+        wp_send_json_success(array(
+            'message' => 'Authorization-Token verschlüsselt (AES-256-CBC) gespeichert!',
+            'probe'   => is_wp_error($probe_result) ? null : $probe_result,
+        ));
+    }
+
+    /**
+     * Serve the 500-connector catalog JSON to the admin UI for instant client-side filtering & pagination.
+     */
+    public function ajax_get_catalog_json() {
+        $this->verify_ajax_admin();
+        wp_send_json_success(array(
+            'summary' => MCP_Connector_Presets::get_catalog_summary(),
+            'items'   => MCP_Connector_Presets::get_blueprints(),
+        ));
     }
 
     public function ajax_export_bundle() {

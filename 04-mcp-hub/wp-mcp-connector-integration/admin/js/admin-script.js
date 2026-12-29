@@ -454,6 +454,71 @@
         });
     };
 
+    /* --- Quick-Token 401 Authorization Header Assistant --- */
+    window.mcpOpenQuickToken = function(id, name, authType, authHeader, endpoint, customHint) {
+        $('#mcp-qt-id').val(id);
+        $('#mcp-qt-title').text('🔑 Token setzen: ' + (name || 'MCP Connector'));
+        $('#mcp-qt-auth-type').val(authType && authType !== 'none' ? authType : 'bearer');
+        $('#mcp-qt-auth-header').val(authHeader || 'Authorization');
+        $('#mcp-qt-token').val('');
+        $('#mcp-qt-autoprobing').prop('checked', true);
+
+        const ep = (endpoint || '').toLowerCase();
+        let hint = customHint || '';
+        if (!hint) {
+            if (ep.includes('githubcopilot.com') || ep.includes('api.github.com')) {
+                hint = '<strong>GitHub MCP (HTTP 401 Fix):</strong> GitHub benötigt einen <code>Authorization: Bearer &lt;GITHUB_PAT&gt;</code> Header. Erstelle unter <em>GitHub → Settings → Developer settings → Personal access tokens</em> einen Fine-Grained oder Classic PAT (<code>github_pat_…</code> oder <code>ghp_…</code>) und füge ihn unten ein.';
+            } else if ((authType || 'bearer') === 'api_key_header') {
+                hint = '<strong>Custom Header Auth:</strong> Dieser Server erwartet den Header <code>' + escapeHtml(authHeader || 'X-API-Key') + ': &lt;API_KEY&gt;</code>.';
+            } else if (authType === 'basic') {
+                hint = '<strong>Basic Auth:</strong> Gib die Zugangsdaten im Format <code>benutzer:passwort</code> (oder Consumer Key:Secret) ein.';
+            } else {
+                hint = '<strong>Bearer Auth:</strong> Dieser Server erwartet <code>Authorization: Bearer &lt;TOKEN&gt;</code>. Füge nur den reinen Token ein (ein versehentliches „Bearer “ wird automatisch entfernt).';
+            }
+        }
+        $('#mcp-qt-hint-box').html(hint);
+        mcpOpenDialog('mcp-quick-token-dialog');
+        setTimeout(function() {
+            const inp = document.getElementById('mcp-qt-token');
+            if (inp) inp.focus();
+        }, 50);
+    };
+
+    window.mcpSubmitQuickToken = function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('mcp-qt-submit-btn');
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Speichere & teste…';
+        }
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_quick_set_token',
+            nonce: mcpConnector.nonce,
+            id: $('#mcp-qt-id').val(),
+            api_key: $('#mcp-qt-token').val(),
+            auth_type: $('#mcp-qt-auth-type').val(),
+            auth_header: $('#mcp-qt-auth-header').val(),
+            auto_probe: $('#mcp-qt-autoprobing').is(':checked') ? 1 : 0
+        }, function(resp) {
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = '🔐 Token speichern & testen';
+            }
+            if (resp.success) {
+                mcpCloseDialog('mcp-quick-token-dialog');
+                const probe = resp.data.probe;
+                if (probe) {
+                    mcpToast(probe.name + ': ' + probe.message, probe.ok ? 'success' : 'error');
+                } else {
+                    mcpToast(resp.data.message, 'success');
+                }
+                setTimeout(function() { location.reload(); }, 1000);
+            } else {
+                mcpToast((resp.data && resp.data.message) || 'Speichern fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
     window.mcpProbeConnector = function(id, btn) {
         const orig = btn ? btn.textContent : '';
         if (btn) {
@@ -471,6 +536,19 @@
             }
             if (resp.success) {
                 const d = resp.data;
+                if (d.auth_required) {
+                    mcpToast('🔑 ' + d.name + ': Authorization-Header / Token erforderlich (HTTP ' + d.http_status + ')', 'error');
+                    // Fetch connector details to prefill Quick-Token modal immediately!
+                    $.post(mcpConnector.ajaxUrl, {
+                        action: 'mcp_get_connector',
+                        nonce: mcpConnector.nonce,
+                        id: id
+                    }, function(cResp) {
+                        const c = cResp && cResp.success ? cResp.data : {};
+                        mcpOpenQuickToken(id, d.name, c.auth_type || 'bearer', c.auth_header || 'Authorization', c.endpoint || '', escapeHtml(d.message));
+                    });
+                    return;
+                }
                 mcpToast(d.name + ': ' + d.message, d.ok ? 'success' : 'error');
                 setTimeout(function() { location.reload(); }, 1100);
             } else {
@@ -479,42 +557,154 @@
         });
     };
 
-    window.mcpTestAllConnectors = function() {
+    /* --- Chunked Async Batch Probe (Supports 500+ Connectors without PHP Timeout!) --- */
+    let batchProbeAbort = false;
+    window.mcpStopBatchProbe = function() {
+        batchProbeAbort = true;
+    };
+
+    window.mcpTestAllConnectors = async function() {
         const bar = document.getElementById('mcp-batch-probe-bar');
-        if (bar) {
-            bar.hidden = false;
-            bar.textContent = '🛰️ Batch-Probe läuft über alle MCP-Connectors (JSON-RPC initialize + Capability Discovery)…';
+        const rows = Array.from(document.querySelectorAll('#mcp-connectors-list .mcp-connector-item, #mcp-dash-matrix-table .mcp-dash-row'));
+        const ids = rows.map(function(el) { return parseInt(el.dataset.id, 10); }).filter(Boolean);
+
+        if (!ids.length) {
+            mcpToast('Keine Connectors zum Testen vorhanden.', 'info');
+            return;
         }
-        $.post(mcpConnector.ajaxUrl, {
-            action: 'mcp_test_all_connectors',
-            nonce: mcpConnector.nonce
-        }, function(resp) {
-            if (resp.success) {
-                const d = resp.data;
-                if (bar) {
-                    bar.innerHTML = '<strong>' + d.message + '</strong> — ' +
-                        d.results.map(function(r) {
-                            return (r.ok ? '✅ ' : '❌ ') + r.name + ' (' + Math.round(r.latency_ms) + 'ms)';
-                        }).join(' · ');
+
+        batchProbeAbort = false;
+        let done = 0, okCnt = 0, authCnt = 0, errCnt = 0;
+        const total = ids.length;
+        const concurrency = 4;
+
+        function renderProgress(finished) {
+            if (!bar) return;
+            bar.hidden = false;
+            const pct = Math.round((done / total) * 100);
+            bar.innerHTML =
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+                '<strong>🛰️ ' + (finished ? 'Batch-Probe abgeschlossen' : 'Chunked Batch-Probe läuft') + ': ' + done + ' / ' + total + ' (' + pct + '%)</strong>' +
+                '<span>✅ ' + okCnt + ' OK · 🔑 ' + authCnt + ' Token fehlt (401) · ❌ ' + errCnt + ' Fehler</span>' +
+                (finished ? '' : '<button type="button" class="mcp-pill mcp-pill-small mcp-pill-danger" onclick="mcpStopBatchProbe()">⏹ Stoppen</button>') +
+                '</div>' +
+                '<div class="mcp-progress-track"><div class="mcp-progress-fill" style="width:' + pct + '%"></div></div>';
+        }
+
+        renderProgress(false);
+        let cursor = 0;
+
+        async function worker() {
+            while (cursor < ids.length && !batchProbeAbort) {
+                const cid = ids[cursor++];
+                try {
+                    const resp = await $.post(mcpConnector.ajaxUrl, {
+                        action: 'mcp_probe_connector',
+                        nonce: mcpConnector.nonce,
+                        id: cid
+                    });
+                    if (resp && resp.success && resp.data) {
+                        if (resp.data.ok) okCnt++;
+                        else if (resp.data.auth_required) authCnt++;
+                        else errCnt++;
+                    } else {
+                        errCnt++;
+                    }
+                } catch (e) {
+                    errCnt++;
                 }
-                mcpToast(d.message, d.failed === 0 ? 'success' : 'info');
-            } else {
-                mcpToast('Batch-Probe fehlgeschlagen.', 'error');
+                done++;
+                renderProgress(false);
+            }
+        }
+
+        const workers = [];
+        for (let i = 0; i < Math.min(concurrency, ids.length); i++) {
+            workers.push(worker());
+        }
+        await Promise.all(workers);
+        renderProgress(true);
+        mcpToast('Batch-Probe fertig: ' + okCnt + ' OK, ' + authCnt + ' brauchen Auth-Token, ' + errCnt + ' Fehler.', errCnt === 0 ? 'success' : 'info');
+    };
+
+    /* --- Paginated Fleet Manager (Handles 500+ Installed Connectors Effortlessly) --- */
+    let fleetPage = 1;
+    window.mcpFilterFleet = function(page) {
+        if (page) fleetPage = page;
+        const q = ($('#mcp-fleet-search').val() || '').toLowerCase();
+        const tr = $('#mcp-fleet-transport').val() || 'all';
+        const st = $('#mcp-fleet-status').val() || 'all';
+        const au = $('#mcp-fleet-auth').val() || 'all';
+        const pageSize = parseInt($('#mcp-fleet-pagesize').val() || '25', 10);
+
+        const allItems = Array.from(document.querySelectorAll('#mcp-connectors-list .mcp-connector-item'));
+        const matched = allItems.filter(function(item) {
+            const matchQ = !q || (item.dataset.search || '').includes(q);
+            const matchT = tr === 'all' || item.dataset.transport === tr;
+            const matchS = st === 'all' || item.dataset.status === st;
+            const matchA = au === 'all' || item.dataset.auth === au;
+            return matchQ && matchT && matchS && matchA;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+        if (fleetPage > totalPages) fleetPage = totalPages;
+        const start = (fleetPage - 1) * pageSize;
+        const visibleSet = new Set(matched.slice(start, start + pageSize));
+
+        allItems.forEach(function(item) {
+            item.style.display = visibleSet.has(item) ? '' : 'none';
+        });
+
+        renderPaginationBar('mcp-fleet-pagination', matched.length, fleetPage, totalPages, pageSize, 'mcpFilterFleet');
+    };
+
+    window.mcpToggleSelectAllVisible = function(checked) {
+        document.querySelectorAll('#mcp-connectors-list .mcp-connector-item').forEach(function(item) {
+            if (item.style.display !== 'none') {
+                const cb = item.querySelector('.mcp-bulk-checkbox');
+                if (cb) cb.checked = checked;
             }
         });
     };
 
-    window.mcpFilterFleet = function() {
-        const q = ($('#mcp-fleet-search').val() || '').toLowerCase();
-        const tr = $('#mcp-fleet-transport').val() || 'all';
-        const st = $('#mcp-fleet-status').val() || 'all';
-        document.querySelectorAll('#mcp-connectors-list .mcp-connector-item').forEach(function(item) {
-            const matchQ = !q || (item.dataset.search || '').includes(q);
-            const matchT = tr === 'all' || item.dataset.transport === tr;
-            const matchS = st === 'all' || item.dataset.status === st;
-            item.style.display = (matchQ && matchT && matchS) ? '' : 'none';
+    /* --- Paginated Dashboard Mars-Excel Matrix (500+ Ready) --- */
+    let dashPage = 1;
+    window.mcpRenderDashMatrix = function(page) {
+        if (page) dashPage = page;
+        const table = document.getElementById('mcp-dash-matrix-table');
+        if (!table) return;
+        const q = ($('#mcp-dash-search').val() || '').toLowerCase();
+        const pageSize = parseInt($('#mcp-dash-pagesize').val() || '25', 10);
+        const rows = Array.from(table.querySelectorAll('tbody .mcp-dash-row'));
+        const matched = rows.filter(function(r) {
+            return !q || (r.dataset.search || '').includes(q);
         });
+        const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+        if (dashPage > totalPages) dashPage = totalPages;
+        const start = (dashPage - 1) * pageSize;
+        const vis = new Set(matched.slice(start, start + pageSize));
+        rows.forEach(function(r) { r.style.display = vis.has(r) ? '' : 'none'; });
+        renderPaginationBar('mcp-dash-pagination', matched.length, dashPage, totalPages, pageSize, 'mcpRenderDashMatrix');
     };
+
+    function renderPaginationBar(hostId, totalItems, currentPage, totalPages, pageSize, fnName) {
+        const host = document.getElementById(hostId);
+        if (!host) return;
+        if (totalItems === 0) {
+            host.innerHTML = '<span>0 Einträge gefunden</span>';
+            return;
+        }
+        const from = (currentPage - 1) * pageSize + 1;
+        const to = Math.min(totalItems, currentPage * pageSize);
+        let btns = '<button type="button" class="mcp-page-btn" ' + (currentPage <= 1 ? 'disabled' : '') + ' onclick="' + fnName + '(' + (currentPage - 1) + ')">← Zurück</button>';
+        const startP = Math.max(1, currentPage - 2);
+        const endP = Math.min(totalPages, currentPage + 2);
+        for (let p = startP; p <= endP; p++) {
+            btns += '<button type="button" class="mcp-page-btn ' + (p === currentPage ? 'is-active' : '') + '" onclick="' + fnName + '(' + p + ')">' + p + '</button>';
+        }
+        btns += '<button type="button" class="mcp-page-btn" ' + (currentPage >= totalPages ? 'disabled' : '') + ' onclick="' + fnName + '(' + (currentPage + 1) + ')">Weiter →</button>';
+        host.innerHTML = '<span>Zeige <strong>' + from + '–' + to + '</strong> von <strong>' + totalItems + '</strong> (Seite ' + currentPage + '/' + totalPages + ')</span><div class="mcp-page-btns">' + btns + '</div>';
+    }
 
     window.mcpApplyBulkAction = function() {
         const act = $('#mcp-bulk-select').val();
@@ -542,14 +732,114 @@
         });
     };
 
-    window.mcpFilterBlueprints = function(cat, btn) {
-        document.querySelectorAll('.mcp-category-pills .mcp-cat-pill').forEach(function(b) {
+    /* --- 500 CURATED MCP CONNECTORS & INTEGRATIONS MEGA-CATALOG ENGINE --- */
+    let catalogItems = [];
+    let catalogCategory = 'all';
+    let catalogPage = 1;
+    const selectedCatalogIds = new Set();
+
+    function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function(m) {
+            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+        });
+    }
+
+    function loadCatalog500() {
+        const grid = document.getElementById('mcp-blueprint-grid');
+        if (!grid) return;
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_get_catalog_json',
+            nonce: mcpConnector.nonce
+        }, function(resp) {
+            if (resp && resp.success && resp.data && Array.isArray(resp.data.items)) {
+                catalogItems = resp.data.items;
+                mcpRenderCatalog(1);
+            } else {
+                const st = document.getElementById('mcp-catalog-status-line');
+                if (st) st.textContent = 'Katalog konnte nicht geladen werden.';
+            }
+        });
+    }
+
+    window.mcpSelectCatalogCategory = function(cat, btn) {
+        catalogCategory = cat || 'all';
+        document.querySelectorAll('#mcp-catalog-cat-pills .mcp-cat-pill').forEach(function(b) {
             b.classList.remove('is-active');
         });
         if (btn) btn.classList.add('is-active');
-        document.querySelectorAll('#mcp-blueprint-grid .mcp-blueprint-card').forEach(function(card) {
-            card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+        const catBtn = document.getElementById('mcp-cat-install-category-btn');
+        if (catBtn) {
+            catBtn.hidden = (catalogCategory === 'all');
+            catBtn.textContent = '📦 Kategorie „' + catalogCategory + '“ komplett installieren (25)';
+        }
+        mcpRenderCatalog(1);
+    };
+
+    window.mcpToggleCatalogItemSelect = function(id, checked) {
+        if (checked) selectedCatalogIds.add(id);
+        else selectedCatalogIds.delete(id);
+        const btn = document.getElementById('mcp-cat-install-selected-btn');
+        const cnt = document.getElementById('mcp-cat-sel-count');
+        if (cnt) cnt.textContent = String(selectedCatalogIds.size);
+        if (btn) btn.hidden = selectedCatalogIds.size === 0;
+    };
+
+    window.mcpRenderCatalog = function(page) {
+        if (page) catalogPage = page;
+        const grid = document.getElementById('mcp-blueprint-grid');
+        const statusLine = document.getElementById('mcp-catalog-status-line');
+        if (!grid) return;
+
+        const q = ($('#mcp-cat-search').val() || '').toLowerCase();
+        const authF = $('#mcp-cat-auth-filter').val() || 'all';
+        const trF = $('#mcp-cat-transport-filter').val() || 'all';
+        const pageSize = parseInt($('#mcp-cat-pagesize').val() || '24', 10);
+
+        const filtered = catalogItems.filter(function(item) {
+            if (catalogCategory !== 'all' && item.category !== catalogCategory) return false;
+            if (authF === 'none' && item.auth_type !== 'none') return false;
+            if (authF === 'auth' && item.auth_type === 'none') return false;
+            if (trF !== 'all' && item.transport !== trF) return false;
+            if (q) {
+                const hay = (item.name + ' ' + item.category + ' ' + item.type + ' ' + item.endpoint + ' ' + item.tags + ' ' + item.description).toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
         });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (catalogPage > totalPages) catalogPage = totalPages;
+        const start = (catalogPage - 1) * pageSize;
+        const slice = filtered.slice(start, start + pageSize);
+
+        if (statusLine) {
+            statusLine.innerHTML = '<strong>' + filtered.length + '</strong> von <strong>' + catalogItems.length + '</strong> MCP-Connectors &amp; Integrationen passen zur Auswahl.';
+        }
+
+        if (!slice.length) {
+            grid.innerHTML = '<div class="mcp-empty-state">Keine Treffer für diesen Filter.</div>';
+        } else {
+            grid.innerHTML = slice.map(function(bp) {
+                const isNoAuth = bp.auth_type === 'none';
+                const checked = selectedCatalogIds.has(bp.id) ? 'checked' : '';
+                return '<div class="mcp-blueprint-card">' +
+                    '<div class="mcp-bp-top">' +
+                        '<label class="mcp-bp-select-wrap"><input type="checkbox" ' + checked + ' onchange="mcpToggleCatalogItemSelect(\'' + escapeHtml(bp.id) + '\', this.checked)" /> Auswählen</label>' +
+                        '<span class="mcp-chip mcp-chip-navy">' + escapeHtml(bp.transport) + '</span>' +
+                        '<span class="mcp-chip ' + (isNoAuth ? 'mcp-chip-success' : 'mcp-chip-ochre') + '">' + (isNoAuth ? 'No-Auth' : ('🔑 ' + escapeHtml(bp.auth_type))) + '</span>' +
+                    '</div>' +
+                    '<h3>' + escapeHtml(bp.name) + '</h3>' +
+                    '<p>' + escapeHtml(bp.description) + '</p>' +
+                    '<code class="mcp-bp-endpoint" title="' + escapeHtml(bp.endpoint) + '">' + escapeHtml(bp.endpoint) + '</code>' +
+                    '<div class="mcp-bp-footer">' +
+                        '<span class="mcp-muted">' + escapeHtml(bp.category) + '</span>' +
+                        '<button type="button" class="mcp-pill mcp-pill-small mcp-pill-mars" onclick="mcpInstallBlueprint(\'' + escapeHtml(bp.id) + '\', this)">+ Installieren</button>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        renderPaginationBar('mcp-catalog-pagination', filtered.length, catalogPage, totalPages, pageSize, 'mcpRenderCatalog');
     };
 
     window.mcpInstallBlueprint = function(bpId, btn) {
@@ -562,11 +852,52 @@
             if (btn) btn.disabled = false;
             if (resp.success) {
                 mcpToast(resp.data.message, 'success');
-                setTimeout(function() { location.reload(); }, 600);
+                setTimeout(function() { location.reload(); }, 650);
             } else {
                 mcpToast('Installation fehlgeschlagen.', 'error');
             }
         });
+    };
+
+    window.mcpInstallBatch = function(mode, category, btn) {
+        if (mode === 'all_500' && !confirm('Alle 500 MCP-Connectors & Integrationen aus dem Katalog installieren? (Bereits vorhandene werden automatisch übersprungen.)')) {
+            return;
+        }
+        const orig = btn ? btn.textContent : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Installiere…';
+        }
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_install_blueprint_batch',
+            nonce: mcpConnector.nonce,
+            mode: mode,
+            category: category || '',
+            ids: mode === 'ids' ? Array.from(selectedCatalogIds) : []
+        }, function(resp) {
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = orig;
+            }
+            if (resp.success) {
+                mcpToast(resp.data.message, 'success');
+                setTimeout(function() { location.reload(); }, 800);
+            } else {
+                mcpToast((resp.data && resp.data.message) || 'Batch-Installation fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
+    window.mcpInstallCurrentCategory = function(btn) {
+        if (catalogCategory && catalogCategory !== 'all') {
+            mcpInstallBatch('category', catalogCategory, btn);
+        }
+    };
+
+    window.mcpInstallSelectedCatalog = function(btn) {
+        if (selectedCatalogIds.size > 0) {
+            mcpInstallBatch('ids', '', btn);
+        }
     };
 
     window.mcpToggleImportBox = function() {
@@ -999,17 +1330,19 @@
      * 10. GEEK COMMAND PALETTE (⌘K / Ctrl+K)
      * ========================================================================= */
     const COMMANDS = [
-        { label: '🏠 Command Center Dashboard',           key: 'dashboard home mars',     run: function() { location.href = mcpConnector.urls.dashboard; } },
-        { label: '🔌 Connectors & 20+ Blueprints',        key: 'connectors blueprints',   run: function() { location.href = mcpConnector.urls.connectors; } },
-        { label: '🧪 MCP JSON-RPC 2.0 Playground',        key: 'playground jsonrpc run',  run: function() { location.href = mcpConnector.urls.playground; } },
-        { label: '⚡ Client Configs (Claude/Cursor/VSCode)', key: 'config claude cursor vscode antigravity', run: function() { location.href = mcpConnector.urls.configs; } },
-        { label: '📊 Live-Telemetrie & Audit-Logs',       key: 'stats telemetry logs csv', run: function() { location.href = mcpConnector.urls.stats; } },
-        { label: '🪐 1400×650 Banner Studio & Settings',  key: 'banner settings studio',  run: function() { location.href = mcpConnector.urls.settings; } },
-        { label: '➕ Neuen MCP-Connector anlegen',        key: 'add new connector',       run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpOpenAddConnector(); } },
-        { label: '🖼️ 1400×650 Banner aus Mediathek wählen', key: 'upload banner media',   run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpOpenBannerMediaPicker(); } },
-        { label: '✨ Gemini Banner Prompt & Metadaten',   key: 'gemini prompt metadata',  run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpOpenGeminiModal(); } },
-        { label: '⚡ Alle MCP-Connectors jetzt testen',   key: 'probe test all batch',    run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpTestAllConnectors(); } },
-        { label: '🌓 Mars Light / Mars Night umschalten', key: 'theme dark light night',  run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpToggleTheme(); } }
+        { label: '🏠 Command Center Dashboard',                key: 'dashboard home mars',         run: function() { location.href = mcpConnector.urls.dashboard; } },
+        { label: '🌌 500 MCP-Connectors & Mega-Katalog',       key: '500 catalog connectors blueprints', run: function() { location.href = mcpConnector.urls.connectors + '#blueprints'; } },
+        { label: '⚡ 136 Zero-Auth Connectors sofort installieren', key: 'zero auth free 136 install', run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpInstallBatch('zero_auth', '', null); } },
+        { label: '🚀 Alle 500 MCP-Connectors installieren',    key: 'all 500 install batch',       run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpInstallBatch('all_500', '', null); } },
+        { label: '🧪 MCP JSON-RPC 2.0 Playground',             key: 'playground jsonrpc run',      run: function() { location.href = mcpConnector.urls.playground; } },
+        { label: '⚡ Client Configs (Claude/Cursor/VSCode)',    key: 'config claude cursor vscode antigravity', run: function() { location.href = mcpConnector.urls.configs; } },
+        { label: '📊 Live-Telemetrie & Audit-Logs',            key: 'stats telemetry logs csv',    run: function() { location.href = mcpConnector.urls.stats; } },
+        { label: '🪐 1400×650 Banner Studio & Settings',       key: 'banner settings studio',      run: function() { location.href = mcpConnector.urls.settings; } },
+        { label: '➕ Neuen MCP-Connector anlegen',             key: 'add new connector',           run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpOpenAddConnector(); } },
+        { label: '🖼️ 1400×650 Banner aus Mediathek wählen',    key: 'upload banner media',         run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpOpenBannerMediaPicker(); } },
+        { label: '✨ Gemini Banner Prompt & Metadaten',        key: 'gemini prompt metadata',      run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpOpenGeminiModal(); } },
+        { label: '⚡ Alle MCP-Connectors testen (Chunked)',    key: 'probe test all batch',        run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpTestAllConnectors(); } },
+        { label: '🌓 Mars Light / Mars Night umschalten',      key: 'theme dark light night',      run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpToggleTheme(); } }
     ];
 
     window.mcpOpenCommandPalette = function() {
@@ -1049,6 +1382,15 @@
         updateMarsAndClocks();
         setInterval(updateMarsAndClocks, 1000);
 
+        if (document.getElementById('mcp-blueprint-grid')) {
+            loadCatalog500();
+        }
+        if (document.getElementById('mcp-connectors-list')) {
+            mcpFilterFleet(1);
+        }
+        if (document.getElementById('mcp-dash-matrix-table')) {
+            mcpRenderDashMatrix(1);
+        }
         if (document.getElementById('mcp-pg-connector')) {
             mcpPlaygroundConnectorChanged();
         }

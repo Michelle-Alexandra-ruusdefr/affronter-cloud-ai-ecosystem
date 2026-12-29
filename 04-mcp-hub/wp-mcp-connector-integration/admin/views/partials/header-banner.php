@@ -283,8 +283,49 @@ $nav_items    = array(
     <div class="mcp-cmd-top">
         <span class="dashicons dashicons-search" aria-hidden="true"></span>
         <h1 id="mcp-cmd-title" class="mcp-sr-only">Command Palette</h1>
-        <input type="search" id="mcp-cmd-input" placeholder="Befehl suchen... (z. B. playground, banner, claude, probe, settings)" autofocus oninput="mcpFilterCommands(this.value)" />
+        <input type="search" id="mcp-cmd-input" placeholder="Befehl suchen... (z. B. 500, playground, banner, claude, probe, token)" autofocus oninput="mcpFilterCommands(this.value)" />
         <kbd>ESC</kbd>
     </div>
     <ul id="mcp-cmd-list" class="mcp-cmd-list" role="listbox"></ul>
+</dialog>
+
+<!-- NATIVE <dialog> #4: 401 Authorization Header Quick-Setup Assistant -->
+<dialog id="mcp-quick-token-dialog" class="mcp-dialog" closedby="any" aria-labelledby="mcp-qt-title">
+    <div class="mcp-dialog-header">
+        <h1 id="mcp-qt-title">🔑 Authorization-Header &amp; Token setzen</h1>
+        <button type="button" class="mcp-dialog-close" onclick="mcpCloseDialog('mcp-quick-token-dialog')" aria-label="Schließen">✕</button>
+    </div>
+    <form id="mcp-quick-token-form" onsubmit="mcpSubmitQuickToken(event)" style="padding:20px 22px;">
+        <input type="hidden" id="mcp-qt-id" value="" />
+        <div id="mcp-qt-hint-box" class="mcp-auth-hint-box"></div>
+        <div class="mcp-form-grid" style="margin-top:14px;">
+            <div class="mcp-field">
+                <label for="mcp-qt-auth-type">Auth-Typ</label>
+                <select id="mcp-qt-auth-type">
+                    <option value="bearer">Bearer Token (Authorization: Bearer …)</option>
+                    <option value="api_key_header">Custom Header (z. B. x-api-key)</option>
+                    <option value="basic">Basic Auth (user:pass)</option>
+                </select>
+            </div>
+            <div class="mcp-field">
+                <label for="mcp-qt-auth-header">Header-Name</label>
+                <input type="text" id="mcp-qt-auth-header" value="Authorization" />
+            </div>
+            <div class="mcp-field mcp-field-full">
+                <label for="mcp-qt-token">Secret Token / Personal Access Token (z. B. GitHub PAT <code>ghp_…</code> oder <code>github_pat_…</code>)</label>
+                <input type="password" id="mcp-qt-token" required autofocus autocomplete="new-password" placeholder="Token hier einfügen (führendes 'Bearer ' wird automatisch bereinigt)" />
+                <small class="mcp-muted">Wird mit AES-256-CBC verschlüsselt in WordPress gespeichert und niemals im Klartext im HTML ausgegeben.</small>
+            </div>
+            <div class="mcp-field mcp-field-full">
+                <label class="mcp-inline-check">
+                    <input type="checkbox" id="mcp-qt-autoprobing" checked />
+                    Connector aktivieren &amp; sofort testen (MCP Handshake + Tool Discovery)
+                </label>
+            </div>
+        </div>
+        <div class="mcp-dialog-footer">
+            <button type="button" class="mcp-pill mcp-pill-ghost" onclick="mcpCloseDialog('mcp-quick-token-dialog')">Abbrechen</button>
+            <button type="submit" class="mcp-pill mcp-pill-mars" id="mcp-qt-submit-btn">🔐 Token speichern &amp; testen</button>
+        </div>
+    </form>
 </dialog>

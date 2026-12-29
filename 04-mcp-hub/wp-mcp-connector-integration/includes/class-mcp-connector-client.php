@@ -72,17 +72,20 @@ class MCP_Connector_Client {
             'User-Agent'   => 'Affronter-MCP-Connector/' . MCP_CONNECTOR_VERSION . ' (WordPress; Computing-Planet-Mars)',
         );
 
-        $raw_key = MCP_Connector_Database::decrypt_secret($connector->api_key ?? '');
+        $raw_key   = trim(MCP_Connector_Database::decrypt_secret($connector->api_key ?? ''));
         $auth_type = $connector->auth_type ?? 'bearer';
 
         if ($raw_key !== '') {
             if ($auth_type === 'bearer') {
-                $headers['Authorization'] = 'Bearer ' . $raw_key;
+                // Prevent accidental "Bearer Bearer ..." 401 if user pasted full header value
+                $clean_token = preg_replace('/^Bearer\s+/i', '', $raw_key);
+                $headers['Authorization'] = 'Bearer ' . $clean_token;
             } elseif ($auth_type === 'api_key_header') {
                 $header_name = !empty($connector->auth_header) ? $connector->auth_header : 'X-API-Key';
                 $headers[$header_name] = $raw_key;
             } elseif ($auth_type === 'basic') {
-                $encoded = (strpos($raw_key, ':') !== false) ? base64_encode($raw_key) : $raw_key;
+                $clean_basic = preg_replace('/^Basic\s+/i', '', $raw_key);
+                $encoded = (strpos($clean_basic, ':') !== false) ? base64_encode($clean_basic) : $clean_basic;
                 $headers['Authorization'] = 'Basic ' . $encoded;
             }
         }
@@ -98,6 +101,29 @@ class MCP_Connector_Client {
         }
 
         return array_merge($headers, $extra);
+    }
+
+    /**
+     * Build an actionable German/English hint whenever a connector needs an Authorization header or returns 401/403.
+     */
+    public static function build_auth_hint($connector, $http_status = 401) {
+        $ep = strtolower((string) ($connector->endpoint ?? ''));
+        $auth_type = $connector->auth_type ?? 'bearer';
+        $hdr = !empty($connector->auth_header) ? $connector->auth_header : 'Authorization';
+
+        if (strpos($ep, 'githubcopilot.com') !== false || strpos($ep, 'api.github.com') !== false) {
+            return 'HTTP ' . intval($http_status) . ' — GitHub MCP benötigt einen Authorization-Header (`Authorization: Bearer <GITHUB_PAT>`). Erstelle auf GitHub einen Fine-Grained oder Classic Personal Access Token (`github_pat_...` / `ghp_...`), klicke auf „🔑 Token setzen“ und speichere ihn verschlüsselt.';
+        }
+        if ($auth_type === 'bearer') {
+            return 'HTTP ' . intval($http_status) . ' — Dieser Endpunkt verlangt einen `Authorization: Bearer <TOKEN>` Header. Klicke auf „🔑 Token setzen“, trage deinen API-Token ein (ohne das Wort „Bearer“) und teste erneut.';
+        }
+        if ($auth_type === 'api_key_header') {
+            return 'HTTP ' . intval($http_status) . ' — Dieser Endpunkt verlangt den Header `' . $hdr . ': <API_KEY>`. Klicke auf „🔑 Token setzen“, hinterlege deinen Schlüssel und teste erneut.';
+        }
+        if ($auth_type === 'basic') {
+            return 'HTTP ' . intval($http_status) . ' — Dieser Endpunkt verlangt Basic Auth (`benutzer:passwort`). Klicke auf „🔑 Token setzen“ und speichere deine Zugangsdaten.';
+        }
+        return 'HTTP ' . intval($http_status) . ' — Der Ziel-Server verlangt Authentifizierung. Stelle unter „Edit“ die Authentifizierung auf Bearer / Custom Header um und hinterlege deinen Token.';
     }
 
     /**
@@ -189,7 +215,8 @@ class MCP_Connector_Client {
         );
 
         $extra_headers = array(
-            'Content-Type' => 'application/json',
+            'Content-Type'         => 'application/json',
+            'MCP-Protocol-Version' => self::MCP_PROTOCOL_VERSION,
         );
         if ($session_id !== '') {
             $extra_headers['Mcp-Session-Id'] = $session_id;
@@ -241,8 +268,12 @@ class MCP_Connector_Client {
 
         $ok = ($code >= 200 && $code < 300) && !(is_array($parsed) && isset($parsed['error']));
         $err_msg = '';
+        $auth_required = false;
         if (!$ok) {
-            if (is_array($parsed) && isset($parsed['error']['message'])) {
+            if ($code === 401 || $code === 403) {
+                $auth_required = true;
+                $err_msg = self::build_auth_hint($connector, $code);
+            } elseif (is_array($parsed) && isset($parsed['error']['message'])) {
                 $err_msg = 'JSON-RPC Error (' . ($parsed['error']['code'] ?? '?') . '): ' . $parsed['error']['message'];
             } else {
                 $err_msg = 'HTTP ' . $code;
@@ -264,14 +295,15 @@ class MCP_Connector_Client {
         ));
 
         return array(
-            'ok'          => $ok,
-            'http_status' => $code,
-            'latency_ms'  => $latency_ms,
-            'session_id'  => $hdr_arr['mcp-session-id'] ?? ($hdr_arr['Mcp-Session-Id'] ?? ''),
-            'error'       => $err_msg,
-            'data'        => $parsed,
-            'raw_body'    => $raw_body,
-            'headers'     => $hdr_arr,
+            'ok'            => $ok,
+            'auth_required' => $auth_required,
+            'http_status'   => $code,
+            'latency_ms'    => $latency_ms,
+            'session_id'    => $hdr_arr['mcp-session-id'] ?? ($hdr_arr['Mcp-Session-Id'] ?? ''),
+            'error'         => $err_msg,
+            'data'          => $parsed,
+            'raw_body'      => $raw_body,
+            'headers'       => $hdr_arr,
         );
     }
 
@@ -295,6 +327,7 @@ class MCP_Connector_Client {
                 'connector_id'   => intval($connector->id),
                 'name'           => $connector->name,
                 'ok'             => true,
+                'auth_required'  => false,
                 'health_status'  => 'local-cli',
                 'http_status'    => 0,
                 'latency_ms'     => 0,
@@ -306,6 +339,25 @@ class MCP_Connector_Client {
             );
         }
 
+        // Pre-flight check: if connector requires auth and no token is stored yet, give instant guided feedback!
+        $has_key = trim(MCP_Connector_Database::decrypt_secret($connector->api_key ?? '')) !== '';
+        if (($connector->auth_type ?? 'none') !== 'none' && !$has_key) {
+            $hint = self::build_auth_hint($connector, 401);
+            MCP_Connector_Database::update_health_and_discovery($connector->id, array(
+                'health_status' => 'auth-required',
+            ));
+            return array(
+                'connector_id'  => intval($connector->id),
+                'name'          => $connector->name,
+                'ok'            => false,
+                'auth_required' => true,
+                'health_status' => 'auth-required',
+                'http_status'   => 401,
+                'latency_ms'    => 0,
+                'message'       => $hint,
+            );
+        }
+
         $ssrf = self::validate_url_ssrf($connector->endpoint);
         if (is_wp_error($ssrf)) {
             self::record_failure_and_circuit($connector, $ssrf->get_error_message(), 0);
@@ -313,6 +365,7 @@ class MCP_Connector_Client {
                 'connector_id'  => intval($connector->id),
                 'name'          => $connector->name,
                 'ok'            => false,
+                'auth_required' => false,
                 'health_status' => 'blocked',
                 'http_status'   => 0,
                 'latency_ms'    => 0,
@@ -325,12 +378,12 @@ class MCP_Connector_Client {
         $discovered_prompts   = array();
         $server_info          = array();
         $ok                   = false;
+        $auth_required        = false;
         $http_status          = 0;
         $latency_ms           = 0;
         $message              = '';
 
         if ($connector->transport === 'streamable-http') {
-            // Step 1: MCP JSON-RPC initialize handshake
             $init = self::jsonrpc_call($connector, 'initialize', array(
                 'protocolVersion' => self::MCP_PROTOCOL_VERSION,
                 'capabilities'    => (object) array(),
@@ -340,9 +393,10 @@ class MCP_Connector_Client {
                 ),
             ));
 
-            $http_status = $init['http_status'];
-            $latency_ms  = $init['latency_ms'];
-            $session_id  = $init['session_id'] ?? '';
+            $http_status   = $init['http_status'];
+            $latency_ms    = $init['latency_ms'];
+            $session_id    = $init['session_id'] ?? '';
+            $auth_required = !empty($init['auth_required']);
 
             if ($init['ok']) {
                 $ok = true;
@@ -353,36 +407,32 @@ class MCP_Connector_Client {
                     'capabilities'    => $res['capabilities'] ?? array(),
                 );
 
-                // Step 2: Discover tools/list
                 $tools_resp = self::jsonrpc_call($connector, 'tools/list', array(), $session_id);
                 if ($tools_resp['ok'] && !empty($tools_resp['data']['result']['tools']) && is_array($tools_resp['data']['result']['tools'])) {
                     $discovered_tools = $tools_resp['data']['result']['tools'];
                 }
 
-                // Step 3: Discover resources/list
                 $res_resp = self::jsonrpc_call($connector, 'resources/list', array(), $session_id);
                 if ($res_resp['ok'] && !empty($res_resp['data']['result']['resources']) && is_array($res_resp['data']['result']['resources'])) {
                     $discovered_resources = $res_resp['data']['result']['resources'];
                 }
 
-                // Step 4: Discover prompts/list
                 $pr_resp = self::jsonrpc_call($connector, 'prompts/list', array(), $session_id);
                 if ($pr_resp['ok'] && !empty($pr_resp['data']['result']['prompts']) && is_array($pr_resp['data']['result']['prompts'])) {
                     $discovered_prompts = $pr_resp['data']['result']['prompts'];
                 }
 
                 $message = sprintf(
-                    'MCP handshake OK (%dms) — %d tools, %d resources, %d prompts discovered.',
+                    'MCP Handshake OK (%dms) — %d Tools, %d Resources, %d Prompts entdeckt.',
                     round($latency_ms),
                     count($discovered_tools),
                     count($discovered_resources),
                     count($discovered_prompts)
                 );
             } else {
-                $message = 'MCP initialize failed: ' . $init['error'];
+                $message = $auth_required ? $init['error'] : ('MCP initialize fehlgeschlagen: ' . $init['error']);
             }
         } else {
-            // REST / SSE / Webhook probe via GET
             $settings = MCP_Connector_Database::get_settings();
             $timeout  = !empty($connector->timeout_sec) ? intval($connector->timeout_sec) : intval($settings['request_timeout']);
             $start    = microtime(true);
@@ -402,9 +452,14 @@ class MCP_Connector_Client {
                 $http_status = wp_remote_retrieve_response_code($response);
                 $body        = wp_remote_retrieve_body($response);
                 $ok          = ($http_status >= 200 && $http_status < 400);
-                $message     = $ok
-                    ? sprintf('Reachable (HTTP %d, %dms)', $http_status, round($latency_ms))
-                    : sprintf('Endpoint returned HTTP %d (%dms)', $http_status, round($latency_ms));
+                if ($http_status === 401 || $http_status === 403) {
+                    $auth_required = true;
+                    $message = self::build_auth_hint($connector, $http_status);
+                } else {
+                    $message = $ok
+                        ? sprintf('Erreichbar (HTTP %d, %dms)', $http_status, round($latency_ms))
+                        : sprintf('Endpoint antwortete mit HTTP %d (%dms)', $http_status, round($latency_ms));
+                }
 
                 MCP_Connector_Statistics::record_request($connector->id, $ok, $latency_ms);
                 MCP_Connector_Database::add_log(array(
@@ -435,6 +490,11 @@ class MCP_Connector_Client {
                 $update['server_info']          = $server_info;
             }
             MCP_Connector_Database::update_health_and_discovery($connector->id, $update);
+        } elseif ($auth_required) {
+            MCP_Connector_Database::update_health_and_discovery($connector->id, array(
+                'health_status'   => 'auth-required',
+                'last_latency_ms' => $latency_ms,
+            ));
         } else {
             self::record_failure_and_circuit($connector, $message, $latency_ms);
         }
@@ -443,7 +503,8 @@ class MCP_Connector_Client {
             'connector_id'    => intval($connector->id),
             'name'            => $connector->name,
             'ok'              => $ok,
-            'health_status'   => $ok ? (($latency_ms > 2500) ? 'degraded' : 'healthy') : 'unhealthy',
+            'auth_required'   => $auth_required,
+            'health_status'   => $ok ? (($latency_ms > 2500) ? 'degraded' : 'healthy') : ($auth_required ? 'auth-required' : 'unhealthy'),
             'http_status'     => $http_status,
             'latency_ms'      => $latency_ms,
             'message'         => $message,

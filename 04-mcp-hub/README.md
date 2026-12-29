@@ -1,15 +1,15 @@
 # MCP-Hub
 
-> Pfad: `04-mcp-hub/` · Status: aktiv (WordPress MCP Connector Integration v2.0.0 enthalten) · Angelegt: 2026-12-24
+> Pfad: `04-mcp-hub/` · Status: aktiv (WordPress MCP Connector Integration v2.1.0 + 500-Connector-Katalog enthalten) · Angelegt: 2026-12-24
 
 ## Zweck
 MCP-Katalog, Gateway, Editor, WordPress MCP Connector Integration und Marktplatz auf affronter-group.com
 
 ## Inhalt
-- [BELEGT] [wp-mcp-connector-integration/](wp-mcp-connector-integration/) – WordPress-Plugin **Affronter MCP Connector Integration — Computing Planet Edition v2.0.0** (Full-Width 1400×650 Computing-Planet Banner Studio, Mars Sol Dashboard & 10 Weltuhren, JSON-RPC 2.0 Playground, Built-in WordPress MCP Server, Universal IDE Config Generator, 20+ Blueprints, Zero-Trust SSRF Guard & Secret Vault).
+- [BELEGT] [wp-mcp-connector-integration/](wp-mcp-connector-integration/) – WordPress-Plugin **Affronter MCP Connector Integration — Computing Planet Edition v2.1.0** (500 kuratierte MCP-Connectors & Integrationen in 20 Kategorien, 136 Zero-Auth sofort testbar, 401 Authorization-Header-Assistent, Chunked Batch Probe, Full-Width 1400×650 Computing-Planet Banner Studio, Mars Sol Dashboard & 10 Weltuhren, JSON-RPC 2.0 Playground, Built-in WordPress MCP Server, Universal IDE Config Generator, Zero-Trust SSRF Guard & Secret Vault).
 
 ## Unterordner
-- [wp-mcp-connector-integration/](wp-mcp-connector-integration/) – WordPress-Plugin v2.0.0 (Quellcode, Assets, DE/EN Dokumentation)
+- [wp-mcp-connector-integration/](wp-mcp-connector-integration/) – WordPress-Plugin v2.1.0 (Quellcode, 500-Katalog JSON, Assets, DE/EN Dokumentation)
 - [catalog-and-sources/](catalog-and-sources/) – Hub, Quellen (offizielle Registry, GitHub, Docker), Sync, Cron
 - [explorer-categories-tags/](explorer-categories-tags/) – Explorer, deutsche Kategorien und Tags, Regeln der Einordnung
 - [health-reachability/](health-reachability/) – Erreichbarkeitsprüfung, SSRF-Schutz, Status-Bedeutungen
@@ -31,5 +31,6 @@ MCP-Katalog, Gateway, Editor, WordPress MCP Connector Integration und Marktplatz
 |---|---|---|---|
 | 2026-12-24 | Ordner als Gerüst angelegt | Antigravity (KI-Agent) | leer |
 | 2026-12-29 | WordPress-Plugin `wp-mcp-connector-integration` v2.0.0 nach Secret-/OWASP-Prüfung eingepflegt | Antigravity (KI-Agent) | belegt |
+| 2026-12-29 | Upgrade auf v2.1.0: 500 kuratierte MCP-Connectors & Integrationen (`assets/mcp-catalog-500.json`), 401 Auth-Assistent & Chunked Batch Probe | Antigravity (KI-Agent) | belegt |
 
 *Created with AI by Affronter Cloud AI-Ecosystem*

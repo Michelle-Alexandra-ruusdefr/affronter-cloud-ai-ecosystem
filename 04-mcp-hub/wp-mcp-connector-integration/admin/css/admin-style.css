@@ -1188,6 +1188,116 @@ dialog.mcp-dialog::backdrop {
     font-size: 14px;
 }
 
+/* === 15B. v2.1.0 500-CATALOG, PAGINATION & 401 AUTH ASSISTANT === */
+.mcp-catalog-launchpad {
+    border: 2px solid var(--mcp-mars);
+    background: linear-gradient(135deg, var(--mcp-surface) 0%, rgba(193, 39, 45, 0.05) 60%, rgba(217, 119, 6, 0.08) 100%);
+}
+
+.mcp-health-auth-required {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+    border: 1px solid #f59e0b;
+}
+
+.mcp-connector-item.mcp-needs-token {
+    border-left-color: var(--mcp-ochre);
+}
+
+.mcp-token-cta {
+    border: 1px solid #d97706;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.mcp-token-cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.95);
+}
+
+.mcp-auth-hint-box {
+    background: #fff7ed;
+    border: 2px solid #f59e0b;
+    border-left: 5px solid var(--mcp-mars);
+    border-radius: 12px;
+    padding: 12px 15px;
+    color: #7c2d12;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mcp-connector-wrap[data-mcp-theme="mars-night"] .mcp-auth-hint-box {
+    background: #23191a;
+    color: #fed7aa;
+}
+
+.mcp-pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--mcp-border);
+    font-size: 12.5px;
+    color: var(--mcp-muted);
+}
+
+.mcp-page-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.mcp-page-btn {
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--mcp-border);
+    background: var(--mcp-surface-alt);
+    color: var(--mcp-text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mcp-page-btn.is-active {
+    background: var(--mcp-mars);
+    color: #ffffff;
+    border-color: var(--mcp-mars);
+}
+
+.mcp-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.mcp-bp-select-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mcp-muted);
+    cursor: pointer;
+}
+
+.mcp-progress-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(11, 21, 48, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+.mcp-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--mcp-mars), var(--mcp-ochre), #10b981);
+    transition: width 0.2s ease;
+}
+
 /* === 16. RESPONSIVE === */
 @media (max-width: 1280px) {
     .mcp-mars-row,

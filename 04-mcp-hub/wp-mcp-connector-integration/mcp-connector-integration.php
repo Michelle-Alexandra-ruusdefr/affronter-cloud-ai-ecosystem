@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Affronter MCP Connector Integration — Computing Planet Edition
  * Plugin URI: https://affronter-group.com/mcp-connector-integration
- * Description: Power-User MCP (Model Context Protocol) Command Center for WordPress: Full-Width 1400×650 Computing-Planet Banner Studio, Mars Sol Dashboard & 10 World Clocks, JSON-RPC 2.0 Playground, Capability Discovery, Built-in WordPress MCP Server, Universal IDE Config Generator, 20+ Blueprints, Circuit Breaker & Live Telemetry.
- * Version: 2.0.0
+ * Description: Power-User MCP (Model Context Protocol) Command Center for WordPress: 500 Curated MCP Connectors & Integrations Catalog, Full-Width 1400×650 Computing-Planet Banner Studio, Mars Sol Dashboard & 10 World Clocks, JSON-RPC 2.0 Playground, Smart 401 Auth Assistant, Built-in WordPress MCP Server, Universal IDE Config Generator, Chunked Batch Probe, Circuit Breaker & Live Telemetry.
+ * Version: 2.1.0
  * Author: Michelle-Sandra Affronter II — Affronter II | AI-Development and Digital Services GmbH
  * Author URI: https://affronter-group.com
  * License: GPL v2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MCP_CONNECTOR_VERSION', '2.0.0');
+define('MCP_CONNECTOR_VERSION', '2.1.0');
 define('MCP_CONNECTOR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('MCP_CONNECTOR_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('MCP_CONNECTOR_PLUGIN_BASENAME', plugin_basename(__FILE__));

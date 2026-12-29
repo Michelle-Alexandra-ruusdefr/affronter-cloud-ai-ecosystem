@@ -1,14 +1,15 @@
 <?php
 /**
- * Connectors Fleet Manager + 20+ Geek Blueprint Gallery + JSON/mcpServers Importer
+ * Connectors Fleet Manager (500+ Ready with Pagination & 401 Token Quick-Setup)
+ * + 500 Curated MCP Connectors & Integrations Mega-Catalog (20 Categories, Batch Install)
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-$theme = $ctx['theme'];
-$categories = array_values(array_unique(array_map(function($b) { return $b['category']; }, $blueprints)));
+$theme   = $ctx['theme'];
+$cat_sum = $ctx['catalog_summary'];
 ?>
 
 <div class="wrap mcp-connector-wrap" data-mcp-theme="<?php echo esc_attr($theme); ?>">
@@ -17,10 +18,10 @@ $categories = array_values(array_unique(array_map(function($b) { return $b['cate
     <!-- FLEET TOOLBAR -->
     <section class="mcp-section">
         <div class="mcp-section-head">
-            <h2>🔌 Konfigurierte MCP-Connectors (<?php echo count($connectors); ?>)</h2>
+            <h2>🔌 Installierte MCP-Connectors (<span id="mcp-fleet-count"><?php echo count($connectors); ?></span>)</h2>
             <div class="mcp-btn-row">
                 <button type="button" class="mcp-pill mcp-pill-mars" onclick="mcpOpenAddConnector()">+ Neuer Connector</button>
-                <button type="button" class="mcp-pill mcp-pill-ochre" onclick="mcpTestAllConnectors()">⚡ Alle testen</button>
+                <button type="button" class="mcp-pill mcp-pill-ochre" onclick="mcpTestAllConnectors()">⚡ Alle testen (Chunked)</button>
                 <button type="button" class="mcp-pill mcp-pill-navy" onclick="mcpExportBundle()">⬇ Export JSON</button>
                 <button type="button" class="mcp-pill mcp-pill-info" onclick="mcpToggleImportBox()">⬆ Import JSON / mcpServers</button>
             </div>
@@ -36,10 +37,14 @@ $categories = array_values(array_unique(array_map(function($b) { return $b['cate
             </div>
         </div>
 
-        <!-- Filter & Bulk Bar -->
+        <!-- Filter, Pagination & Bulk Bar -->
         <div class="mcp-filter-bar">
-            <input type="search" id="mcp-fleet-search" placeholder="Suche nach Name, Endpoint, Tag, Typ..." oninput="mcpFilterFleet()" />
-            <select id="mcp-fleet-transport" onchange="mcpFilterFleet()">
+            <label class="mcp-inline-check" style="margin-right:4px;">
+                <input type="checkbox" id="mcp-select-all-visible" onchange="mcpToggleSelectAllVisible(this.checked)" />
+                Alle sichtbaren
+            </label>
+            <input type="search" id="mcp-fleet-search" placeholder="Flotte durchsuchen (Name, Endpoint, Tag, Typ)…" oninput="mcpFilterFleet(1)" />
+            <select id="mcp-fleet-transport" onchange="mcpFilterFleet(1)">
                 <option value="all">Alle Transports</option>
                 <option value="streamable-http">Streamable HTTP</option>
                 <option value="sse">SSE</option>
@@ -47,12 +52,25 @@ $categories = array_values(array_unique(array_map(function($b) { return $b['cate
                 <option value="stdio-bridge">STDIO Bridge</option>
                 <option value="webhook">Webhook</option>
             </select>
-            <select id="mcp-fleet-status" onchange="mcpFilterFleet()">
+            <select id="mcp-fleet-status" onchange="mcpFilterFleet(1)">
                 <option value="all">Alle Status</option>
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
                 <option value="pending">Pending</option>
                 <option value="maintenance">Maintenance</option>
+            </select>
+            <select id="mcp-fleet-auth" onchange="mcpFilterFleet(1)">
+                <option value="all">Alle Auth-Zustände</option>
+                <option value="missing">🔑 Token fehlt (401)</option>
+                <option value="configured">🔐 Token gesetzt</option>
+                <option value="none">No-Auth (Free)</option>
+            </select>
+            <select id="mcp-fleet-pagesize" onchange="mcpFilterFleet(1)">
+                <option value="25" selected>25 / Seite</option>
+                <option value="50">50 / Seite</option>
+                <option value="100">100 / Seite</option>
+                <option value="250">250 / Seite</option>
+                <option value="500">Alle 500</option>
             </select>
 
             <div class="mcp-bulk-controls">
@@ -69,20 +87,25 @@ $categories = array_values(array_unique(array_map(function($b) { return $b['cate
 
         <div id="mcp-batch-probe-bar" class="mcp-batch-result" hidden></div>
 
-        <!-- Connectors List -->
+        <!-- Installed Connectors List -->
         <div class="mcp-connectors-list" id="mcp-connectors-list">
             <?php if (!empty($connectors)) : ?>
                 <?php foreach ($connectors as $c) :
-                    $tools = json_decode($c->discovered_tools ?? '[]', true) ?: array();
-                    $resources = json_decode($c->discovered_resources ?? '[]', true) ?: array();
-                    $prompts = json_decode($c->discovered_prompts ?? '[]', true) ?: array();
-                    $masked_key = MCP_Connector_Database::mask_secret($c->api_key ?? '');
-                    $search_blob = strtolower($c->name . ' ' . $c->type . ' ' . $c->endpoint . ' ' . $c->tags . ' ' . $c->description);
+                    $tools       = json_decode($c->discovered_tools ?? '[]', true) ?: array();
+                    $resources   = json_decode($c->discovered_resources ?? '[]', true) ?: array();
+                    $prompts     = json_decode($c->discovered_prompts ?? '[]', true) ?: array();
+                    $masked_key  = MCP_Connector_Database::mask_secret($c->api_key ?? '');
+                    $has_key     = ($masked_key !== '');
+                    $needs_token = (($c->auth_type ?? 'none') !== 'none') && !$has_key;
+                    $auth_state  = (($c->auth_type ?? 'none') === 'none') ? 'none' : ($has_key ? 'configured' : 'missing');
+                    $search_blob = strtolower($c->name . ' ' . $c->type . ' ' . $c->endpoint . ' ' . $c->tags . ' ' . $c->description . ' ' . $c->health_status);
                 ?>
-                <article class="mcp-connector-item"
+                <article class="mcp-connector-item <?php echo $needs_token ? 'mcp-needs-token' : ''; ?>"
                          data-id="<?php echo intval($c->id); ?>"
+                         data-name="<?php echo esc_attr($c->name); ?>"
                          data-transport="<?php echo esc_attr($c->transport); ?>"
                          data-status="<?php echo esc_attr($c->status); ?>"
+                         data-auth="<?php echo esc_attr($auth_state); ?>"
                          data-search="<?php echo esc_attr($search_blob); ?>">
                     <div class="mcp-connector-select">
                         <input type="checkbox" class="mcp-bulk-checkbox" value="<?php echo intval($c->id); ?>" aria-label="Connector <?php echo esc_attr($c->name); ?> auswählen" />
@@ -93,6 +116,12 @@ $categories = array_values(array_unique(array_map(function($b) { return $b['cate
                             <span class="mcp-chip mcp-chip-mars"><?php echo esc_html($c->type); ?></span>
                             <span class="mcp-chip mcp-chip-navy"><?php echo esc_html($c->transport); ?></span>
                             <span class="mcp-chip mcp-chip-info"><?php echo esc_html($c->environment); ?></span>
+                            <?php if ($needs_token) : ?>
+                                <button type="button" class="mcp-chip mcp-chip-warning mcp-token-cta"
+                                        onclick="mcpOpenQuickToken(<?php echo intval($c->id); ?>, '<?php echo esc_js($c->name); ?>', '<?php echo esc_js($c->auth_type); ?>', '<?php echo esc_js($c->auth_header ?: 'Authorization'); ?>', '<?php echo esc_js($c->endpoint); ?>')">
+                                    ⚠️ Token fehlt (401) — jetzt setzen
+                                </button>
+                            <?php endif; ?>
                             <?php if (!empty($c->is_public)) : ?>
                                 <span class="mcp-chip mcp-chip-ochre">Public</span>
                             <?php endif; ?>
@@ -100,7 +129,7 @@ $categories = array_values(array_unique(array_map(function($b) { return $b['cate
 
                         <div class="mcp-endpoint-line">
                             <code><?php echo esc_html($c->endpoint); ?></code>
-                            <?php if ($masked_key !== '') : ?>
+                            <?php if ($has_key) : ?>
                                 <span class="mcp-key-pill" title="Verschlüsselt gespeichert (AES-256-CBC)">🔐 <?php echo esc_html($masked_key); ?></span>
                             <?php endif; ?>
                         </div>
@@ -141,6 +170,12 @@ $categories = array_values(array_unique(array_map(function($b) { return $b['cate
                     </div>
 
                     <div class="mcp-connector-actions">
+                        <?php if (($c->auth_type ?? 'none') !== 'none') : ?>
+                            <button type="button" class="mcp-pill mcp-pill-small <?php echo $needs_token ? 'mcp-pill-warning' : 'mcp-pill-ghost'; ?>"
+                                    onclick="mcpOpenQuickToken(<?php echo intval($c->id); ?>, '<?php echo esc_js($c->name); ?>', '<?php echo esc_js($c->auth_type); ?>', '<?php echo esc_js($c->auth_header ?: 'Authorization'); ?>', '<?php echo esc_js($c->endpoint); ?>')">
+                                🔑 <?php echo $needs_token ? 'Token setzen' : 'Token ändern'; ?>
+                            </button>
+                        <?php endif; ?>
                         <button type="button" class="mcp-pill mcp-pill-small mcp-pill-ochre" onclick="mcpProbeConnector(<?php echo intval($c->id); ?>, this)">
                             Probe &amp; Discover
                         </button>
@@ -162,44 +197,71 @@ $categories = array_values(array_unique(array_map(function($b) { return $b['cate
                 <?php endforeach; ?>
             <?php else : ?>
                 <div class="mcp-empty-state">
-                    Noch keine Connectors eingerichtet. Wähle unten einen der 20+ Power-User Blueprints oder klicke auf <strong>+ Neuer Connector</strong>!
+                    Noch keine Connectors eingerichtet. Wähle unten aus dem <strong>500 MCP-Connectors &amp; Integrationen Katalog</strong> oder klicke auf <strong>+ Neuer Connector</strong>!
                 </div>
             <?php endif; ?>
         </div>
+        <div id="mcp-fleet-pagination" class="mcp-pagination-bar"></div>
     </section>
 
-    <!-- 20+ POWER-USER BLUEPRINT MARKETPLACE -->
+    <!-- 500 CURATED MCP CONNECTORS & INTEGRATIONS MEGA-CATALOG -->
     <section class="mcp-section" id="blueprints">
         <div class="mcp-section-head">
-            <h2>🚀 Geek MCP Blueprint-Galerie (20+ Ein-Klick-Templates)</h2>
-            <span class="mcp-muted">Sofort startklare MCP-Server-Profile für deinen AI-Stack</span>
+            <h2>🌌 500 MCP-Connectors &amp; Integrationen Katalog (<?php echo intval($cat_sum['total']); ?> Blueprints · <?php echo count($cat_sum['categories']); ?> Kategorien)</h2>
+            <div class="mcp-btn-row">
+                <button type="button" class="mcp-pill mcp-pill-small mcp-pill-success" onclick="mcpInstallBatch('zero_auth', '', this)">
+                    ⚡ <?php echo intval($cat_sum['zero_auth']); ?> Zero-Auth sofort installieren
+                </button>
+                <button type="button" class="mcp-pill mcp-pill-small mcp-pill-mars" onclick="mcpInstallBatch('all_500', '', this)">
+                    🚀 Alle <?php echo intval($cat_sum['total']); ?> installieren
+                </button>
+            </div>
         </div>
 
-        <div class="mcp-category-pills" role="group" aria-label="Blueprint Kategorien">
-            <button type="button" class="mcp-cat-pill is-active" onclick="mcpFilterBlueprints('all', this)">Alle (<?php echo count($blueprints); ?>)</button>
-            <?php foreach ($categories as $cat) : ?>
-                <button type="button" class="mcp-cat-pill" onclick="mcpFilterBlueprints('<?php echo esc_js($cat); ?>', this)"><?php echo esc_html($cat); ?></button>
+        <!-- Catalog Search, Auth Filter, Per-Page & Category Batch Install -->
+        <div class="mcp-filter-bar">
+            <input type="search" id="mcp-cat-search" placeholder="Alle 500 MCP-Server &amp; Integrationen durchsuchen (z. B. github, cloudflare, mars, stripe, sap, n8n, ollama)…" oninput="mcpRenderCatalog(1)" />
+            <select id="mcp-cat-auth-filter" onchange="mcpRenderCatalog(1)">
+                <option value="all">Alle Auth-Arten (500)</option>
+                <option value="none">✅ Ohne Auth / Sofort testbar (<?php echo intval($cat_sum['zero_auth']); ?>)</option>
+                <option value="auth">🔑 Mit Auth-Token / API-Key (<?php echo intval($cat_sum['total'] - $cat_sum['zero_auth']); ?>)</option>
+            </select>
+            <select id="mcp-cat-transport-filter" onchange="mcpRenderCatalog(1)">
+                <option value="all">Alle Transports</option>
+                <option value="streamable-http">Streamable HTTP (MCP)</option>
+                <option value="sse">SSE (MCP)</option>
+                <option value="stdio-bridge">STDIO Bridge (Local/IDE)</option>
+                <option value="rest">REST API</option>
+                <option value="webhook">Webhook</option>
+            </select>
+            <select id="mcp-cat-pagesize" onchange="mcpRenderCatalog(1)">
+                <option value="24" selected>24 / Seite</option>
+                <option value="60">60 / Seite</option>
+                <option value="120">120 / Seite</option>
+                <option value="500">Alle 500 anzeigen</option>
+            </select>
+            <button type="button" id="mcp-cat-install-category-btn" class="mcp-pill mcp-pill-small mcp-pill-ochre" hidden onclick="mcpInstallCurrentCategory(this)">
+                📦 Ganze Kategorie installieren
+            </button>
+            <button type="button" id="mcp-cat-install-selected-btn" class="mcp-pill mcp-pill-small mcp-pill-navy" hidden onclick="mcpInstallSelectedCatalog(this)">
+                ✓ Ausgewählte installieren (<span id="mcp-cat-sel-count">0</span>)
+            </button>
+        </div>
+
+        <!-- 20 Category Pills -->
+        <div class="mcp-category-pills" id="mcp-catalog-cat-pills" role="group" aria-label="20 Katalog-Kategorien">
+            <button type="button" class="mcp-cat-pill is-active" data-cat="all" onclick="mcpSelectCatalogCategory('all', this)">
+                Alle (<?php echo intval($cat_sum['total']); ?>)
+            </button>
+            <?php foreach ($cat_sum['categories'] as $cname => $ccount) : ?>
+                <button type="button" class="mcp-cat-pill" data-cat="<?php echo esc_attr($cname); ?>" onclick="mcpSelectCatalogCategory('<?php echo esc_js($cname); ?>', this)">
+                    <?php echo esc_html($cname); ?> (<?php echo intval($ccount); ?>)
+                </button>
             <?php endforeach; ?>
         </div>
 
-        <div class="mcp-blueprint-grid" id="mcp-blueprint-grid">
-            <?php foreach ($blueprints as $bp) : ?>
-                <div class="mcp-blueprint-card" data-category="<?php echo esc_attr($bp['category']); ?>">
-                    <div class="mcp-bp-top">
-                        <span class="mcp-chip mcp-chip-ochre"><?php echo esc_html($bp['category']); ?></span>
-                        <span class="mcp-chip mcp-chip-navy"><?php echo esc_html($bp['transport']); ?></span>
-                    </div>
-                    <h3><?php echo esc_html($bp['name']); ?></h3>
-                    <p><?php echo esc_html($bp['description']); ?></p>
-                    <code class="mcp-bp-endpoint"><?php echo esc_html($bp['endpoint']); ?></code>
-                    <div class="mcp-bp-footer">
-                        <span class="mcp-muted">Auth: <?php echo esc_html($bp['auth_type']); ?></span>
-                        <button type="button" class="mcp-pill mcp-pill-small mcp-pill-mars" onclick="mcpInstallBlueprint('<?php echo esc_js($bp['id']); ?>', this)">
-                            + 1-Klick installieren
-                        </button>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        </div>
+        <div id="mcp-catalog-status-line" class="mcp-muted" style="margin-bottom:12px;">Lade 500-Connector Katalog…</div>
+        <div class="mcp-blueprint-grid" id="mcp-blueprint-grid"></div>
+        <div id="mcp-catalog-pagination" class="mcp-pagination-bar"></div>
     </section>
 </div>
