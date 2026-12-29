@@ -185,7 +185,7 @@
       const p = await api('security_posture');
       if ($('aff-mp-kpi-total')) $('aff-mp-kpi-total').textContent = String(p.total_extensions);
       if ($('aff-mp-kpi-active')) $('aff-mp-kpi-active').textContent = String(p.active_extensions);
-      if ($('aff-mp-kpi-new')) $('aff-mp-kpi-new').textContent = String(p.new_v3_count);
+      if ($('aff-mp-kpi-new')) $('aff-mp-kpi-new').textContent = String(p.new_v31_count != null ? p.new_v31_count : p.new_v3_count);
       if ($('aff-mp-kpi-custom')) $('aff-mp-kpi-custom').textContent = String(p.custom_count);
       if ($('aff-mp-kpi-grade')) {
         const g = $('aff-mp-kpi-grade');
@@ -214,8 +214,8 @@
       tr.append(el('td', r['Bereich'] || r.area || '—'));
       const stVal = String(r['Status'] || r.status || 'INFO');
       const tdSt = document.createElement('td');
-      const bad = /WARN|MODIFIED|MISSING|FAIL|SPIKE|ARMED|INAKTIV|FEHLT|PROBE/i.test(stVal);
-      const ok = /OK|AKTIV|BEREIT|BELEGT|SEALED|VERBUNDEN|BASELINE|GROUNDING|GESCHÜTZT|ENCRYPTED/i.test(stVal);
+      const bad = /WARN|MODIFIED|MISSING|FAIL|SPIKE|ARMED|INAKTIV|FEHLT|PROBE|OFF|LEAK/i.test(stVal);
+      const ok = /OK|AKTIV|BEREIT|BELEGT|SEALED|VERBUNDEN|BASELINE|GROUNDING|GESCHÜTZT|ENCRYPTED|ONLINE|READY/i.test(stVal);
       tdSt.append(el('span', stVal, 'aff-chip ' + (bad ? 'aff-chip--warn' : (ok ? 'aff-chip--ok' : 'aff-chip--info'))));
       tr.append(tdSt);
       tr.append(el('td', r['Detail'] || r.detail || ''));
@@ -390,13 +390,13 @@
   /* ---- Render Marketplace Magiccards Grid ---- */
   function filteredExtensions() {
     const q = S.search.trim().toLowerCase();
+    const cats = ['automation', 'collab', 'security', 'zero-trust', 'mcp-ai', 'threat-intel', 'compliance', 'growth', 'devops', 'operations', 'declarative'];
     let list = S.extensions.filter(x => {
-      if (S.filter === 'new' && !x.is_new) return false;
+      if (S.filter === 'v31' && x.release_wave !== '3.1') return false;
+      if (S.filter === 'v30' && !(x.type === 'extension-v3')) return false;
       if (S.filter === 'enabled' && !x.enabled) return false;
       if (S.filter === 'disabled' && x.enabled) return false;
-      if (['security', 'zero-trust', 'mcp-ai', 'threat-intel', 'compliance', 'operations', 'declarative'].includes(S.filter)) {
-        if ((x.category || '') !== S.filter) return false;
-      }
+      if (cats.includes(S.filter) && (x.category || '') !== S.filter) return false;
       if (q) {
         const hay = [
           x.id, x.name, x.description, x.category_label,
@@ -409,7 +409,9 @@
 
     list.sort((a, b) => {
       if (S.sort === 'new') {
-        if (!!a.is_new !== !!b.is_new) return a.is_new ? -1 : 1;
+        const ra = a.release_wave === '3.1' ? 2 : (a.is_new ? 1 : 0);
+        const rb = b.release_wave === '3.1' ? 2 : (b.is_new ? 1 : 0);
+        if (ra !== rb) return rb - ra;
         return String(a.name).localeCompare(String(b.name));
       }
       if (S.sort === 'active') {
@@ -429,6 +431,7 @@
     if (!grid) return;
     clear(grid);
     const items = filteredExtensions();
+    if ($('aff-mp-count-pill')) $('aff-mp-count-pill').textContent = items.length + ' Treffer';
     if (!items.length) {
       const empty = el('div', '', 'aff-card');
       empty.style.gridColumn = '1 / -1';
@@ -441,38 +444,35 @@
       const accent = x.accent || 'deep-blue';
       const card = el('article', '', 'aff-mp-magiccard aff-mp-accent--' + accent + (x.enabled ? ' is-enabled' : ' is-disabled'));
 
-      // Top Pills Strip
       const top = el('div', '', 'aff-mp-card-top');
       const pillsLeft = el('div', '', 'aff-pill-group');
       pillsLeft.append(el('span', x.category_label || 'Extension', 'aff-pill aff-pill--cat'));
-      if (x.is_new) pillsLeft.append(el('span', '🆕 NEU v3.0', 'aff-pill aff-pill--new'));
+      if (x.release_wave === '3.1') pillsLeft.append(el('span', '🔥 NEU v3.1', 'aff-pill aff-pill--mars'));
+      else if (x.is_new) pillsLeft.append(el('span', '🆕 v3.0', 'aff-pill aff-pill--new'));
       if (x.requires_stepup) pillsLeft.append(el('span', '🔐 Step-up', 'aff-pill aff-pill--ochre'));
 
       const statusPill = el('span', x.enabled ? '● Aktiv' : '○ Inaktiv', 'aff-pill ' + (x.enabled ? 'aff-pill--on' : 'aff-pill--off'));
       top.append(pillsLeft, statusPill);
       card.append(top);
 
-      // Header with Emblem + Title + Version Chip
       const head = el('div', '', 'aff-mp-card-head');
       const iconBox = el('div', x.icon || '🧩', 'aff-mp-emblem');
       const titleWrap = el('div', '', 'aff-mp-title-wrap');
       const h3 = el('h3', x.name);
       const metaLine = el('div', '', 'aff-mp-meta-line');
       metaLine.append(el('span', 'v' + (x.version || '1.0.0'), 'aff-chip aff-chip--ver'));
-      metaLine.append(el('span', x.type === 'extension-v3' ? 'Official v3.0 Suite' : (x.type === 'declarative' ? 'Declarative ZIP' : 'Fortress Core'), 'aff-chip'));
+      const typeLabel = x.type === 'extension-v31' ? 'AI-Cloud v3.1 Pack' : (x.type === 'extension-v3' ? 'Official v3.0 Suite' : (x.type === 'declarative' ? 'Declarative ZIP' : 'Fortress Core'));
+      metaLine.append(el('span', typeLabel, 'aff-chip'));
       titleWrap.append(h3, metaLine);
       head.append(iconBox, titleWrap);
       card.append(head);
 
-      // Description
       card.append(el('p', x.description || '', 'aff-mp-desc'));
 
-      // Capability Chips
       const chipBox = el('div', '', 'aff-chip-row');
       (x.chips || []).forEach(c => chipBox.append(el('span', c, 'aff-chip aff-chip--cap')));
       card.append(chipBox);
 
-      // Footer Actions + Pill Toggle Switch
       const foot = el('div', '', 'aff-mp-card-foot');
       const toggleLabel = el('label', '', 'aff-switch-pill');
       const chk = document.createElement('input');
@@ -535,6 +535,20 @@
     } catch (e) { toast(e.message, true); }
   }
 
+  async function activatePowerPack(packId) {
+    try {
+      const r = await api('extension_pack_activate', { pack_id: packId });
+      toast((r.label || packId) + ': ' + r.activated + ' Extensions aktiviert!');
+      await loadExtensions();
+    } catch (e) {
+      if (e.stepUp) {
+        if (await unlock()) return activatePowerPack(packId);
+      } else {
+        toast(e.message, true);
+      }
+    }
+  }
+
   /* ---- Command Palette (Ctrl+K / Cmd+K) ---- */
   function openCommandPalette() {
     const dlg = $('aff-cmd-dialog');
@@ -542,8 +556,10 @@
     const list = $('aff-cmd-list');
     const commands = [
       { label: '← Zurück zur Fortress Ops & AI Console', run: () => { window.location.href = AFFORT.consoleUrl; } },
-      { label: '🆕 Filter: Nur die 6 neuen v3.0 Extensions anzeigen', run: () => setFilter('new') },
-      { label: '✨ Filter: Alle Extensions anzeigen', run: () => setFilter('all') },
+      { label: '🔥 Filter: Die 25 neuen AI-Cloud Extensions (v3.1) anzeigen', run: () => setFilter('v31') },
+      { label: '⚡ Filter: Zapier-Killer Automation anzeigen', run: () => setFilter('automation') },
+      { label: '💬 Filter: Slack-Killer Collaboration anzeigen', run: () => setFilter('collab') },
+      { label: '✨ Filter: Alle 35 Extensions anzeigen', run: () => setFilter('all') },
       { label: '🌙 Mars-Night Dark Mode umschalten', run: () => $('aff-theme-toggle').click() },
       { label: '🔓 Step-up Authentifizierung freigeben', run: () => unlock() },
       { label: '📦 Starter-Extension ZIP herunterladen', run: () => exportExt('') },
@@ -586,7 +602,6 @@
       b.addEventListener('click', () => closeDialog($(b.dataset.closeDialog)));
     });
 
-    // Step-up modal wiring
     const stepDlg = $('aff-stepup-dialog');
     wireDialogBackdrop(stepDlg, () => closeStepUp(null));
     $('aff-stepup-form').addEventListener('submit', e => {
@@ -600,7 +615,10 @@
     $('aff-unlock').addEventListener('click', unlock);
     $('aff-lock').addEventListener('click', async () => { await api('lock'); S.unlocked = false; lockUI(); toast('Step-up gesperrt.'); });
 
-    // Filter Pills, Search & Sort
+    document.querySelectorAll('.aff-pack-btn').forEach(b => {
+      b.addEventListener('click', () => activatePowerPack(b.dataset.pack));
+    });
+
     document.querySelectorAll('#aff-mp-pills .aff-filter-pill').forEach(p => {
       p.addEventListener('click', () => setFilter(p.dataset.filter));
     });
@@ -608,7 +626,6 @@
     $('aff-mp-sort').addEventListener('change', e => { S.sort = e.target.value; renderGrid(); });
     $('aff-mp-refresh').addEventListener('click', loadExtensions);
 
-    // Declarative ZIP Import & Starter Export
     $('aff-mp-ext-import').addEventListener('click', async () => {
       const inp = $('aff-mp-ext-file');
       if (!inp.files[0]) return toast('Bitte eine .zip Extension-Datei auswählen.', true);
@@ -624,7 +641,6 @@
     });
     $('aff-mp-export-starter').addEventListener('click', () => exportExt(''));
 
-    // Encrypted Webhook Save & Test
     $('aff-wh-save').addEventListener('click', async () => {
       try {
         const res = await api('webhook_save', {
@@ -650,7 +666,6 @@
       }
     });
 
-    // Command Palette (Ctrl+K / Cmd+K)
     if ($('aff-cmd-open')) $('aff-cmd-open').addEventListener('click', openCommandPalette);
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {

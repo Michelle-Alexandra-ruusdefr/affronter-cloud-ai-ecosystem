@@ -277,3 +277,9 @@ dialog.aff-dialog::backdrop{background:rgba(11,21,48,.68);backdrop-filter:blur(4
 .aff-wrap.aff-dark dialog.aff-dialog{background:#0f172a;color:#e2e8f0;border-color:#2a3b66}
 .aff-wrap.aff-dark .aff-dialog-foot{background:#162033;border-top-color:#2a3b66}
 .aff-wrap.aff-dark .aff-mp-cfg-check,.aff-wrap.aff-dark .aff-cmd-item{background:#1e293b !important;color:#e2e8f0 !important;border-color:#334155 !important}
+
+/* 1-Click Ecosystem Power-Packs Strip (v3.1.0) */
+.aff-mp-packs-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(135deg,#0b1530,#14234a);padding:12px 16px;border-radius:12px;margin-bottom:14px;border-left:4px solid #d97706;box-shadow:0 6px 16px rgba(11,21,48,.14)}
+.aff-pack-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:700;cursor:pointer;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.aff-pack-btn:hover{transform:translateY(-2px);background:#c1272d;border-color:#fca5a5}
+.aff-pack-btn .aff-chip{background:rgba(0,0,0,.3);color:#fde68a;border-color:rgba(253,230,138,.35);padding:1px 6px}

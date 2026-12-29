@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Affronter Fortress Ops & AI Console
  * Plugin URI:        https://affronter-group.com/
- * Description:       Zero-Trust Operations-, SFTP/SMTP-TLS-Pinning- und 25-Agenten-AI-Konsole mit eigenständigem Extension-Marketplace (Pills, Chips & Magiccards · 6 neue Extensions), Chat-Bild/Video/Musik/Radio-Voice-Generierung, Mikrofon-Transkription, 10 Weltuhren, 20-Sprachen-UI & 12 Live-Statistik-Magiccards.
- * Version:           3.0.0
+ * Description:       Zero-Trust Operations-, SFTP/SMTP-TLS-Pinning- und 25-Agenten-AI-Konsole mit eigenständigem 35-Extension-Marketplace (Pills, Chips & Magiccards · 25 neue AI-Cloud Extensions · Zapier/Slack-Killer · 12.000-Connector Ready), Chat-Media, 10 Weltuhren & 12 Live-Statistik-Magiccards.
+ * Version:           3.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Affronter II | AI-Development and Digital Services GmbH
@@ -14,7 +14,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( defined( 'AFFRONTER_FORTRESS_FILE' ) ) { return; }
 define( 'AFFRONTER_FORTRESS_FILE', __FILE__ );
-define( 'AFFRONTER_FORTRESS_VERSION', '3.0.0' );
+define( 'AFFRONTER_FORTRESS_VERSION', '3.1.0' );
 define( 'AFFRONTER_FORTRESS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AFFRONTER_FORTRESS_URL', plugin_dir_url( __FILE__ ) );
 
@@ -27,6 +27,7 @@ $affronter_required = array(
 	'includes/class-affronter-fortress-export.php',
 	'includes/class-affronter-fortress-console.php',
 	'includes/class-affronter-fortress-modules.php',
+	'includes/class-affronter-fortress-extensions-pack.php',
 	'includes/class-affronter-fortress-extensions.php',
 	'includes/class-affronter-fortress-marketplace.php',
 	'includes/class-affronter-fortress-media.php',
@@ -50,11 +51,11 @@ final class Affronter_Fortress_Ops {
 	private static $instance;
 	public static function instance() { if ( ! self::$instance ) { self::$instance = new self(); } return self::$instance; }
 	private function __construct() {
-		if ( '3.0.0' !== get_option( 'affronter_fortress_db_version' ) ) {
+		if ( '3.1.0' !== get_option( 'affronter_fortress_db_version' ) ) {
 			Affronter_Fortress_AI::install();
 			Affronter_Fortress_Modules::install();
 			Affronter_Fortress_Stats::install();
-			update_option( 'affronter_fortress_db_version', '3.0.0', false );
+			update_option( 'affronter_fortress_db_version', '3.1.0', false );
 		}
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
@@ -67,7 +68,7 @@ final class Affronter_Fortress_Ops {
 			'projects', 'project_create', 'chats', 'chat_create', 'chat_messages', 'chat_delete', 'chat_send', 'chat_media', 'chat_export',
 			'agents', 'agent_save', 'agent_delete', 'agents_seed', 'agents_export', 'team_send',
 			'skills', 'skill_import', 'skill_delete', 'notes', 'note_save', 'note_delete',
-			'extensions', 'extension_toggle', 'extension_import', 'extension_delete', 'extension_run', 'extension_config_save', 'extension_export',
+			'extensions', 'extension_toggle', 'extension_import', 'extension_delete', 'extension_run', 'extension_config_save', 'extension_export', 'extension_pack_activate',
 			'security_posture', 'webhook_get', 'webhook_save', 'webhook_test',
 			'media_generate', 'media_poll', 'media_save_wp', 'media_transcribe',
 			'console_caps', 'console_run', 'ssh_profiles', 'ssh_profile_save', 'sftp_test', 'sftp_debug', 'ssh_run',
@@ -83,7 +84,7 @@ final class Affronter_Fortress_Ops {
 		Affronter_Fortress_AI::install();
 		Affronter_Fortress_Modules::install();
 		Affronter_Fortress_Stats::install();
-		update_option( 'affronter_fortress_db_version', '3.0.0', false );
+		update_option( 'affronter_fortress_db_version', '3.1.0', false );
 	}
 
 	public function links( $links ) {
@@ -92,7 +93,7 @@ final class Affronter_Fortress_Ops {
 		array_unshift(
 			$links,
 			'<a href="' . esc_url( $url ) . '">Dashboard</a>',
-			'<a href="' . esc_url( $mp ) . '" style="font-weight:700;color:#c1272d;">🛒 Marketplace (6 NEU)</a>',
+			'<a href="' . esc_url( $mp ) . '" style="font-weight:700;color:#c1272d;">🛒 Marketplace (35)</a>',
 			'<a href="' . esc_url( admin_url( 'options-general.php?page=' . Affronter_Fortress_Marketplace::SETTINGS_PAGE_SLUG ) ) . '">Marketplace-Settings</a>'
 		);
 		return $links;
@@ -101,7 +102,7 @@ final class Affronter_Fortress_Ops {
 	public function menu() {
 		add_menu_page( 'Affronter Fortress Ops & AI', 'Fortress Ops & AI', 'manage_options', self::SLUG, array( $this, 'render' ), 'dashicons-shield-alt', 3 );
 		add_submenu_page( self::SLUG, 'Affronter Fortress Ops & AI', 'Ops & AI Console', 'manage_options', self::SLUG, array( $this, 'render' ) );
-		add_submenu_page( self::SLUG, 'Affronter Fortress Extension Marketplace', '🛒 Marketplace (6 NEU)', 'manage_options', Affronter_Fortress_Marketplace::PAGE_SLUG, array( 'Affronter_Fortress_Marketplace', 'render_page' ) );
+		add_submenu_page( self::SLUG, 'Affronter Fortress Extension Marketplace', '🛒 Marketplace (35)', 'manage_options', Affronter_Fortress_Marketplace::PAGE_SLUG, array( 'Affronter_Fortress_Marketplace', 'render_page' ) );
 		// Separate entries directly inside WordPress Settings (Einstellungen)
 		add_submenu_page( 'options-general.php', 'Affronter Fortress Ops & AI', 'Fortress Ops & AI', 'manage_options', self::SLUG, array( $this, 'render' ) );
 		add_submenu_page( 'options-general.php', 'Affronter Fortress Extension Marketplace', 'Fortress Marketplace', 'manage_options', Affronter_Fortress_Marketplace::SETTINGS_PAGE_SLUG, array( 'Affronter_Fortress_Marketplace', 'render_page' ) );
@@ -348,6 +349,7 @@ final class Affronter_Fortress_Ops {
 		$this->result( $res );
 	}
 	public function ajax_extension_export() { Affronter_Fortress_Security::verify_ajax(); $this->result( Affronter_Fortress_Extensions::export_extension_bundle( $this->post( 'id', '' ) ) ); }
+	public function ajax_extension_pack_activate() { Affronter_Fortress_Security::verify_ajax( true ); $this->result( Affronter_Fortress_Extensions::activate_pack( $this->post( 'pack_id', '' ) ) ); }
 	public function ajax_security_posture() { Affronter_Fortress_Security::verify_ajax(); $this->ok( Affronter_Fortress_Extensions::security_posture() ); }
 	public function ajax_webhook_get() { Affronter_Fortress_Security::verify_ajax(); $this->ok( Affronter_Fortress_Extensions::public_webhook() ); }
 	public function ajax_webhook_save() {
@@ -476,7 +478,7 @@ final class Affronter_Fortress_Ops {
 <header class="aff-head">
   <div>
     <h1>🛡️ Affronter Fortress Ops &amp; AI Console <small>v<?php echo esc_html( AFFRONTER_FORTRESS_VERSION ); ?></small></h1>
-    <p>Zero Trust · Eigenständiger Extension-Marketplace (6 NEU) · 25-Agent AI Team · Chat Media &amp; Mic Studio · 10 Weltuhren · 12 Mars Magiccards · SMTP/SFTP Pinning</p>
+    <p>Zero Trust · 35-Extension Marketplace (25 NEU · Zapier/Slack-Killer) · 25-Agent AI Team · Chat Media &amp; Mic Studio · 10 Weltuhren · 12 Mars Magiccards · SMTP/SFTP Pinning</p>
   </div>
   <div class="aff-lock">
     <a class="aff-pill aff-pill--mars" href="<?php echo esc_url( $mp_url ); ?>" style="text-decoration:none;">🛒 Marketplace (<?php echo (int) $posture['active_extensions']; ?>/<?php echo (int) $posture['total_extensions']; ?>)</a>
@@ -508,7 +510,7 @@ final class Affronter_Fortress_Ops {
   <button data-tab="media">Media Studio</button>
   <button data-tab="providers">AI-Profile</button>
   <button data-tab="audit">Audit</button>
-  <a class="aff-tab-link" href="<?php echo esc_url( $mp_url ); ?>">🛒 Marketplace (6 NEU) ↗</a>
+  <a class="aff-tab-link" href="<?php echo esc_url( $mp_url ); ?>">🛒 Marketplace (35 · 25 NEU) ↗</a>
 </nav>
 
 <section id="aff-tab-dashboard" class="aff-panel active">
@@ -528,9 +530,9 @@ final class Affronter_Fortress_Ops {
       <div class="aff-posture-info">
         <div class="aff-pill-group">
           <span class="aff-pill aff-pill--mars">🛡️ Zero-Trust Posture</span>
-          <span class="aff-pill aff-pill--new">🆕 6 neue Extensions v3.0</span>
+          <span class="aff-pill aff-pill--new">🔥 35 Extensions · +25 NEU v3.1</span>
         </div>
-        <h3>Affronter Fortress Sicherheitsstatus &amp; Erweiterungs-Ökosystem</h3>
+        <h3>Affronter Fortress Sicherheitsstatus &amp; AI-Cloud Ökosystem</h3>
         <div class="aff-chip-row" id="aff-posture-chips">
           <?php foreach ( $posture['checks'] as $chk ) : ?>
             <span class="aff-chip <?php echo ! empty( $chk['ok'] ) ? 'aff-chip--ok' : 'aff-chip--warn'; ?>"><?php echo ! empty( $chk['ok'] ) ? '✓ ' : '⚠ '; ?><?php echo esc_html( $chk['label'] ); ?></span>
@@ -539,11 +541,11 @@ final class Affronter_Fortress_Ops {
       </div>
     </div>
     <div class="aff-mp-promo-card">
-      <span class="aff-pill aff-pill--ochre">🛒 Eigenständige Seite</span>
+      <span class="aff-pill aff-pill--ochre">🛒 35 Extensions · 5 Power-Packs</span>
       <h3>Fortress Extension Marketplace</h3>
-      <p class="aff-muted">Verwalte <strong>OWASP Headers</strong>, <strong>Integrity Watchdog</strong>, <strong>MCP Bridge</strong>, <strong>AI Threat Hunter</strong>, <strong>EU Compliance</strong> &amp; <strong>Kill-Switch Vault</strong> mit Pills, Chips &amp; Magiccards.</p>
+      <p class="aff-muted">Starte <strong>Zapier-Killer Automation</strong>, <strong>Slack-Killer War Room</strong>, <strong>12k-Connector Bridge</strong>, <strong>OWASP/XDR Shields</strong>, <strong>Mars Cosmetics Growth</strong> &amp; <strong>DevOps Cloud</strong> mit Pills, Chips &amp; Magiccards.</p>
       <div class="aff-row">
-        <a class="button button-primary" href="<?php echo esc_url( $mp_url ); ?>">🛒 Zum Extension-Marketplace</a>
+        <a class="button button-primary" href="<?php echo esc_url( $mp_url ); ?>">🛒 Zum 35-Extension-Marketplace</a>
         <a class="button" href="<?php echo esc_url( admin_url( 'options-general.php?page=' . Affronter_Fortress_Marketplace::SETTINGS_PAGE_SLUG ) ); ?>">⚙️ Einstellungen-Ansicht</a>
       </div>
     </div>
@@ -857,7 +859,7 @@ final class Affronter_Fortress_Ops {
       <div class="aff-bar-head">
         <div>
           <h2>🛒 Extension-Marktplatz (Schnellansicht)</h2>
-          <p class="aff-muted">Alle <strong>10 Extensions (6 NEU in v3.0)</strong> inkl. Pills, Chips, Magiccards, Live-Audits &amp; Konfiguration findest du auf der eigenen Marketplace-Seite.</p>
+          <p class="aff-muted">Alle <strong>35 Extensions (+25 NEU in v3.1)</strong> inkl. 5 Ein-Klick Power-Packs, Pills, Chips, Magiccards &amp; Live-Audits findest du auf der eigenen Marketplace-Seite.</p>
         </div>
         <a class="button button-primary" href="<?php echo esc_url( $mp_url ); ?>">🛒 Vollständigen Marketplace öffnen ↗</a>
       </div>

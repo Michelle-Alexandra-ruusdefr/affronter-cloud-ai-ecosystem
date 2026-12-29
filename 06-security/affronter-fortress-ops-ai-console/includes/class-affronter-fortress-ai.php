@@ -18,7 +18,7 @@ final class Affronter_Fortress_AI {
 		dbDelta( "CREATE TABLE $projects (id bigint(20) unsigned NOT NULL AUTO_INCREMENT,user_id bigint(20) unsigned NOT NULL,name varchar(190) NOT NULL,created_at datetime NOT NULL,updated_at datetime NOT NULL,PRIMARY KEY (id),KEY user_id (user_id)) $charset;" );
 		dbDelta( "CREATE TABLE $chats (id bigint(20) unsigned NOT NULL AUTO_INCREMENT,user_id bigint(20) unsigned NOT NULL,project_id bigint(20) unsigned NOT NULL,title varchar(190) NOT NULL,profile_id varchar(64) NOT NULL,created_at datetime NOT NULL,updated_at datetime NOT NULL,PRIMARY KEY (id),KEY owner_project (user_id,project_id)) $charset;" );
 		dbDelta( "CREATE TABLE $messages (id bigint(20) unsigned NOT NULL AUTO_INCREMENT,chat_id bigint(20) unsigned NOT NULL,user_id bigint(20) unsigned NOT NULL,role varchar(16) NOT NULL,content longtext NOT NULL,created_at datetime NOT NULL,PRIMARY KEY (id),KEY chat_owner (chat_id,user_id)) $charset;" );
-		update_option( 'affronter_fortress_db_version', '3.0.0', false );
+		update_option( 'affronter_fortress_db_version', '3.1.0', false );
 	}
 
 	public static function models() {

@@ -57,15 +57,21 @@ final class Affronter_Fortress_Extensions {
 
 		// 5. Enrich read-only AI dashboard context (strictly non-secret facts)
 		add_filter( 'affronter_fortress_dashboard_context', array( __CLASS__, 'filter_dashboard_context' ), 20 );
+
+		// 6. Boot v3.1.0 25-Extension Ecosystem Pack hooks
+		if ( class_exists( 'Affronter_Fortress_Extensions_Pack' ) ) {
+			Affronter_Fortress_Extensions_Pack::register();
+		}
 	}
 
 	/**
-	 * Rich catalog metadata for all 10 built-in Fortress extensions (4 Core + 6 NEW in v3.0.0).
+	 * Rich catalog metadata for all 35 built-in Fortress extensions (25 NEW v3.1 + 6 v3.0 + 4 Core).
 	 *
 	 * @return array<string,array<string,mixed>>
 	 */
 	public static function builtin_catalog() {
-		return array(
+		$v31 = class_exists( 'Affronter_Fortress_Extensions_Pack' ) ? Affronter_Fortress_Extensions_Pack::catalog() : array();
+		$core_and_v30 = array(
 			// === 6 BRAND-NEW EXTENSIONS RELEASED IN v3.0.0 ===
 			'owasp-headers-shield' => array(
 				'id'               => 'owasp-headers-shield',
@@ -386,6 +392,7 @@ final class Affronter_Fortress_Extensions {
 				'config_schema'    => array(),
 			),
 		);
+		return array_merge( $v31, $core_and_v30 );
 	}
 
 	/* =========================================================================
@@ -580,6 +587,13 @@ final class Affronter_Fortress_Extensions {
 		}
 		if ( ! $found ) {
 			return new WP_Error( 'ext_not_found', 'Extension nicht gefunden.' );
+		}
+
+		if ( class_exists( 'Affronter_Fortress_Extensions_Pack' ) ) {
+			$pack_res = Affronter_Fortress_Extensions_Pack::run( $id, $action );
+			if ( null !== $pack_res ) {
+				return $pack_res;
+			}
 		}
 
 		switch ( $id ) {
@@ -1085,7 +1099,35 @@ final class Affronter_Fortress_Extensions {
 			'total_extensions'  => count( $exts ),
 			'active_extensions' => count( $active ),
 			'new_v3_count'      => count( array_filter( $exts, function( $e ) { return ! empty( $e['is_new'] ); } ) ),
+			'new_v31_count'     => count( array_filter( $exts, function( $e ) { return '3.1' === ( $e['release_wave'] ?? '' ); } ) ),
 			'custom_count'      => count( array_filter( $exts, function( $e ) { return 'declarative' === ( $e['type'] ?? '' ); } ) ),
+		);
+	}
+
+	/**
+	 * Activate an entire curated Ecosystem Power-Pack in one click.
+	 */
+	public static function activate_pack( $pack_id ) {
+		$pack_id = sanitize_key( $pack_id );
+		$packs   = class_exists( 'Affronter_Fortress_Extensions_Pack' ) ? Affronter_Fortress_Extensions_Pack::power_packs() : array();
+		if ( ! isset( $packs[ $pack_id ] ) ) {
+			return new WP_Error( 'pack_unknown', 'Unbekanntes Power-Pack.' );
+		}
+		Affronter_Fortress_Modules::ensure_defaults();
+		$ext   = get_option( Affronter_Fortress_Modules::EXTENSIONS, array() );
+		$count = 0;
+		foreach ( $packs[ $pack_id ]['ids'] as $eid ) {
+			if ( isset( $ext[ $eid ] ) ) {
+				$ext[ $eid ]['enabled'] = true;
+				$count++;
+			}
+		}
+		update_option( Affronter_Fortress_Modules::EXTENSIONS, $ext, false );
+		Affronter_Fortress_Security::audit( 'extensions', 'activate_pack', 'ok', $pack_id . ':' . $count );
+		return array(
+			'pack'      => $pack_id,
+			'label'     => $packs[ $pack_id ]['label'],
+			'activated' => $count,
 		);
 	}
 

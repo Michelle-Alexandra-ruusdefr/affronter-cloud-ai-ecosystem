@@ -159,7 +159,7 @@ final class Affronter_Fortress_Modules {
 				$prev_enabled = ! empty( $ext[ $cid ]['enabled'] );
 				$merged       = array_merge( $def, $ext[ $cid ] );
 				// Always refresh metadata fields from v3.0 catalog while keeping user's enabled toggle
-				foreach ( array( 'name', 'short_name', 'icon', 'description', 'long_description', 'version', 'type', 'category', 'category_label', 'accent', 'is_new', 'requires_stepup', 'has_settings', 'has_action', 'action_label', 'secondary_action', 'secondary_label', 'badges', 'chips', 'capabilities', 'hooks', 'default_config', 'config_schema' ) as $mk ) {
+				foreach ( array( 'name', 'short_name', 'icon', 'description', 'long_description', 'version', 'type', 'category', 'category_label', 'accent', 'is_new', 'release_wave', 'requires_stepup', 'has_settings', 'has_action', 'action_label', 'secondary_action', 'secondary_label', 'badges', 'chips', 'capabilities', 'hooks', 'default_config', 'config_schema' ) as $mk ) {
 					if ( array_key_exists( $mk, $def ) ) {
 						$merged[ $mk ] = $def[ $mk ];
 					}
