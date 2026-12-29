@@ -1,15 +1,15 @@
 # MCP-Hub
 
-> Pfad: `04-mcp-hub/` · Status: aktiv (WordPress MCP Connector Integration v2.1.0 + 500-Connector-Katalog enthalten) · Angelegt: 2026-12-24
+> Pfad: `04-mcp-hub/` · Status: aktiv (WordPress MCP Connector Integration v2.2.0 + 5.000-Connector AI-Workspace Katalog enthalten) · Angelegt: 2026-12-24
 
 ## Zweck
-MCP-Katalog, Gateway, Editor, WordPress MCP Connector Integration und Marktplatz auf affronter-group.com
+MCP-Katalog, Gateway, Editor, WordPress MCP Connector Integration (5.000 Konnektoren) und Marktplatz auf affronter-group.com
 
 ## Inhalt
-- [BELEGT] [wp-mcp-connector-integration/](wp-mcp-connector-integration/) – WordPress-Plugin **Affronter MCP Connector Integration — Computing Planet Edition v2.1.0** (500 kuratierte MCP-Connectors & Integrationen in 20 Kategorien, 136 Zero-Auth sofort testbar, 401 Authorization-Header-Assistent, Chunked Batch Probe, Full-Width 1400×650 Computing-Planet Banner Studio, Mars Sol Dashboard & 10 Weltuhren, JSON-RPC 2.0 Playground, Built-in WordPress MCP Server, Universal IDE Config Generator, Zero-Trust SSRF Guard & Secret Vault).
+- [BELEGT] [wp-mcp-connector-integration/](wp-mcp-connector-integration/) – WordPress-Plugin **Affronter MCP Connector Integration — Computing Planet AI-Workspace Edition v2.2.0** (5.000 kuratierte MCP-Connectors & Integrationen in 20 Kategorien, 1.141 Zero-Auth, High-Speed Multi-Row Bulk-SQL & serverseitige Paginierung, 401 Authorization-Header-Assistent + Windows PowerShell Token-Guide, Full-Width 1400×650 Computing-Planet Banner Studio, Mars Sol Dashboard & 10 Weltuhren, JSON-RPC 2.0 Playground, Built-in WordPress MCP Server & Zero-Trust SSRF Guard).
 
 ## Unterordner
-- [wp-mcp-connector-integration/](wp-mcp-connector-integration/) – WordPress-Plugin v2.1.0 (Quellcode, 500-Katalog JSON, Assets, DE/EN Dokumentation)
+- [wp-mcp-connector-integration/](wp-mcp-connector-integration/) – WordPress-Plugin v2.2.0 (Quellcode, `mcp-catalog-5000.json.gz`, Assets, DE/EN Dokumentation)
 - [catalog-and-sources/](catalog-and-sources/) – Hub, Quellen (offizielle Registry, GitHub, Docker), Sync, Cron
 - [explorer-categories-tags/](explorer-categories-tags/) – Explorer, deutsche Kategorien und Tags, Regeln der Einordnung
 - [health-reachability/](health-reachability/) – Erreichbarkeitsprüfung, SSRF-Schutz, Status-Bedeutungen
@@ -31,6 +31,7 @@ MCP-Katalog, Gateway, Editor, WordPress MCP Connector Integration und Marktplatz
 |---|---|---|---|
 | 2026-12-24 | Ordner als Gerüst angelegt | Antigravity (KI-Agent) | leer |
 | 2026-12-29 | WordPress-Plugin `wp-mcp-connector-integration` v2.0.0 nach Secret-/OWASP-Prüfung eingepflegt | Antigravity (KI-Agent) | belegt |
-| 2026-12-29 | Upgrade auf v2.1.0: 500 kuratierte MCP-Connectors & Integrationen (`assets/mcp-catalog-500.json`), 401 Auth-Assistent & Chunked Batch Probe | Antigravity (KI-Agent) | belegt |
+| 2026-12-29 | Upgrade auf v2.1.0: 500 kuratierte MCP-Connectors & Integrationen, 401 Auth-Assistent & Chunked Batch Probe | Antigravity (KI-Agent) | belegt |
+| 2026-12-29 | Upgrade auf v2.2.0 (AI-Workspace Finale): 5.000 MCP-Connectors (`mcp-catalog-5000.json.gz`), Bulk-SQL, serverseitige Paginierung & Windows PowerShell Token-Guide | Antigravity (KI-Agent) | belegt |
 
 *Created with AI by Affronter Cloud AI-Ecosystem*

@@ -1,6 +1,6 @@
-# Affronter MCP Connector Integration — Computing Planet Edition (v2.1.0)
+# Affronter MCP Connector Integration — Computing Planet AI-Workspace Edition (v2.2.0)
 
-**Version:** 2.1.0  
+**Version:** 2.2.0  
 **Ökosystem:** Affronter Cloud AI-Ecosystem  
 **Unternehmen:** Affronter II | AI-Development and Digital Services GmbH  
 **Head Office:** Leopoldstraße 2–8, 32051 Herford, Deutschland  
@@ -10,11 +10,9 @@
 
 ---
 
-## Überblick der Power-User-Funktionen (v2.1.0)
+## Überblick der AI-Workspace-Funktionen (v2.2.0)
 
-1. **500 MCP-Connectors & Integrationen Mega-Katalog**: 500 reale MCP-Server & Cloud/AI/DevOps/Commerce/Science-Integrationen in 20 Kategorien (davon **136 Zero-Auth-Integrationen** sofort ohne API-Key testbar!) mit Live-Suche, Paginierung, Kategorie-Install (25), Zero-Auth-Install (136) & All-500-Install inkl. Duplikatsschutz.
-2. **Smarter 401 Authorization-Header-Assistent**: Sendet `MCP-Protocol-Version: 2025-03-26`, entfernt doppelte `Bearer `-Präfixe automatisch, markiert fehlende Tokens mit `🔑 Token fehlt` und öffnet bei HTTP 401 (z. B. GitHub MCP) direkt den AES-256-CBC Quick-Token-Dialog inkl. sofortigem Re-Test.
-3. **Chunked Async Batch Probe**: Testet bis zu 500+ Connectors parallel in 4er-Batches mit Live-Fortschrittsbalken ohne PHP-Timeout.
-4. **Top-Corporate-Header & Computing-Planet Banner Studio (1400 × 650 px, volle Pageview-Breite)** inkl. Drag & Drop, WP-Mediathek & Gemini-Prompt-Modal.
-5. **Affronter Mars Sol Dashboard** (5 Mars-Karten + 5 MCP-Karten + 10 Weltuhren + 9 Sprachen + Mars Night Mode).
-6. **JSON-RPC 2.0 Playground, Built-in WordPress MCP Server, Universal AI-IDE Config Generator, Zero-Trust SSRF Guard, Circuit Breaker, Cron Watchdog, SVG-Charts & `⌘K` Command Palette**.
+1. **5.000 MCP-Connectors & Integrationen Mega-Katalog**: 5.000 eindeutige Einträge in 20 Kategorien (je 250), davon **1.141 Zero-Auth** (sofort ohne API-Key testbar) und **1.083 native MCP-Module** — kompakt verpackt in `assets/mcp-catalog-5000.json.gz` (168 KB).
+2. **High-Speed Bulk-SQL & Serverseitige Paginierung**: Multi-Row SQL-Inserts (250 Zeilen/Query) in 1.000er-Chunks mit Live-Fortschrittsbalken, automatischer Duplikatsprüfung und blitzschneller serverseitiger Suche/Paginierung über alle 5.000 Konnektoren.
+3. **Smarter 401 Authorization-Header-Assistent + Windows PowerShell Token-Guide**: Sendet `MCP-Protocol-Version: 2025-03-26`, bereinigt doppelte `Bearer `-Präfixe, öffnet bei HTTP 401 direkt den AES-256-CBC Quick-Token-Dialog und liefert kopierfertige PowerShell-Befehle (`gh auth token` + 256-Bit Token-Generator).
+4. **Top-Corporate-Header, 1400×650 Computing-Planet Banner Studio, Affronter Mars Sol Dashboard (10 Weltuhren, 9 Sprachen, Mars Night), JSON-RPC 2.0 Playground, Built-in WordPress MCP Server, Universal IDE Config Generator, SSRF-Guard & Live-Telemetrie**.

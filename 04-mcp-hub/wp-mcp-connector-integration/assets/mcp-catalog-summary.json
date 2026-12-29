@@ -1,0 +1,28 @@
+{
+  "version": "2.2.0",
+  "total": 5000,
+  "categories": {
+    "Affronter Ecosystem & Mars Ops": 250,
+    "AI Models & LLM Gateways": 250,
+    "DevOps, Git & Code Hosting": 250,
+    "Cloud & Edge Infrastructure": 250,
+    "Databases, Vector & Analytics": 250,
+    "Automation, Workflows & iPaaS": 250,
+    "Productivity, Docs & Knowledge": 250,
+    "Communication & ChatOps": 250,
+    "Commerce, Payments & ERP": 250,
+    "CRM, Marketing & Growth": 250,
+    "Design, Media & Creative": 250,
+    "Browser, Testing & Scraping": 250,
+    "Security, Identity & Observability": 250,
+    "WordPress, CMS & Headless Web": 250,
+    "Science, Bio, Geo & Space Telemetry": 250,
+    "Finance, Banking & Crypto Web3": 250,
+    "HR, Legal & Compliance": 250,
+    "IoT, Smart Home & Edge Robotics": 250,
+    "Developer Reference & Local MCPs": 250,
+    "Logistics, Travel, Mobility & Enterprise": 250
+  },
+  "zero_auth": 1141,
+  "mcp_native": 1083
+}

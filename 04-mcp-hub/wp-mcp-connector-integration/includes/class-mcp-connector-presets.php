@@ -13,19 +13,34 @@ if (!defined('ABSPATH')) {
 class MCP_Connector_Presets {
 
     private static $catalog_cache = null;
+    private static $summary_cache = null;
 
     /**
-     * Load curated 500 MCP & AI Connector Blueprints from assets/mcp-catalog-500.json.
+     * Load curated 5,000 MCP & AI Connector Blueprints from assets/mcp-catalog-5000.json.gz.
      */
     public static function get_blueprints() {
         if (self::$catalog_cache !== null) {
             return self::$catalog_cache;
         }
-        $path = MCP_CONNECTOR_PLUGIN_DIR . 'assets/mcp-catalog-500.json';
-        if (file_exists($path)) {
-            $raw = file_get_contents($path);
-            $decoded = json_decode((string) $raw, true);
-            if (is_array($decoded) && !empty($decoded)) {
+        $gz_path = MCP_CONNECTOR_PLUGIN_DIR . 'assets/mcp-catalog-5000.json.gz';
+        if (file_exists($gz_path)) {
+            $raw = file_get_contents($gz_path);
+            if ($raw !== false) {
+                $json = function_exists('gzdecode') ? @gzdecode($raw) : false;
+                if ($json !== false) {
+                    $decoded = json_decode($json, true);
+                    if (is_array($decoded) && !empty($decoded)) {
+                        self::$catalog_cache = $decoded;
+                        return self::$catalog_cache;
+                    }
+                }
+            }
+        }
+        // Fallback to plain JSON if present
+        $plain = MCP_CONNECTOR_PLUGIN_DIR . 'assets/mcp-catalog-500.json';
+        if (file_exists($plain)) {
+            $decoded = json_decode((string) file_get_contents($plain), true);
+            if (is_array($decoded)) {
                 self::$catalog_cache = $decoded;
                 return self::$catalog_cache;
             }
@@ -48,31 +63,95 @@ class MCP_Connector_Presets {
     }
 
     /**
-     * Get catalog summary counts (total, categories, zero-auth count).
+     * Ultra-fast catalog summary read from precomputed assets/mcp-catalog-summary.json (< 1 KB).
      */
     public static function get_catalog_summary() {
+        if (self::$summary_cache !== null) {
+            return self::$summary_cache;
+        }
+        $sum_path = MCP_CONNECTOR_PLUGIN_DIR . 'assets/mcp-catalog-summary.json';
+        if (file_exists($sum_path)) {
+            $decoded = json_decode((string) file_get_contents($sum_path), true);
+            if (is_array($decoded) && !empty($decoded['total'])) {
+                self::$summary_cache = $decoded;
+                return self::$summary_cache;
+            }
+        }
         $all = self::get_blueprints();
         $cats = array();
         $zero_auth = 0;
         $mcp_native = 0;
         foreach ($all as $item) {
             $cat = $item['category'] ?? 'Other';
-            if (!isset($cats[$cat])) {
-                $cats[$cat] = 0;
-            }
-            $cats[$cat]++;
-            if (($item['auth_type'] ?? '') === 'none') {
-                $zero_auth++;
-            }
-            if (in_array($item['transport'] ?? '', array('streamable-http', 'sse', 'stdio-bridge'), true)) {
-                $mcp_native++;
-            }
+            $cats[$cat] = ($cats[$cat] ?? 0) + 1;
+            if (($item['auth_type'] ?? '') === 'none') $zero_auth++;
+            if (in_array($item['transport'] ?? '', array('streamable-http', 'sse', 'stdio-bridge'), true)) $mcp_native++;
         }
+        self::$summary_cache = array(
+            'total'      => count($all),
+            'categories' => $cats,
+            'zero_auth'  => $zero_auth,
+            'mcp_native' => $mcp_native,
+        );
+        return self::$summary_cache;
+    }
+
+    /**
+     * Server-side filter & pagination across all 5,000 catalog items (returns only requested page slice).
+     */
+    public static function query_catalog($args = array()) {
+        $all       = self::get_blueprints();
+        $search    = strtolower(trim(sanitize_text_field($args['search'] ?? '')));
+        $category  = sanitize_text_field($args['category'] ?? 'all');
+        $auth_f    = sanitize_key($args['auth_filter'] ?? 'all');
+        $tr_f      = sanitize_text_field($args['transport'] ?? 'all');
+        $page      = max(1, intval($args['page'] ?? 1));
+        $per_page  = max(1, min(250, intval($args['per_page'] ?? 24)));
+
+        $filtered = array();
+        foreach ($all as $item) {
+            if ($category !== '' && $category !== 'all' && ($item['category'] ?? '') !== $category) {
+                continue;
+            }
+            if ($auth_f === 'none' && ($item['auth_type'] ?? '') !== 'none') {
+                continue;
+            }
+            if ($auth_f === 'auth' && ($item['auth_type'] ?? '') === 'none') {
+                continue;
+            }
+            if ($tr_f !== '' && $tr_f !== 'all' && ($item['transport'] ?? '') !== $tr_f) {
+                continue;
+            }
+            if ($search !== '') {
+                $hay = strtolower(
+                    ($item['name'] ?? '') . ' ' .
+                    ($item['category'] ?? '') . ' ' .
+                    ($item['type'] ?? '') . ' ' .
+                    ($item['endpoint'] ?? '') . ' ' .
+                    ($item['tags'] ?? '') . ' ' .
+                    ($item['description'] ?? '')
+                );
+                if (strpos($hay, $search) === false) {
+                    continue;
+                }
+            }
+            $filtered[] = $item;
+        }
+
+        $total       = count($filtered);
+        $total_pages = max(1, (int) ceil($total / $per_page));
+        if ($page > $total_pages) {
+            $page = $total_pages;
+        }
+        $slice = array_slice($filtered, ($page - 1) * $per_page, $per_page);
+
         return array(
-            'total'       => count($all),
-            'categories'  => $cats,
-            'zero_auth'   => $zero_auth,
-            'mcp_native'  => $mcp_native,
+            'items'       => $slice,
+            'total'       => $total,
+            'catalog_max' => count($all),
+            'page'        => $page,
+            'per_page'    => $per_page,
+            'total_pages' => $total_pages,
         );
     }
 

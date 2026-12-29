@@ -147,5 +147,30 @@ $initial_cfg = MCP_Connector_Presets::generate_client_config('claude', array(
             </table>
         </div>
         <?php endif; ?>
+
+        <!-- Windows PowerShell & CLI Bearer-Token Cheatsheet -->
+        <div class="mcp-prompt-card" style="margin-top:24px;">
+            <div class="mcp-prompt-head">
+                <strong>💻 Windows PowerShell / CLI — Bearer-Tokens erstellen &amp; direkt testen</strong>
+                <span class="mcp-chip mcp-chip-navy">Copy-Ready für Windows 11</span>
+            </div>
+            <p class="mcp-muted" style="margin-top:0;">
+                <strong>1) Frischen GitHub MCP Bearer-Token per Windows PowerShell (via GitHub CLI):</strong>
+            </p>
+            <textarea id="mcp-ps-github-cmd" rows="3" readonly class="mcp-code-input">gh auth login --web
+gh auth token | Set-Clipboard
+Write-Host "Frischer GitHub Bearer-Token liegt in der Zwischenablage!"</textarea>
+            <div class="mcp-btn-row" style="margin:6px 0 14px;">
+                <button type="button" class="mcp-pill mcp-pill-small mcp-pill-navy" onclick="mcpCopyText('mcp-ps-github-cmd')">📋 GitHub-CLI-Befehl kopieren</button>
+            </div>
+
+            <p class="mcp-muted" style="margin-top:0;">
+                <strong>2) Eigenen 256-Bit Bearer-Token für deinen Affronter AI-Workspace per Windows PowerShell erzeugen:</strong>
+            </p>
+            <textarea id="mcp-ps-gen-cmd" rows="2" readonly class="mcp-code-input">$b = New-Object byte[] 32; [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); ("aff_mcp_" + ([BitConverter]::ToString($b) -replace '-','').ToLower()) | Set-Clipboard; Write-Host "Neuer 256-Bit Bearer-Token in Zwischenablage!"</textarea>
+            <div class="mcp-btn-row" style="margin-top:6px;">
+                <button type="button" class="mcp-pill mcp-pill-small mcp-pill-mars" onclick="mcpCopyText('mcp-ps-gen-cmd')">📋 PowerShell-Generator kopieren</button>
+            </div>
+        </div>
     </section>
 </div>

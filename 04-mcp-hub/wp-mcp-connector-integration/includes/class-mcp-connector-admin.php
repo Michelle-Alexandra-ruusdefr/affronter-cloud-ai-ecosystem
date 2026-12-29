@@ -35,10 +35,13 @@ class MCP_Connector_Admin {
         add_action('wp_ajax_mcp_test_all_connectors', array($this, 'ajax_test_all_connectors'));
         add_action('wp_ajax_mcp_playground_call', array($this, 'ajax_playground_call'));
 
-        // Blueprints (500 Catalog), Import/Export & Client Config Generator
+        // Blueprints (5,000 Catalog), Server-Side Pagination, Import/Export & Client Config Generator
         add_action('wp_ajax_mcp_install_blueprint', array($this, 'ajax_install_blueprint'));
         add_action('wp_ajax_mcp_install_blueprint_batch', array($this, 'ajax_install_blueprint_batch'));
         add_action('wp_ajax_mcp_quick_set_token', array($this, 'ajax_quick_set_token'));
+        add_action('wp_ajax_mcp_query_catalog', array($this, 'ajax_query_catalog'));
+        add_action('wp_ajax_mcp_query_fleet', array($this, 'ajax_query_fleet'));
+        add_action('wp_ajax_mcp_get_probe_ids', array($this, 'ajax_get_probe_ids'));
         add_action('wp_ajax_mcp_get_catalog_json', array($this, 'ajax_get_catalog_json'));
         add_action('wp_ajax_mcp_export_bundle', array($this, 'ajax_export_bundle'));
         add_action('wp_ajax_mcp_import_bundle', array($this, 'ajax_import_bundle'));
@@ -172,29 +175,32 @@ class MCP_Connector_Admin {
     }
 
     public function render_dashboard_page() {
-        $ctx        = $this->get_view_context('dashboard');
-        $connectors = MCP_Connector_Database::get_connectors();
-        $stats      = MCP_Connector_Statistics::get_live_stats(7);
-        $logs       = MCP_Connector_Database::get_logs(array('limit' => 8));
+        $ctx           = $this->get_view_context('dashboard');
+        $fleet_page    = MCP_Connector_Database::get_connectors_paginated(array('page' => 1, 'per_page' => 25));
+        $connectors    = $fleet_page['items'];
+        $total_fleet   = $fleet_page['total'];
+        $stats         = MCP_Connector_Statistics::get_live_stats(7);
+        $logs          = MCP_Connector_Database::get_logs(array('limit' => 8));
         include MCP_CONNECTOR_PLUGIN_DIR . 'admin/views/dashboard.php';
     }
 
     public function render_connectors_page() {
-        $ctx        = $this->get_view_context('connectors');
-        $connectors = MCP_Connector_Database::get_connectors();
-        $blueprints = MCP_Connector_Presets::get_blueprints();
+        $ctx           = $this->get_view_context('connectors');
+        $fleet_page    = MCP_Connector_Database::get_connectors_paginated(array('page' => 1, 'per_page' => 25));
+        $connectors    = $fleet_page['items'];
+        $total_fleet   = $fleet_page['total'];
         include MCP_CONNECTOR_PLUGIN_DIR . 'admin/views/connectors.php';
     }
 
     public function render_playground_page() {
         $ctx        = $this->get_view_context('playground');
-        $connectors = MCP_Connector_Database::get_connectors();
+        $connectors = MCP_Connector_Database::get_connectors(array('limit' => 250, 'offset' => 0));
         include MCP_CONNECTOR_PLUGIN_DIR . 'admin/views/playground.php';
     }
 
     public function render_config_generator_page() {
         $ctx        = $this->get_view_context('configs');
-        $connectors = MCP_Connector_Database::get_connectors();
+        $connectors = MCP_Connector_Database::get_connectors(array('status' => 'active', 'limit' => 250, 'offset' => 0));
         $tokens     = MCP_Connector_Database::get_server_tokens();
         $wp_tools   = MCP_Connector_Server::get_tools_schema('admin');
         include MCP_CONNECTOR_PLUGIN_DIR . 'admin/views/config-generator.php';
@@ -475,19 +481,21 @@ class MCP_Connector_Admin {
     }
 
     /**
-     * Batch-install connectors from the 500-connector catalog (by IDs, Category, Zero-Auth Pack, or All 500).
-     * Automatically deduplicates against already-installed connectors!
+     * High-speed chunked batch-install from the 5,000-connector catalog using multi-row SQL INSERT.
+     * Supports modes: all_5000, all_500 (alias), zero_auth, category, ids — with offset/limit chunking!
      */
     public function ajax_install_blueprint_batch() {
         $this->verify_ajax_admin();
         $mode     = sanitize_key($_POST['mode'] ?? 'ids');
         $category = sanitize_text_field(wp_unslash($_POST['category'] ?? ''));
         $ids      = isset($_POST['ids']) ? array_map('sanitize_key', (array) $_POST['ids']) : array();
+        $offset   = max(0, intval($_POST['offset'] ?? 0));
+        $limit    = max(50, min(2000, intval($_POST['limit'] ?? 1000)));
 
         $all = MCP_Connector_Presets::get_blueprints();
         $selected = array();
 
-        if ($mode === 'all_500') {
+        if ($mode === 'all_5000' || $mode === 'all_500') {
             $selected = $all;
         } elseif ($mode === 'zero_auth') {
             $selected = array_values(array_filter($all, function($b) {
@@ -504,47 +512,24 @@ class MCP_Connector_Admin {
             }));
         }
 
-        if (empty($selected)) {
+        $total_selected = count($selected);
+        if ($total_selected === 0) {
             wp_send_json_error(array('message' => 'Keine passenden Katalog-Einträge gefunden.'));
         }
 
-        // Build deduplication index of already installed connectors
-        $existing = MCP_Connector_Database::get_connectors();
-        $seen = array();
-        foreach ($existing as $ex) {
-            $seen[strtolower(trim($ex->name)) . '|' . strtolower(trim($ex->endpoint))] = true;
-        }
-
-        $installed = 0;
-        $skipped   = 0;
-        foreach ($selected as $bp) {
-            $key = strtolower(trim($bp['name'])) . '|' . strtolower(trim($bp['endpoint']));
-            if (isset($seen[$key])) {
-                $skipped++;
-                continue;
-            }
-            $ok = MCP_Connector_Database::add_connector(array(
-                'name'        => $bp['name'],
-                'type'        => $bp['type'],
-                'transport'   => $bp['transport'],
-                'endpoint'    => $bp['endpoint'],
-                'auth_type'   => $bp['auth_type'],
-                'auth_header' => $bp['auth_header'],
-                'tags'        => $bp['tags'],
-                'description' => $bp['description'],
-                'status'      => ($bp['auth_type'] === 'none') ? 'active' : 'inactive',
-            ));
-            if ($ok) {
-                $seen[$key] = true;
-                $installed++;
-            }
-        }
+        $slice = array_slice($selected, $offset, $limit);
+        $res   = MCP_Connector_Database::bulk_insert_connectors($slice);
+        $next_offset = $offset + count($slice);
+        $has_more    = $next_offset < $total_selected;
 
         wp_send_json_success(array(
-            'installed' => $installed,
-            'skipped'   => $skipped,
-            'total'     => count($selected),
-            'message'   => sprintf('%d MCP-Connector(s) installiert (%d bereits vorhanden übersprungen)!', $installed, $skipped),
+            'installed'   => $res['installed'],
+            'skipped'     => $res['skipped'],
+            'processed'   => $next_offset,
+            'total'       => $total_selected,
+            'has_more'    => $has_more,
+            'next_offset' => $next_offset,
+            'message'     => sprintf('%d neu installiert (%d bereits vorhanden übersprungen) — %d / %d verarbeitet.', $res['installed'], $res['skipped'], $next_offset, $total_selected),
         ));
     }
 
@@ -567,7 +552,6 @@ class MCP_Connector_Admin {
             wp_send_json_error(array('message' => 'Bitte einen gültigen Token / API-Key eingeben.'));
         }
 
-        // Auto-strip accidental leading "Bearer " if Bearer auth
         if ($auth_type === 'bearer') {
             $token = preg_replace('/^Bearer\s+/i', '', $token);
         }
@@ -594,13 +578,90 @@ class MCP_Connector_Admin {
     }
 
     /**
-     * Serve the 500-connector catalog JSON to the admin UI for instant client-side filtering & pagination.
+     * Server-side paginated search/filter over all 5,000 catalog blueprints (returns only current page!).
+     */
+    public function ajax_query_catalog() {
+        $this->verify_ajax_admin();
+        $res = MCP_Connector_Presets::query_catalog(array(
+            'search'      => wp_unslash($_POST['search'] ?? ''),
+            'category'    => wp_unslash($_POST['category'] ?? 'all'),
+            'auth_filter' => sanitize_key($_POST['auth_filter'] ?? 'all'),
+            'transport'   => sanitize_text_field($_POST['transport'] ?? 'all'),
+            'page'        => intval($_POST['page'] ?? 1),
+            'per_page'    => intval($_POST['per_page'] ?? 24),
+        ));
+        wp_send_json_success($res);
+    }
+
+    /**
+     * Server-side paginated search/filter over up to 5,000+ installed connectors in MySQL.
+     */
+    public function ajax_query_fleet() {
+        $this->verify_ajax_admin();
+        $res = MCP_Connector_Database::get_connectors_paginated(array(
+            'search'      => wp_unslash($_POST['search'] ?? ''),
+            'transport'   => sanitize_text_field($_POST['transport'] ?? 'all'),
+            'status'      => sanitize_text_field($_POST['status'] ?? 'all'),
+            'auth_state'  => sanitize_key($_POST['auth_state'] ?? 'all'),
+            'page'        => intval($_POST['page'] ?? 1),
+            'per_page'    => intval($_POST['per_page'] ?? 25),
+        ));
+
+        $clean = array();
+        foreach ($res['items'] as $c) {
+            $s = MCP_Connector_Database::sanitize_connector_for_output($c, false);
+            $clean[] = array(
+                'id'             => intval($s->id),
+                'name'           => $s->name,
+                'type'           => $s->type,
+                'transport'      => $s->transport,
+                'endpoint'       => $s->endpoint,
+                'auth_type'      => $s->auth_type,
+                'auth_header'    => $s->auth_header ?: 'Authorization',
+                'has_api_key'    => (bool) $s->has_api_key,
+                'api_key_masked' => $s->api_key_masked,
+                'environment'    => $s->environment,
+                'status'         => $s->status,
+                'health_status'  => $s->health_status,
+                'last_latency_ms'=> floatval($s->last_latency_ms),
+                'last_sync'      => $s->last_sync,
+                'description'    => $s->description,
+                'is_public'      => intval($s->is_public),
+                'tools_count'    => count($s->discovered_tools_decoded),
+                'resources_count'=> count($s->discovered_resources_decoded),
+                'prompts_count'  => count($s->discovered_prompts_decoded),
+                'tools'          => array_slice($s->discovered_tools_decoded, 0, 25),
+            );
+        }
+
+        wp_send_json_success(array(
+            'items'       => $clean,
+            'total'       => $res['total'],
+            'page'        => $res['page'],
+            'per_page'    => $res['per_page'],
+            'total_pages' => $res['total_pages'],
+        ));
+    }
+
+    /**
+     * Return connector IDs for chunked batch probing (active or all, up to 5,000).
+     */
+    public function ajax_get_probe_ids() {
+        $this->verify_ajax_admin();
+        $status = sanitize_key($_POST['status'] ?? 'active');
+        $limit  = max(1, min(5000, intval($_POST['limit'] ?? 500)));
+        $ids    = MCP_Connector_Database::get_all_connector_ids($status, $limit);
+        wp_send_json_success(array('ids' => $ids, 'count' => count($ids)));
+    }
+
+    /**
+     * Legacy summary endpoint (returns summary + first 100 items to stay lightweight).
      */
     public function ajax_get_catalog_json() {
         $this->verify_ajax_admin();
         wp_send_json_success(array(
             'summary' => MCP_Connector_Presets::get_catalog_summary(),
-            'items'   => MCP_Connector_Presets::get_blueprints(),
+            'items'   => array_slice(MCP_Connector_Presets::get_blueprints(), 0, 100),
         ));
     }
 

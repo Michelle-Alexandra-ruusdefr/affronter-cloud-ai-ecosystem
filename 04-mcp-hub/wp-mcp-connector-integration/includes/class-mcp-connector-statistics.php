@@ -46,18 +46,32 @@ class MCP_Connector_Statistics {
         $total_errors      = intval($row->total_errors ?? 0);
         $avg_response_time = round(floatval($row->avg_response_time ?? 0), 2);
 
-        $connectors = MCP_Connector_Database::get_connectors();
-        $active_connectors  = 0;
-        $healthy_connectors = 0;
-        $circuit_open_count = 0;
+        $agg = $wpdb->get_row(
+            "SELECT
+                COUNT(*) AS total_connectors,
+                SUM(CASE WHEN status = 'active' THEN 1 ELSE 0 END) AS active_connectors,
+                SUM(CASE WHEN health_status IN ('healthy', 'local-cli') THEN 1 ELSE 0 END) AS healthy_connectors,
+                SUM(CASE WHEN health_status = 'circuit-open' THEN 1 ELSE 0 END) AS circuit_open_count
+             FROM $connectors_table"
+        );
+
+        $total_connectors   = intval($agg->total_connectors ?? 0);
+        $active_connectors  = intval($agg->active_connectors ?? 0);
+        $healthy_connectors = intval($agg->healthy_connectors ?? 0);
+        $circuit_open_count = intval($agg->circuit_open_count ?? 0);
         $total_tools        = 0;
         $total_resources    = 0;
         $total_prompts      = 0;
 
-        foreach ($connectors as $c) {
-            if ($c->status === 'active') $active_connectors++;
-            if ($c->health_status === 'healthy' || $c->health_status === 'local-cli') $healthy_connectors++;
-            if ($c->health_status === 'circuit-open') $circuit_open_count++;
+        // Only decode JSON for connectors that actually have discovered capabilities
+        $cap_rows = $wpdb->get_results(
+            "SELECT discovered_tools, discovered_resources, discovered_prompts
+             FROM $connectors_table
+             WHERE (discovered_tools IS NOT NULL AND discovered_tools != '' AND discovered_tools != '[]')
+                OR (discovered_resources IS NOT NULL AND discovered_resources != '' AND discovered_resources != '[]')
+                OR (discovered_prompts IS NOT NULL AND discovered_prompts != '' AND discovered_prompts != '[]')"
+        );
+        foreach ($cap_rows as $c) {
             $tools = json_decode($c->discovered_tools ?? '[]', true);
             $res   = json_decode($c->discovered_resources ?? '[]', true);
             $pr    = json_decode($c->discovered_prompts ?? '[]', true);
@@ -88,7 +102,7 @@ class MCP_Connector_Statistics {
             );
         }
 
-        // Per-connector breakdown (last N days)
+        // Top 50 per-connector breakdown (last N days) — bounded for 5,000+ connectors
         $since = gmdate('Y-m-d', strtotime("-" . ($days - 1) . " days", current_time('timestamp')));
         $per_connector = $wpdb->get_results($wpdb->prepare(
             "SELECT
@@ -100,7 +114,8 @@ class MCP_Connector_Statistics {
              FROM $connectors_table c
              LEFT JOIN $stats_table s ON s.connector_id = c.id AND s.date >= %s
              GROUP BY c.id
-             ORDER BY requests DESC, c.priority ASC",
+             ORDER BY requests DESC, c.priority ASC
+             LIMIT 50",
             $since
         ));
 
@@ -112,7 +127,7 @@ class MCP_Connector_Statistics {
             'total_errors'       => $total_errors,
             'avg_response_time'  => $avg_response_time,
             'active_connectors'  => $active_connectors,
-            'total_connectors'   => count($connectors),
+            'total_connectors'   => $total_connectors,
             'healthy_connectors' => $healthy_connectors,
             'circuit_open_count' => $circuit_open_count,
             'discovered_tools'   => $total_tools,
