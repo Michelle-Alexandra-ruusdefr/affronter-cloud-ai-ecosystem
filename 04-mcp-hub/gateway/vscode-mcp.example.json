@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "wordpress": {
+      "type": "http",
+      "url": "https://affronter-group.com/wp-json/easy-mcp-ai/v1/mcp"
+    }
+  }
+}
