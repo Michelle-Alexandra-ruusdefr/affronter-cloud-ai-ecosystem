@@ -1,0 +1,1076 @@
+/**
+ * Affronter MCP Connector Integration v2.0.0 — Power-User Admin JavaScript
+ * - Live Mars Sol Date (MSD/MTC) + 10 World Clocks (1s sync)
+ * - 1400×650 Computing-Planet Banner Uploader (WP Media Library + Drag & Drop Direct Upload)
+ * - Native <dialog> Modals (with closedby="any" Safari fallback)
+ * - Connector Studio CRUD, Probe & Discovery, Batch Probe, Bulk Actions, Blueprints
+ * - Interactive JSON-RPC 2.0 Playground & Tool Auto-Fill
+ * - Universal Client Config Generator & Scoped Server Token Vault
+ * - Interactive Zero-Dependency SVG Telemetry Chart & CSV Export
+ * - Geek Command Palette (⌘K / Ctrl+K)
+ */
+
+(function($) {
+    'use strict';
+
+    let currentConfigTarget = 'claude';
+    let wpMediaFrame = null;
+
+    /* =========================================================================
+     * 1. ACCESSIBLE TOAST NOTIFICATIONS
+     * ========================================================================= */
+    window.mcpToast = function(message, type) {
+        type = type || 'info';
+        const region = document.getElementById('mcp-toast-region');
+        const announcer = document.getElementById('mcp-live-announcer');
+        if (announcer) {
+            announcer.textContent = message;
+        }
+        if (!region) {
+            return;
+        }
+        const el = document.createElement('div');
+        el.className = 'mcp-toast is-' + type;
+        const span = document.createElement('span');
+        span.textContent = message;
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.setAttribute('aria-label', 'Meldung schließen');
+        closeBtn.textContent = '✕';
+        closeBtn.addEventListener('click', function() {
+            el.remove();
+        });
+        el.appendChild(span);
+        el.appendChild(closeBtn);
+        region.appendChild(el);
+
+        setTimeout(function() {
+            if (el.isConnected && !el.contains(document.activeElement)) {
+                el.remove();
+            }
+        }, 5500);
+    };
+
+    /* =========================================================================
+     * 2. NATIVE <dialog> HELPERS + Safari closedby="any" Fallback
+     * ========================================================================= */
+    window.mcpOpenDialog = function(id) {
+        const dlg = document.getElementById(id);
+        if (dlg && typeof dlg.showModal === 'function') {
+            dlg.showModal();
+        }
+    };
+
+    window.mcpCloseDialog = function(id) {
+        const dlg = document.getElementById(id);
+        if (dlg && dlg.open) {
+            dlg.close();
+        }
+    };
+
+    function initDialogLightDismissFallback() {
+        if ('closedBy' in HTMLDialogElement.prototype) {
+            return;
+        }
+        const outside = function(e, dialog) {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        document.querySelectorAll('dialog[closedby="any"]').forEach(function(dialog) {
+            let pressedOutside = false;
+            dialog.addEventListener('pointerdown', function(e) {
+                pressedOutside = outside(e, dialog);
+            });
+            dialog.addEventListener('pointerup', function(e) {
+                if (pressedOutside && outside(e, dialog)) {
+                    dialog.close();
+                }
+            });
+        });
+    }
+
+    /* =========================================================================
+     * 3. MARS SOL DATE (MSD / MTC) + 10 LIVE WORLD CLOCKS (1s Ticker)
+     * ========================================================================= */
+    const WORLD_ZONES = [
+        { city: 'New York',     tz: 'America/New_York' },
+        { city: 'Berlin',       tz: 'Europe/Berlin' },
+        { city: 'Zürich',       tz: 'Europe/Zurich' },
+        { city: 'Johannesburg', tz: 'Africa/Johannesburg' },
+        { city: 'Mexiko-Stadt', tz: 'America/Mexico_City' },
+        { city: 'Sydney',       tz: 'Australia/Sydney' },
+        { city: 'Moskau',       tz: 'Europe/Moscow' },
+        { city: 'Wladiwostok',  tz: 'Asia/Vladivostok' },
+        { city: 'Südpol',       tz: 'Antarctica/McMurdo' },
+        { city: 'Nordpol',      tz: 'UTC' }
+    ];
+
+    function updateMarsAndClocks() {
+        const now = new Date();
+        const jdUtc = now.getTime() / 86400000 + 2440587.5;
+        const jdTt = jdUtc + 69.184 / 86400;
+        const msd = ((jdTt - 2451549.5) / 1.0274912517) + 44796.0 - 0.0009626;
+        const mtcHours = (msd % 1) * 24;
+        const hh = Math.floor(mtcHours);
+        const mm = Math.floor((mtcHours - hh) * 60);
+        const ss = Math.floor((((mtcHours - hh) * 60) - mm) * 60);
+        const pad = function(n) { return String(n).padStart(2, '0'); };
+
+        const msdEl = document.getElementById('mcp-msd-live');
+        const mtcEl = document.getElementById('mcp-mtc-live');
+        if (msdEl) msdEl.textContent = 'MSD ' + msd.toFixed(4);
+        if (mtcEl) mtcEl.textContent = pad(hh) + ':' + pad(mm) + ':' + pad(ss) + ' MTC';
+
+        const grid = document.getElementById('mcp-world-clocks');
+        if (grid) {
+            if (!grid.dataset.built) {
+                grid.innerHTML = WORLD_ZONES.map(function(z, idx) {
+                    return '<div class="mcp-clock-card">' +
+                        '<span class="mcp-clock-city">' + z.city + '</span>' +
+                        '<span class="mcp-clock-time" id="mcp-wc-t-' + idx + '">--:--:--</span>' +
+                        '<span class="mcp-clock-date" id="mcp-wc-d-' + idx + '">--</span>' +
+                        '</div>';
+                }).join('');
+                grid.dataset.built = '1';
+            }
+            WORLD_ZONES.forEach(function(z, idx) {
+                try {
+                    const t = new Intl.DateTimeFormat('de-DE', {
+                        hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: z.tz
+                    }).format(now);
+                    const d = new Intl.DateTimeFormat('de-DE', {
+                        weekday: 'short', day: '2-digit', month: '2-digit', timeZone: z.tz
+                    }).format(now);
+                    const tEl = document.getElementById('mcp-wc-t-' + idx);
+                    const dEl = document.getElementById('mcp-wc-d-' + idx);
+                    if (tEl) tEl.textContent = t;
+                    if (dEl) dEl.textContent = d;
+                } catch (err) {
+                    // Fallback if timezone unavailable
+                }
+            });
+        }
+    }
+
+    /* =========================================================================
+     * 4. COMPUTING-PLANET 1400×650 BANNER STUDIO (WP Media + Drag & Drop)
+     * ========================================================================= */
+    window.mcpOpenGeminiModal = function() {
+        mcpOpenDialog('mcp-gemini-dialog');
+    };
+
+    window.mcpOpenBannerMediaPicker = function() {
+        if (typeof wp === 'undefined' || !wp.media) {
+            mcpToast('WordPress Mediathek nicht verfügbar. Bitte Direkt-Upload nutzen.', 'error');
+            return;
+        }
+        if (!wpMediaFrame) {
+            wpMediaFrame = wp.media({
+                title: mcpConnector.strings.bannerMediaTitle,
+                button: { text: mcpConnector.strings.bannerMediaBtn },
+                library: { type: 'image' },
+                multiple: false
+            });
+            wpMediaFrame.on('select', function() {
+                const attachment = wpMediaFrame.state().get('selection').first().toJSON();
+                if (!attachment || !attachment.url) return;
+                applyBannerSelection(attachment.id, attachment.url, attachment.width || 0, attachment.height || 0);
+            });
+        }
+        wpMediaFrame.open();
+    };
+
+    function applyBannerSelection(attachId, url, width, height) {
+        const heroImg = document.getElementById('mcp-hero-banner-img');
+        if (heroImg) heroImg.src = url;
+        const urlInput = document.getElementById('mcp-banner-url-input');
+        if (urlInput) urlInput.value = url;
+        const idInput = document.getElementById('mcp-banner-attach-id');
+        if (idInput) idInput.value = attachId || 0;
+
+        const dimBadge = document.getElementById('mcp-banner-dim-badge');
+        if (dimBadge && width && height) {
+            dimBadge.textContent = 'Computing-Planet Banner · ' + width + ' × ' + height + ' px ' +
+                ((width === 1400 && height === 650) ? '✓ 1400×650' : '(Ziel: 1400×650)');
+        }
+
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_save_banner',
+            nonce: mcpConnector.nonce,
+            banner_attachment_id: attachId || 0,
+            banner_url: url,
+            banner_alt: $('#mcp-banner-alt').val() || 'Computing Planet Mars — Affronter Cloud AI-Ecosystem Banner (1400×650)',
+            banner_fit: $('#mcp-banner-fit').val() || 'cover',
+            banner_position: $('#mcp-banner-pos').val() || 'center center',
+            banner_show_on_all_pages: $('input[name="banner_show_on_all_pages"]').length ? ($('input[name="banner_show_on_all_pages"]').is(':checked') ? 1 : 0) : 1,
+            banner_show_overlay: $('input[name="banner_show_overlay"]').length ? ($('input[name="banner_show_overlay"]').is(':checked') ? 1 : 0) : 1,
+            banner_overlay_opacity: $('#mcp-banner-opacity').val() || 35,
+            banner_subtitle: $('#mcp-banner-subtitle').val() || 'Computing Planet Mars · Model Context Protocol Command Center'
+        }, function(resp) {
+            if (resp && resp.success) {
+                mcpToast(mcpConnector.strings.bannerSaved, 'success');
+            } else {
+                mcpToast('Fehler beim Speichern des Banners.', 'error');
+            }
+        });
+    }
+
+    window.mcpDirectUploadBanner = function(inputEl) {
+        const file = inputEl.files && inputEl.files[0];
+        if (!file) return;
+        uploadBannerFile(file);
+        inputEl.value = '';
+    };
+
+    function uploadBannerFile(file) {
+        const fd = new FormData();
+        fd.append('action', 'mcp_upload_banner_direct');
+        fd.append('nonce', mcpConnector.nonce);
+        fd.append('banner_file', file);
+
+        mcpToast('Lade Computing-Planet Banner hoch…', 'info');
+
+        $.ajax({
+            url: mcpConnector.ajaxUrl,
+            type: 'POST',
+            data: fd,
+            processData: false,
+            contentType: false,
+            success: function(resp) {
+                if (resp.success) {
+                    const d = resp.data;
+                    const heroImg = document.getElementById('mcp-hero-banner-img');
+                    if (heroImg) heroImg.src = d.url;
+                    $('#mcp-banner-url-input').val(d.url);
+                    $('#mcp-banner-attach-id').val(d.attachment_id);
+                    const badge = document.getElementById('mcp-banner-dim-badge');
+                    if (badge) {
+                        badge.textContent = 'Computing-Planet Banner · ' + d.width + ' × ' + d.height + ' px ' + (d.exact_match ? '✓ 1400×650' : '(Ziel: 1400×650)');
+                    }
+                    mcpToast(d.message, 'success');
+                } else {
+                    mcpToast((resp.data && resp.data.message) || 'Upload fehlgeschlagen.', 'error');
+                }
+            },
+            error: function() {
+                mcpToast('Netzwerkfehler beim Banner-Upload.', 'error');
+            }
+        });
+    }
+
+    function initBannerDropzone() {
+        const dz = document.getElementById('mcp-banner-dropzone');
+        if (!dz) return;
+        ['dragenter', 'dragover'].forEach(function(evt) {
+            dz.addEventListener(evt, function(e) {
+                e.preventDefault();
+                dz.classList.add('is-dragover');
+            });
+        });
+        ['dragleave', 'drop'].forEach(function(evt) {
+            dz.addEventListener(evt, function(e) {
+                e.preventDefault();
+                dz.classList.remove('is-dragover');
+            });
+        });
+        dz.addEventListener('drop', function(e) {
+            const files = e.dataTransfer && e.dataTransfer.files;
+            if (files && files[0]) {
+                uploadBannerFile(files[0]);
+            }
+        });
+    }
+
+    window.mcpSaveBannerSettings = function(e) {
+        e.preventDefault();
+        const form = $(e.target);
+        const data = {
+            action: 'mcp_save_banner',
+            nonce: mcpConnector.nonce,
+            banner_attachment_id: form.find('[name="banner_attachment_id"]').val(),
+            banner_url: form.find('[name="banner_url"]').val(),
+            banner_alt: form.find('[name="banner_alt"]').val(),
+            banner_subtitle: form.find('[name="banner_subtitle"]').val(),
+            banner_fit: form.find('[name="banner_fit"]').val(),
+            banner_position: form.find('[name="banner_position"]').val(),
+            banner_overlay_opacity: form.find('[name="banner_overlay_opacity"]').val(),
+            banner_show_on_all_pages: form.find('[name="banner_show_on_all_pages"]').is(':checked') ? 1 : 0,
+            banner_show_overlay: form.find('[name="banner_show_overlay"]').is(':checked') ? 1 : 0
+        };
+        $.post(mcpConnector.ajaxUrl, data, function(resp) {
+            if (resp.success) {
+                mcpToast(resp.data.message, 'success');
+                setTimeout(function() { location.reload(); }, 650);
+            } else {
+                mcpToast('Speichern fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
+    window.mcpResetBanner = function() {
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_reset_banner',
+            nonce: mcpConnector.nonce
+        }, function(resp) {
+            if (resp.success) {
+                const heroImg = document.getElementById('mcp-hero-banner-img');
+                if (heroImg) heroImg.src = resp.data.url;
+                $('#mcp-banner-url-input').val('');
+                $('#mcp-banner-attach-id').val('0');
+                mcpToast(resp.data.message, 'success');
+            }
+        });
+    };
+
+    /* =========================================================================
+     * 5. CONNECTOR STUDIO CRUD + PROBE + BULK + BLUEPRINTS + IMPORT/EXPORT
+     * ========================================================================= */
+    window.mcpOpenAddConnector = function() {
+        const form = document.getElementById('mcp-connector-form');
+        if (form) form.reset();
+        $('#mcp-field-id').val('');
+        $('#mcp-field-config').val('{}');
+        $('#mcp-field-status').val('active');
+        $('#mcp-clear-key-wrap').hide();
+        $('#mcp-key-vault-hint').text('(AES-256-CBC verschlüsselt gespeichert)');
+        $('#mcp-connector-dialog-title').text('➕ Neuen MCP-Connector anlegen');
+        mcpOpenDialog('mcp-connector-dialog');
+    };
+    window.mcpAddConnector = window.mcpOpenAddConnector;
+
+    window.mcpEditConnector = function(id) {
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_get_connector',
+            nonce: mcpConnector.nonce,
+            id: id
+        }, function(resp) {
+            if (!resp.success) {
+                mcpToast('Connector konnte nicht geladen werden.', 'error');
+                return;
+            }
+            const c = resp.data;
+            $('#mcp-field-id').val(c.id);
+            $('#mcp-field-name').val(c.name);
+            $('#mcp-field-type').val(c.type);
+            $('#mcp-field-transport').val(c.transport || 'streamable-http');
+            $('#mcp-field-environment').val(c.environment || 'production');
+            $('#mcp-field-endpoint').val(c.endpoint);
+            $('#mcp-field-auth-type').val(c.auth_type || 'bearer');
+            $('#mcp-field-auth-header').val(c.auth_header || 'Authorization');
+            $('#mcp-field-api-key').val('');
+            $('#mcp-field-clear-key').prop('checked', false);
+            $('#mcp-field-status').val(c.status || 'inactive');
+            $('#mcp-field-tags').val(c.tags || '');
+            $('#mcp-field-timeout').val(c.timeout_sec || 15);
+            $('#mcp-field-rpm').val(c.rate_limit_rpm || 60);
+            $('#mcp-field-priority').val(c.priority || 10);
+            $('#mcp-field-description').val(c.description || '');
+            $('#mcp-field-config').val(JSON.stringify(c.config_decoded || {}, null, 2));
+            $('#mcp-field-public').prop('checked', Number(c.is_public) === 1);
+
+            if (c.has_api_key) {
+                $('#mcp-key-vault-hint').text('(Gespeichert: ' + c.api_key_masked + ' — leer lassen zum Beibehalten)');
+                $('#mcp-clear-key-wrap').show();
+            } else {
+                $('#mcp-key-vault-hint').text('(Kein Schlüssel hinterlegt)');
+                $('#mcp-clear-key-wrap').hide();
+            }
+
+            $('#mcp-connector-dialog-title').text('✏️ MCP-Connector bearbeiten: ' + c.name);
+            mcpOpenDialog('mcp-connector-dialog');
+        });
+    };
+
+    window.mcpSubmitConnectorForm = function(e) {
+        e.preventDefault();
+        const cfgText = $('#mcp-field-config').val().trim() || '{}';
+        try {
+            JSON.parse(cfgText);
+        } catch (err) {
+            mcpToast('Ungültiges JSON im Config-Feld: ' + err.message, 'error');
+            return;
+        }
+        const payload = {
+            action: 'mcp_save_connector',
+            nonce: mcpConnector.nonce,
+            id: $('#mcp-field-id').val(),
+            name: $('#mcp-field-name').val(),
+            type: $('#mcp-field-type').val(),
+            transport: $('#mcp-field-transport').val(),
+            environment: $('#mcp-field-environment').val(),
+            endpoint: $('#mcp-field-endpoint').val(),
+            auth_type: $('#mcp-field-auth-type').val(),
+            auth_header: $('#mcp-field-auth-header').val(),
+            api_key: $('#mcp-field-api-key').val(),
+            clear_api_key: $('#mcp-field-clear-key').is(':checked') ? 1 : 0,
+            status: $('#mcp-field-status').val(),
+            tags: $('#mcp-field-tags').val(),
+            timeout_sec: $('#mcp-field-timeout').val(),
+            rate_limit_rpm: $('#mcp-field-rpm').val(),
+            priority: $('#mcp-field-priority').val(),
+            description: $('#mcp-field-description').val(),
+            config: cfgText,
+            is_public: $('#mcp-field-public').is(':checked') ? 1 : 0
+        };
+        $.post(mcpConnector.ajaxUrl, payload, function(resp) {
+            if (resp.success) {
+                mcpCloseDialog('mcp-connector-dialog');
+                mcpToast(resp.data.message, 'success');
+                setTimeout(function() { location.reload(); }, 600);
+            } else {
+                mcpToast((resp.data && resp.data.message) || 'Speichern fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
+    window.mcpDeleteConnector = function(id) {
+        if (!confirm(mcpConnector.strings.confirmDelete)) return;
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_delete_connector',
+            nonce: mcpConnector.nonce,
+            id: id
+        }, function(resp) {
+            if (resp.success) {
+                mcpToast(resp.data.message, 'success');
+                setTimeout(function() { location.reload(); }, 450);
+            } else {
+                mcpToast('Löschen fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
+    window.mcpToggleStatus = function(id, currentStatus) {
+        const next = currentStatus === 'active' ? 'inactive' : 'active';
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_toggle_status',
+            nonce: mcpConnector.nonce,
+            id: id,
+            status: next
+        }, function(resp) {
+            if (resp.success) {
+                mcpToast('Status auf ' + next.toUpperCase() + ' gesetzt.', 'success');
+                setTimeout(function() { location.reload(); }, 400);
+            }
+        });
+    };
+
+    window.mcpProbeConnector = function(id, btn) {
+        const orig = btn ? btn.textContent : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Probing…';
+        }
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_probe_connector',
+            nonce: mcpConnector.nonce,
+            id: id
+        }, function(resp) {
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = orig;
+            }
+            if (resp.success) {
+                const d = resp.data;
+                mcpToast(d.name + ': ' + d.message, d.ok ? 'success' : 'error');
+                setTimeout(function() { location.reload(); }, 1100);
+            } else {
+                mcpToast((resp.data && resp.data.message) || 'Probe fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
+    window.mcpTestAllConnectors = function() {
+        const bar = document.getElementById('mcp-batch-probe-bar');
+        if (bar) {
+            bar.hidden = false;
+            bar.textContent = '🛰️ Batch-Probe läuft über alle MCP-Connectors (JSON-RPC initialize + Capability Discovery)…';
+        }
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_test_all_connectors',
+            nonce: mcpConnector.nonce
+        }, function(resp) {
+            if (resp.success) {
+                const d = resp.data;
+                if (bar) {
+                    bar.innerHTML = '<strong>' + d.message + '</strong> — ' +
+                        d.results.map(function(r) {
+                            return (r.ok ? '✅ ' : '❌ ') + r.name + ' (' + Math.round(r.latency_ms) + 'ms)';
+                        }).join(' · ');
+                }
+                mcpToast(d.message, d.failed === 0 ? 'success' : 'info');
+            } else {
+                mcpToast('Batch-Probe fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
+    window.mcpFilterFleet = function() {
+        const q = ($('#mcp-fleet-search').val() || '').toLowerCase();
+        const tr = $('#mcp-fleet-transport').val() || 'all';
+        const st = $('#mcp-fleet-status').val() || 'all';
+        document.querySelectorAll('#mcp-connectors-list .mcp-connector-item').forEach(function(item) {
+            const matchQ = !q || (item.dataset.search || '').includes(q);
+            const matchT = tr === 'all' || item.dataset.transport === tr;
+            const matchS = st === 'all' || item.dataset.status === st;
+            item.style.display = (matchQ && matchT && matchS) ? '' : 'none';
+        });
+    };
+
+    window.mcpApplyBulkAction = function() {
+        const act = $('#mcp-bulk-select').val();
+        const ids = [];
+        document.querySelectorAll('.mcp-bulk-checkbox:checked').forEach(function(cb) {
+            ids.push(cb.value);
+        });
+        if (!act || ids.length === 0) {
+            mcpToast('Bitte Bulk-Aktion und mindestens einen Connector wählen.', 'error');
+            return;
+        }
+        if (act === 'delete' && !confirm(mcpConnector.strings.confirmBulkDel)) {
+            return;
+        }
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_bulk_action',
+            nonce: mcpConnector.nonce,
+            bulk_action: act,
+            ids: ids
+        }, function(resp) {
+            if (resp.success) {
+                mcpToast(resp.data.message, 'success');
+                setTimeout(function() { location.reload(); }, 500);
+            }
+        });
+    };
+
+    window.mcpFilterBlueprints = function(cat, btn) {
+        document.querySelectorAll('.mcp-category-pills .mcp-cat-pill').forEach(function(b) {
+            b.classList.remove('is-active');
+        });
+        if (btn) btn.classList.add('is-active');
+        document.querySelectorAll('#mcp-blueprint-grid .mcp-blueprint-card').forEach(function(card) {
+            card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+        });
+    };
+
+    window.mcpInstallBlueprint = function(bpId, btn) {
+        if (btn) btn.disabled = true;
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_install_blueprint',
+            nonce: mcpConnector.nonce,
+            blueprint_id: bpId
+        }, function(resp) {
+            if (btn) btn.disabled = false;
+            if (resp.success) {
+                mcpToast(resp.data.message, 'success');
+                setTimeout(function() { location.reload(); }, 600);
+            } else {
+                mcpToast('Installation fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
+    window.mcpToggleImportBox = function() {
+        const box = document.getElementById('mcp-import-box');
+        if (box) box.hidden = !box.hidden;
+    };
+
+    window.mcpExportBundle = function() {
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_export_bundle',
+            nonce: mcpConnector.nonce
+        }, function(resp) {
+            if (resp.success) {
+                const json = JSON.stringify(resp.data, null, 2);
+                triggerDownload('affronter-mcp-connectors-bundle.json', json, 'application/json');
+                mcpToast('Connector-Bundle exportiert (Secrets geschützt).', 'success');
+            }
+        });
+    };
+
+    window.mcpRunImportBundle = function() {
+        const raw = $('#mcp-import-textarea').val();
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_import_bundle',
+            nonce: mcpConnector.nonce,
+            json: raw
+        }, function(resp) {
+            if (resp.success) {
+                mcpToast(resp.data.message, 'success');
+                setTimeout(function() { location.reload(); }, 700);
+            } else {
+                mcpToast((resp.data && resp.data.message) || 'Import fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
+    /* =========================================================================
+     * 6. JSON-RPC 2.0 PLAYGROUND
+     * ========================================================================= */
+    window.mcpPlaygroundPreset = function(method) {
+        $('#mcp-pg-method').val(method);
+        if (method === 'initialize') {
+            $('#mcp-pg-params').val(JSON.stringify({
+                protocolVersion: '2025-03-26',
+                capabilities: {},
+                clientInfo: { name: 'Affronter-Playground', version: '2.0.0' }
+            }, null, 2));
+        } else if (method === 'tools/call') {
+            $('#mcp-pg-params').val(JSON.stringify({
+                name: 'wp_site_health_info',
+                arguments: {}
+            }, null, 2));
+        } else {
+            $('#mcp-pg-params').val('{}');
+        }
+    };
+
+    window.mcpPlaygroundConnectorChanged = function() {
+        const sel = document.getElementById('mcp-pg-connector');
+        const box = document.getElementById('mcp-pg-discovered-tools');
+        if (!sel || !box) return;
+        const opt = sel.options[sel.selectedIndex];
+        let tools = [];
+        if (sel.value === '0') {
+            tools = [
+                { name: 'wp_site_health_info' },
+                { name: 'wp_list_posts' },
+                { name: 'wp_list_connectors' },
+                { name: 'wp_list_categories_tags' },
+                { name: 'wp_create_draft' }
+            ];
+        } else {
+            try { tools = JSON.parse(opt.dataset.tools || '[]'); } catch (e) { tools = []; }
+        }
+        if (!tools.length) {
+            box.innerHTML = '<span class="mcp-muted">Tipp: Führe <code>tools/list</code> aus, um Tools dieses Servers anzuzeigen.</span>';
+            return;
+        }
+        box.innerHTML = '<span class="mcp-muted" style="width:100%;">Klicke ein Tool zum Ausfüllen:</span>' +
+            tools.map(function(t) {
+                return '<button type="button" class="mcp-tool-pill" onclick="mcpFillToolCall(\'' +
+                    String(t.name).replace(/'/g, '') + '\')">' + t.name + '</button>';
+            }).join('');
+    };
+
+    window.mcpFillToolCall = function(toolName) {
+        $('#mcp-pg-method').val('tools/call');
+        const sampleArgs = toolName === 'wp_list_posts' ? { post_type: 'post', limit: 5 }
+            : (toolName === 'wp_create_draft' ? { title: 'Mars Sol Draft', content: '<p>Draft created via Affronter MCP.</p>' } : {});
+        $('#mcp-pg-params').val(JSON.stringify({ name: toolName, arguments: sampleArgs }, null, 2));
+        mcpToast('Tool "' + toolName + '" geladen.', 'info');
+    };
+
+    window.mcpRunPlayground = function() {
+        const btn = document.getElementById('mcp-pg-run-btn');
+        if (btn) btn.disabled = true;
+        $('#mcp-pg-http-badge').text('Sende…');
+
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_playground_call',
+            nonce: mcpConnector.nonce,
+            connector_id: $('#mcp-pg-connector').val(),
+            method: $('#mcp-pg-method').val(),
+            params: $('#mcp-pg-params').val()
+        }, function(resp) {
+            if (btn) btn.disabled = false;
+            if (resp.success) {
+                const d = resp.data;
+                $('#mcp-pg-http-badge')
+                    .removeClass('mcp-chip-navy mcp-chip-success mcp-chip-danger')
+                    .addClass(d.ok ? 'mcp-chip-success' : 'mcp-chip-danger')
+                    .text((d.ok ? 'OK · ' : 'ERR · ') + 'HTTP ' + d.http_status);
+                $('#mcp-pg-latency-badge').text(d.latency_ms + ' ms');
+                const pretty = d.data ? JSON.stringify(d.data, null, 2) : (d.raw_body || d.error || 'Empty response');
+                $('#mcp-pg-output').val(pretty);
+                $('#mcp-pg-curl').val(d.curl || '');
+                mcpToast(d.ok ? 'JSON-RPC Call erfolgreich (' + d.latency_ms + ' ms)' : ('Fehler: ' + d.error), d.ok ? 'success' : 'error');
+            } else {
+                mcpToast((resp.data && resp.data.message) || 'Call fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
+    window.mcpFormatJsonField = function(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        try {
+            el.value = JSON.stringify(JSON.parse(el.value), null, 2);
+        } catch (err) {
+            mcpToast('JSON-Syntaxfehler: ' + err.message, 'error');
+        }
+    };
+
+    /* =========================================================================
+     * 7. CLIENT CONFIG GENERATOR & SCOPED SERVER TOKEN VAULT
+     * ========================================================================= */
+    const TARGET_FILENAMES = {
+        claude: 'claude_desktop_config.json',
+        cursor: '.cursor/mcp.json',
+        vscode: '.vscode/mcp.json',
+        antigravity: 'mcp_config.json',
+        windsurf: 'mcp_servers.json',
+        'docker-env': '.env.mcp'
+    };
+
+    window.mcpSelectConfigTarget = function(target, btn) {
+        currentConfigTarget = target;
+        document.querySelectorAll('.mcp-config-targets .mcp-cat-pill').forEach(function(b) {
+            b.classList.remove('is-active');
+        });
+        if (btn) btn.classList.add('is-active');
+        $('#mcp-cfg-filename-label').text(TARGET_FILENAMES[target] || 'mcp.json');
+        mcpRefreshGeneratedConfig();
+    };
+
+    window.mcpRefreshGeneratedConfig = function() {
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_generate_config',
+            nonce: mcpConnector.nonce,
+            target: currentConfigTarget,
+            only_active: $('#mcp-cfg-only-active').is(':checked') ? 1 : 0,
+            include_wp_self: $('#mcp-cfg-include-wp').is(':checked') ? 1 : 0,
+            mask_secrets: $('#mcp-cfg-mask-secrets').is(':checked') ? 1 : 0
+        }, function(resp) {
+            if (resp.success) {
+                $('#mcp-cfg-output').val(resp.data.config);
+            }
+        });
+    };
+
+    window.mcpDownloadGeneratedConfig = function() {
+        const name = (TARGET_FILENAMES[currentConfigTarget] || 'mcp.json').split('/').pop();
+        triggerDownload(name, $('#mcp-cfg-output').val(), 'text/plain');
+    };
+
+    window.mcpCreateServerToken = function() {
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_create_server_token',
+            nonce: mcpConnector.nonce,
+            label: $('#mcp-token-label').val(),
+            scope: $('#mcp-token-scope').val(),
+            expires_days: $('#mcp-token-days').val()
+        }, function(resp) {
+            if (resp.success) {
+                $('#mcp-new-token-value').text(resp.data.token);
+                const banner = document.getElementById('mcp-new-token-banner');
+                if (banner) banner.hidden = false;
+                mcpToast('Scoped Bearer Token erzeugt! Bitte sofort kopieren.', 'success');
+            } else {
+                mcpToast('Token-Erstellung fehlgeschlagen.', 'error');
+            }
+        });
+    };
+
+    window.mcpRevokeServerToken = function(id) {
+        if (!confirm('Dieses MCP Server Token wirklich widerrufen?')) return;
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_revoke_server_token',
+            nonce: mcpConnector.nonce,
+            id: id
+        }, function(resp) {
+            if (resp.success) {
+                mcpToast(resp.data.message, 'success');
+                setTimeout(function() { location.reload(); }, 450);
+            }
+        });
+    };
+
+    /* =========================================================================
+     * 8. LIVE TELEMETRY, INTERACTIVE SVG CHART & AUDIT LOGS
+     * ========================================================================= */
+    window.mcpRefreshStats = function(showNotice) {
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_get_stats',
+            nonce: mcpConnector.nonce,
+            days: 7
+        }, function(resp) {
+            if (!resp.success) return;
+            const s = resp.data;
+            $('#mcp-today-requests, #stats-total-requests').text(s.total_requests);
+            $('#stats-success-count').text(s.total_success);
+            $('#stats-error-count').text(s.total_errors);
+            $('#stats-avg-response').text(s.avg_response_time + ' ms');
+            $('#mcp-avg-latency').text(s.avg_response_time + ' ms Avg');
+            $('#mcp-success-rate').text(s.success_rate + '%');
+            $('#mcp-active-connectors').text(s.active_connectors + ' / ' + s.total_connectors);
+            $('#mcp-discovered-tools').text(s.discovered_tools);
+
+            const chip = $('#mcp-status-chip');
+            if (chip.length) {
+                chip.removeClass('mcp-chip-success mcp-chip-warning mcp-chip-danger');
+                if (s.success_rate >= 95) {
+                    chip.addClass('mcp-chip-success').text('Healthy');
+                } else if (s.success_rate >= 80) {
+                    chip.addClass('mcp-chip-warning').text('Warning');
+                } else {
+                    chip.addClass('mcp-chip-danger').text('Critical');
+                }
+            }
+            if (showNotice) mcpToast('Live-Telemetrie aktualisiert.', 'success');
+        });
+    };
+
+    window.mcpLoadTelemetryChart = function(days) {
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_get_stats',
+            nonce: mcpConnector.nonce,
+            days: days || 14
+        }, function(resp) {
+            if (resp.success) {
+                renderSvgTelemetryChart(resp.data.last_7_days || []);
+            }
+        });
+    };
+
+    function renderSvgTelemetryChart(series) {
+        const host = document.getElementById('mcp-telemetry-chart-container');
+        if (!host) return;
+        if (!series || !series.length) {
+            host.innerHTML = '<p class="mcp-muted">Keine Zeitreihendaten vorhanden.</p>';
+            return;
+        }
+        const W = Math.max(680, series.length * 52);
+        const H = 220;
+        const padL = 42, padR = 24, padT = 20, padB = 38;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const maxReq = Math.max(5, Math.max.apply(null, series.map(function(d) { return d.requests; })));
+        const maxLat = Math.max(100, Math.max.apply(null, series.map(function(d) { return d.latency; })));
+        const barSlot = plotW / series.length;
+        const barW = Math.min(28, barSlot * 0.56);
+
+        let bars = '';
+        let latPoints = [];
+        let labels = '';
+
+        series.forEach(function(d, i) {
+            const cx = padL + i * barSlot + barSlot / 2;
+            const okH = (d.success / maxReq) * plotH;
+            const errH = (d.errors / maxReq) * plotH;
+            const okY = padT + plotH - okH;
+            const errY = okY - errH;
+
+            bars += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + okY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + okH.toFixed(1) + '" rx="4" fill="#059669"><title>' + d.date + ': ' + d.success + ' OK</title></rect>';
+            if (d.errors > 0) {
+                bars += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + errY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + errH.toFixed(1) + '" rx="3" fill="#c1272d"><title>' + d.date + ': ' + d.errors + ' Errors</title></rect>';
+            }
+
+            const ly = padT + plotH - (d.latency / maxLat) * plotH;
+            latPoints.push(cx.toFixed(1) + ',' + ly.toFixed(1));
+            labels += '<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#64748b">' + d.date.slice(5) + '</text>';
+        });
+
+        const gridLines = [0, 0.5, 1].map(function(f) {
+            const y = padT + plotH - f * plotH;
+            return '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#cbd5e1" stroke-dasharray="3 4" stroke-width="1"/>' +
+                   '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748b">' + Math.round(maxReq * f) + '</text>';
+        }).join('');
+
+        host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="220" role="img" aria-label="MCP Request Telemetry Chart">' +
+            gridLines + bars +
+            '<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="' + latPoints.join(' ') + '"/>' +
+            labels + '</svg>';
+    }
+
+    window.mcpExportStatsCsv = function() {
+        const days = $('#mcp-stats-days').val() || 30;
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_export_csv',
+            nonce: mcpConnector.nonce,
+            days: days
+        }, function(resp) {
+            if (resp.success) {
+                triggerDownload(resp.data.filename, resp.data.csv, 'text/csv');
+                mcpToast('Telemetrie als CSV exportiert.', 'success');
+            }
+        });
+    };
+
+    window.mcpClearLogs = function() {
+        if (!confirm(mcpConnector.strings.confirmClearLog)) return;
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_clear_logs',
+            nonce: mcpConnector.nonce
+        }, function(resp) {
+            if (resp.success) {
+                mcpToast(resp.data.message, 'success');
+                setTimeout(function() { location.reload(); }, 450);
+            }
+        });
+    };
+
+    /* =========================================================================
+     * 9. SETTINGS, LANGUAGE, THEME & CLIPBOARD UTILITIES
+     * ========================================================================= */
+    window.mcpSaveGeneralSettings = function(e) {
+        e.preventDefault();
+        const f = $(e.target);
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_save_settings',
+            nonce: mcpConnector.nonce,
+            refresh_interval: f.find('[name="refresh_interval"]').val(),
+            request_timeout: f.find('[name="request_timeout"]').val(),
+            circuit_breaker_threshold: f.find('[name="circuit_breaker_threshold"]').val(),
+            circuit_cooldown_min: f.find('[name="circuit_cooldown_min"]').val(),
+            max_log_rows: f.find('[name="max_log_rows"]').val(),
+            default_language: f.find('[name="default_language"]').val(),
+            theme_mode: f.find('[name="theme_mode"]').val(),
+            cron_watchdog_interval: f.find('[name="cron_watchdog_interval"]').val(),
+            alert_webhook_url: f.find('[name="alert_webhook_url"]').val(),
+            alert_email: f.find('[name="alert_email"]').val(),
+            wp_mcp_server_name: f.find('[name="wp_mcp_server_name"]').val(),
+            enable_logging: f.find('[name="enable_logging"]').is(':checked') ? 1 : 0,
+            enable_wp_mcp_server: f.find('[name="enable_wp_mcp_server"]').is(':checked') ? 1 : 0,
+            cron_watchdog_enabled: f.find('[name="cron_watchdog_enabled"]').is(':checked') ? 1 : 0,
+            allow_local_endpoints: f.find('[name="allow_local_endpoints"]').is(':checked') ? 1 : 0
+        }, function(resp) {
+            if (resp.success) {
+                mcpToast(resp.data.message, 'success');
+            } else {
+                mcpToast('Einstellungen konnten nicht gespeichert werden.', 'error');
+            }
+        });
+    };
+
+    window.mcpSwitchLanguage = function(lang) {
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_set_user_pref',
+            nonce: mcpConnector.nonce,
+            lang: lang
+        }, function() {
+            location.reload();
+        });
+    };
+
+    window.mcpToggleTheme = function() {
+        const wrap = document.querySelector('.mcp-connector-wrap');
+        const next = (wrap && wrap.dataset.mcpTheme === 'mars-night') ? 'mars-light' : 'mars-night';
+        if (wrap) wrap.dataset.mcpTheme = next;
+        $.post(mcpConnector.ajaxUrl, {
+            action: 'mcp_set_user_pref',
+            nonce: mcpConnector.nonce,
+            theme: next
+        });
+        mcpToast('Theme gewechselt: ' + (next === 'mars-night' ? 'Mars Night' : 'Mars Light'), 'info');
+    };
+
+    window.mcpCopyText = function(elId) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        mcpCopyRaw(el.value || el.textContent || '');
+    };
+
+    window.mcpCopyElementText = function(elId) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        mcpCopyRaw(el.textContent || '');
+    };
+
+    window.mcpCopyRaw = function(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function() {
+                mcpToast(mcpConnector.strings.copied, 'success');
+            });
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            mcpToast(mcpConnector.strings.copied, 'success');
+        }
+    };
+
+    function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime || 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+    }
+
+    /* =========================================================================
+     * 10. GEEK COMMAND PALETTE (⌘K / Ctrl+K)
+     * ========================================================================= */
+    const COMMANDS = [
+        { label: '🏠 Command Center Dashboard',           key: 'dashboard home mars',     run: function() { location.href = mcpConnector.urls.dashboard; } },
+        { label: '🔌 Connectors & 20+ Blueprints',        key: 'connectors blueprints',   run: function() { location.href = mcpConnector.urls.connectors; } },
+        { label: '🧪 MCP JSON-RPC 2.0 Playground',        key: 'playground jsonrpc run',  run: function() { location.href = mcpConnector.urls.playground; } },
+        { label: '⚡ Client Configs (Claude/Cursor/VSCode)', key: 'config claude cursor vscode antigravity', run: function() { location.href = mcpConnector.urls.configs; } },
+        { label: '📊 Live-Telemetrie & Audit-Logs',       key: 'stats telemetry logs csv', run: function() { location.href = mcpConnector.urls.stats; } },
+        { label: '🪐 1400×650 Banner Studio & Settings',  key: 'banner settings studio',  run: function() { location.href = mcpConnector.urls.settings; } },
+        { label: '➕ Neuen MCP-Connector anlegen',        key: 'add new connector',       run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpOpenAddConnector(); } },
+        { label: '🖼️ 1400×650 Banner aus Mediathek wählen', key: 'upload banner media',   run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpOpenBannerMediaPicker(); } },
+        { label: '✨ Gemini Banner Prompt & Metadaten',   key: 'gemini prompt metadata',  run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpOpenGeminiModal(); } },
+        { label: '⚡ Alle MCP-Connectors jetzt testen',   key: 'probe test all batch',    run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpTestAllConnectors(); } },
+        { label: '🌓 Mars Light / Mars Night umschalten', key: 'theme dark light night',  run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpToggleTheme(); } }
+    ];
+
+    window.mcpOpenCommandPalette = function() {
+        mcpOpenDialog('mcp-cmd-dialog');
+        const inp = document.getElementById('mcp-cmd-input');
+        if (inp) {
+            inp.value = '';
+            mcpFilterCommands('');
+            inp.focus();
+        }
+    };
+
+    window.mcpFilterCommands = function(q) {
+        const list = document.getElementById('mcp-cmd-list');
+        if (!list) return;
+        const term = (q || '').toLowerCase();
+        list.innerHTML = '';
+        COMMANDS.filter(function(c) {
+            return !term || c.label.toLowerCase().includes(term) || c.key.includes(term);
+        }).forEach(function(cmd) {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = cmd.label;
+            btn.addEventListener('click', cmd.run);
+            li.appendChild(btn);
+            list.appendChild(li);
+        });
+    };
+
+    /* =========================================================================
+     * 11. BOOTSTRAP ON DOM READY
+     * ========================================================================= */
+    $(document).ready(function() {
+        initDialogLightDismissFallback();
+        initBannerDropzone();
+        updateMarsAndClocks();
+        setInterval(updateMarsAndClocks, 1000);
+
+        if (document.getElementById('mcp-pg-connector')) {
+            mcpPlaygroundConnectorChanged();
+        }
+
+        const chartHost = document.getElementById('mcp-telemetry-chart-container');
+        if (chartHost && chartHost.dataset.initial) {
+            try {
+                renderSvgTelemetryChart(JSON.parse(chartHost.dataset.initial));
+            } catch (e) {}
+        }
+
+        if (document.getElementById('mcp-today-requests') || document.getElementById('stats-total-requests')) {
+            setInterval(function() { mcpRefreshStats(false); }, mcpConnector.refreshInterval || 30000);
+        }
+
+        // Global ⌘K / Ctrl+K shortcut for Command Palette
+        document.addEventListener('keydown', function(e) {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                mcpOpenCommandPalette();
+            }
+        });
+    });
+
+})(jQuery);

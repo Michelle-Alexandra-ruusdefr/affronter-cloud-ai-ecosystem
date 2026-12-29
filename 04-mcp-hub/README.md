@@ -1,14 +1,15 @@
 # MCP-Hub
 
-> Pfad: `04-mcp-hub/` · Status: leer (Platzhalter) · Angelegt: 2026-12-24
+> Pfad: `04-mcp-hub/` · Status: aktiv (WordPress MCP Connector Integration v2.0.0 enthalten) · Angelegt: 2026-12-24
 
 ## Zweck
-MCP-Katalog, Gateway, Editor und Marktplatz auf affronter-group.com
+MCP-Katalog, Gateway, Editor, WordPress MCP Connector Integration und Marktplatz auf affronter-group.com
 
-## Inhalt (wird gefüllt)
-Noch kein Inhalt. Wird gefüllt, sobald der Bereich bearbeitet wird.
+## Inhalt
+- [BELEGT] [wp-mcp-connector-integration/](wp-mcp-connector-integration/) – WordPress-Plugin **Affronter MCP Connector Integration — Computing Planet Edition v2.0.0** (Full-Width 1400×650 Computing-Planet Banner Studio, Mars Sol Dashboard & 10 Weltuhren, JSON-RPC 2.0 Playground, Built-in WordPress MCP Server, Universal IDE Config Generator, 20+ Blueprints, Zero-Trust SSRF Guard & Secret Vault).
 
 ## Unterordner
+- [wp-mcp-connector-integration/](wp-mcp-connector-integration/) – WordPress-Plugin v2.0.0 (Quellcode, Assets, DE/EN Dokumentation)
 - [catalog-and-sources/](catalog-and-sources/) – Hub, Quellen (offizielle Registry, GitHub, Docker), Sync, Cron
 - [explorer-categories-tags/](explorer-categories-tags/) – Explorer, deutsche Kategorien und Tags, Regeln der Einordnung
 - [health-reachability/](health-reachability/) – Erreichbarkeitsprüfung, SSRF-Schutz, Status-Bedeutungen
@@ -29,5 +30,6 @@ Noch kein Inhalt. Wird gefüllt, sobald der Bereich bearbeitet wird.
 | Datum | Änderung | Autor oder Agent | Status |
 |---|---|---|---|
 | 2026-12-24 | Ordner als Gerüst angelegt | Antigravity (KI-Agent) | leer |
+| 2026-12-29 | WordPress-Plugin `wp-mcp-connector-integration` v2.0.0 nach Secret-/OWASP-Prüfung eingepflegt | Antigravity (KI-Agent) | belegt |
 
 *Created with AI by Affronter Cloud AI-Ecosystem*
