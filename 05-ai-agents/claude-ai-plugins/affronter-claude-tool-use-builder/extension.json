@@ -1,0 +1,17 @@
+{
+  "id": "affronter-claude-tool-use-builder",
+  "name": "Affronter Claude Tool-Use & Function Schema Builder",
+  "description": "Erstellt & validiert Anthropic tools[] JSON-Schemas mit Presets für WordPress, Mars Cosmetics, Fortress Security & 12k-Connector-Hub.",
+  "version": "1.0.0",
+  "capabilities": [
+    "claude-ai",
+    "wordpress-plugin",
+    "tools[]-schema",
+    "json-validator",
+    "4-presets",
+    "anthropic-api"
+  ],
+  "vendor": "Affronter II | AI-Development and Digital Services GmbH",
+  "headquarters": "Leopoldstraße 2–8, 32051 Herford, Deutschland",
+  "ecosystem": "Affronter Cloud AI-Ecosystem"
+}

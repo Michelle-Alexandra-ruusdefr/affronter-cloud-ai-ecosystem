@@ -1,0 +1,17 @@
+{
+  "id": "affronter-claude-cowork-team-bridge",
+  "name": "Affronter Claude Cowork & Multi-Agent Bridge",
+  "description": "Verbindet Claude.ai / Cowork mit Affronter Fortress (25 Agenten), Microsoft Copilot & Google Gemini inkl. Live System-Prompt-Hook.",
+  "version": "1.0.0",
+  "capabilities": [
+    "claude-ai",
+    "wordpress-plugin",
+    "claude-cowork",
+    "fortress-25-agent",
+    "copilot-+-gemini",
+    "sdk-hook"
+  ],
+  "vendor": "Affronter II | AI-Development and Digital Services GmbH",
+  "headquarters": "Leopoldstraße 2–8, 32051 Herford, Deutschland",
+  "ecosystem": "Affronter Cloud AI-Ecosystem"
+}

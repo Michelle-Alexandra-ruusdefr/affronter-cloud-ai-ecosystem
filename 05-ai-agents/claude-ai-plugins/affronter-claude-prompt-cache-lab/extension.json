@@ -1,0 +1,17 @@
+{
+  "id": "affronter-claude-prompt-cache-lab",
+  "name": "Affronter Claude Prompt Caching & Cost Lab",
+  "description": "Erstellt Anthropic cache_control (ephemeral 5m/1h) System-Blöcke und berechnet die reale Kostenersparnis für Claude Opus 4, Sonnet 4 & Haiku.",
+  "version": "1.0.0",
+  "capabilities": [
+    "claude-ai",
+    "wordpress-plugin",
+    "prompt-caching",
+    "90%-savings",
+    "opus/sonnet/haiku",
+    "json-payload"
+  ],
+  "vendor": "Affronter II | AI-Development and Digital Services GmbH",
+  "headquarters": "Leopoldstraße 2–8, 32051 Herford, Deutschland",
+  "ecosystem": "Affronter Cloud AI-Ecosystem"
+}

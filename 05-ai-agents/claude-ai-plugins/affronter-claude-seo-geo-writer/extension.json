@@ -1,0 +1,17 @@
+{
+  "id": "affronter-claude-seo-geo-writer",
+  "name": "Affronter Claude.ai SEO, GEO & Editorial Assistant",
+  "description": "WP-Editor Metabox & Studio für SEO-Titel (<=60), Meta-Descriptions (<=155), FAQ-JSON-LD & AI-Search (GEO/AEO) Claude-Prompts.",
+  "version": "1.0.0",
+  "capabilities": [
+    "claude-ai",
+    "wordpress-plugin",
+    "wp-metabox",
+    "seo-<=60/155",
+    "geo-/-aeo",
+    "faq-schema"
+  ],
+  "vendor": "Affronter II | AI-Development and Digital Services GmbH",
+  "headquarters": "Leopoldstraße 2–8, 32051 Herford, Deutschland",
+  "ecosystem": "Affronter Cloud AI-Ecosystem"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "affronter-claude-mcp-server",
+  "name": "Affronter Claude.ai MCP Server & Connector",
+  "description": "Zero-Trust WordPress MCP Server (/wp-json/affronter-claude-mcp/v1/tools) für Claude.ai, Claude Desktop & Claude Code inkl. Config-Generator.",
+  "version": "1.0.0",
+  "capabilities": [
+    "claude-ai",
+    "wordpress-plugin",
+    "mcp-server",
+    "claude-desktop",
+    "rest-tools",
+    "zero-trust"
+  ],
+  "vendor": "Affronter II | AI-Development and Digital Services GmbH",
+  "headquarters": "Leopoldstraße 2–8, 32051 Herford, Deutschland",
+  "ecosystem": "Affronter Cloud AI-Ecosystem"
+}

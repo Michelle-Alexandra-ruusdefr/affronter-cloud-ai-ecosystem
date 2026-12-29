@@ -1,0 +1,17 @@
+{
+  "id": "affronter-claude-extended-thinking",
+  "name": "Affronter Claude Extended Thinking Console",
+  "description": "Direkte Anthropic Messages API Konsole (SSRF-geschützt auf api.anthropic.com, AES-256-GCM Key-Vault) mit Extended-Thinking Budget & Trace-Viewer.",
+  "version": "1.0.0",
+  "capabilities": [
+    "claude-ai",
+    "wordpress-plugin",
+    "extended-thinking",
+    "aes-256-gcm-vault",
+    "api.anthropic.com",
+    "trace-viewer"
+  ],
+  "vendor": "Affronter II | AI-Development and Digital Services GmbH",
+  "headquarters": "Leopoldstraße 2–8, 32051 Herford, Deutschland",
+  "ecosystem": "Affronter Cloud AI-Ecosystem"
+}

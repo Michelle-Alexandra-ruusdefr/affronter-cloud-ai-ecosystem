@@ -1,0 +1,17 @@
+{
+  "id": "affronter-claude-artifacts-studio",
+  "name": "Affronter Claude.ai Artifacts Embed Studio",
+  "description": "Speichert und bettet interaktive Claude.ai Artifacts (HTML/SVG/Diagrams) sicher per Shortcode [claude_artifact id=\"...\"] im Sandbox-Iframe ein.",
+  "version": "1.0.0",
+  "capabilities": [
+    "claude-ai",
+    "wordpress-plugin",
+    "[claude_artifact]",
+    "sandbox-iframe",
+    "svg-/-html",
+    "csp-safe"
+  ],
+  "vendor": "Affronter II | AI-Development and Digital Services GmbH",
+  "headquarters": "Leopoldstraße 2–8, 32051 Herford, Deutschland",
+  "ecosystem": "Affronter Cloud AI-Ecosystem"
+}

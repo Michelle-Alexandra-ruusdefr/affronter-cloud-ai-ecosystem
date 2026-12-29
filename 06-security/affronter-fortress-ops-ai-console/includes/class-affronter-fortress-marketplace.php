@@ -29,11 +29,11 @@ final class Affronter_Fortress_Marketplace {
     <div>
       <div class="aff-mp-brand-pills">
         <span class="aff-pill aff-pill--mars">🪐 Affronter Cloud AI-Ecosystem</span>
-        <span class="aff-pill aff-pill--new">🔥 +25 NEUE EXTENSIONS · 35 GESAMT</span>
-        <span class="aff-pill aff-pill--blue">🔌 12.000-Connector Ready</span>
+        <span class="aff-pill aff-pill--new">🔥 50 EXTENSIONS · +15 NEU v3.2</span>
+        <span class="aff-pill aff-pill--blue">🟠 Claude.ai + 12.000-Connector Ready</span>
       </div>
       <h1>🛒 Affronter Fortress Extension Marketplace <small>v<?php echo esc_html( AFFRONTER_FORTRESS_VERSION ); ?></small></h1>
-      <p>Eigenständiger Plugin-Marktplatz mit <strong>Pills, Chips &amp; 3px Hover-Lift Magiccards</strong> — <strong>35 produktive Extensions</strong> (Zapier-Killer Automation, Slack-Killer Collab, XDR Security, Growth &amp; Mars Cosmetics, DevOps &amp; Cloud).</p>
+      <p>Eigenständiger Plugin-Marktplatz mit <strong>Pills, Chips &amp; 3px Hover-Lift Magiccards</strong> — <strong>50 produktive Extensions</strong> (Claude.ai, Zapier-Killer Automation, Slack-Killer Collab, XDR Security, Growth &amp; Mars Cosmetics, DevOps &amp; Sovereign EU Cloud).</p>
     </div>
     <div class="aff-lock">
       <a class="aff-pill aff-pill--ghost" href="<?php echo esc_url( $console_url ); ?>">← Fortress Console</a>
@@ -52,7 +52,7 @@ final class Affronter_Fortress_Marketplace {
       <span class="aff-mc-cat">Katalog</span>
       <div class="aff-mc-val" id="aff-mp-kpi-total"><?php echo (int) $posture['total_extensions']; ?></div>
       <div class="aff-mc-title">Verfügbare Extensions</div>
-      <div class="aff-mc-sub">25 v3.1 · 6 v3.0 · 4 Core + ZIPs</div>
+      <div class="aff-mc-sub">15 v3.2 · 25 v3.1 · 6 v3.0 · 4 Core</div>
     </article>
     <article class="aff-magic-card aff-mc--blue">
       <span class="aff-mc-cat">Laufzeit</span>
@@ -61,10 +61,10 @@ final class Affronter_Fortress_Marketplace {
       <div class="aff-mc-sub">Live in WordPress eingehängt</div>
     </article>
     <article class="aff-magic-card aff-mc--ochre">
-      <span class="aff-mc-cat">Release 3.1</span>
-      <div class="aff-mc-val" id="aff-mp-kpi-new"><?php echo (int) ( $posture['new_v31_count'] ?? 25 ); ?></div>
-      <div class="aff-mc-title">Neue AI-Cloud Extensions</div>
-      <div class="aff-mc-sub">Zapier+ · Slack+ · XDR · Growth · DevOps</div>
+      <span class="aff-mc-cat">Release 3.2</span>
+      <div class="aff-mc-val" id="aff-mp-kpi-new"><?php echo (int) ( $posture['new_v32_count'] ?? 15 ); ?></div>
+      <div class="aff-mc-title">Neu in v3.2 (50 Gesamt)</div>
+      <div class="aff-mc-sub">Claude.ai · DMARC · PQC · Vector · DR</div>
     </article>
     <article class="aff-magic-card aff-mc--red">
       <span class="aff-mc-cat">Zero-Trust</span>
@@ -95,8 +95,9 @@ final class Affronter_Fortress_Marketplace {
   <!-- Filter Pills, Status Chips & Instant Search -->
   <section class="aff-mp-toolbar" aria-label="Marketplace Filter">
     <div class="aff-mp-pills" id="aff-mp-pills" role="tablist" aria-label="Kategorien">
-      <button type="button" class="aff-filter-pill is-active" data-filter="all">✨ Alle (35)</button>
-      <button type="button" class="aff-filter-pill aff-filter-pill--new" data-filter="v31">🔥 Neu in v3.1 (25)</button>
+      <button type="button" class="aff-filter-pill is-active" data-filter="all">✨ Alle (50)</button>
+      <button type="button" class="aff-filter-pill aff-filter-pill--new" data-filter="v32">🔥 Neu in v3.2 (15)</button>
+      <button type="button" class="aff-filter-pill" data-filter="v31">⚡ v3.1 Pack (25)</button>
       <button type="button" class="aff-filter-pill" data-filter="v30">🆕 v3.0 Suite (6)</button>
       <button type="button" class="aff-filter-pill" data-filter="automation">⚡ Automation (Zapier+)</button>
       <button type="button" class="aff-filter-pill" data-filter="collab">💬 Collab (Slack+)</button>
@@ -113,10 +114,10 @@ final class Affronter_Fortress_Marketplace {
       <button type="button" class="aff-filter-pill" data-filter="declarative">📦 Custom ZIP</button>
     </div>
     <div class="aff-mp-search-row">
-      <input type="search" id="aff-mp-search" placeholder="🔍 Extension, Chip, Capability oder Hook suchen (z. B. Zapier, Slack, 12.000, OWASP, WCAG, MySQL, RAG) …" aria-label="Extensions durchsuchen">
-      <span class="aff-pill aff-pill--cat" id="aff-mp-count-pill">35 Treffer</span>
+      <input type="search" id="aff-mp-search" placeholder="🔍 Extension, Chip, Capability oder Hook suchen (z. B. Claude, DMARC, PQC, Zapier, Slack, 12.000, PrestaShop) …" aria-label="Extensions durchsuchen">
+      <span class="aff-pill aff-pill--cat" id="aff-mp-count-pill">50 Treffer</span>
       <select id="aff-mp-sort" aria-label="Sortierung">
-        <option value="new">Sortieren: Neu in v3.1 zuerst</option>
+        <option value="new">Sortieren: Neu in v3.2 zuerst</option>
         <option value="active">Sortieren: Aktive zuerst</option>
         <option value="name">Sortieren: Name (A–Z)</option>
         <option value="category">Sortieren: Kategorie</option>

@@ -1,0 +1,17 @@
+{
+  "id": "affronter-claude-code-security-reviewer",
+  "name": "Affronter Claude Code & OWASP Security Reviewer",
+  "description": "Generiert fertige CLAUDE.md Sicherheits- & OWASP Top 10:2021 Review-Dateien für installierte WordPress-Plugins & Themes (Zero-Secrets).",
+  "version": "1.0.0",
+  "capabilities": [
+    "claude-ai",
+    "wordpress-plugin",
+    "claude.md",
+    "claude-code",
+    "owasp-top-10",
+    "path-jailed"
+  ],
+  "vendor": "Affronter II | AI-Development and Digital Services GmbH",
+  "headquarters": "Leopoldstraße 2–8, 32051 Herford, Deutschland",
+  "ecosystem": "Affronter Cloud AI-Ecosystem"
+}

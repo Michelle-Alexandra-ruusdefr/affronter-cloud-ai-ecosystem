@@ -1,0 +1,17 @@
+{
+  "id": "affronter-claude-projects-sync",
+  "name": "Affronter Claude.ai Projects Knowledge Exporter",
+  "description": "Exportiert WordPress-Beiträge & Seiten im Anthropic <documents>-XML-Format inkl. Token-Schätzung & Secret-Redaktion für Claude.ai Projects.",
+  "version": "1.0.0",
+  "capabilities": [
+    "claude-ai",
+    "wordpress-plugin",
+    "<documents>-xml",
+    "token-estimator",
+    "zero-secrets",
+    "projects-rag"
+  ],
+  "vendor": "Affronter II | AI-Development and Digital Services GmbH",
+  "headquarters": "Leopoldstraße 2–8, 32051 Herford, Deutschland",
+  "ecosystem": "Affronter Cloud AI-Ecosystem"
+}

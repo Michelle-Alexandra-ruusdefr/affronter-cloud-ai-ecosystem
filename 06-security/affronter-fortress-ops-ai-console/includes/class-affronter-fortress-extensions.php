@@ -58,18 +58,22 @@ final class Affronter_Fortress_Extensions {
 		// 5. Enrich read-only AI dashboard context (strictly non-secret facts)
 		add_filter( 'affronter_fortress_dashboard_context', array( __CLASS__, 'filter_dashboard_context' ), 20 );
 
-		// 6. Boot v3.1.0 25-Extension Ecosystem Pack hooks
+		// 6. Boot v3.1.0 (25) & v3.2.0 (15) Ecosystem Pack hooks
 		if ( class_exists( 'Affronter_Fortress_Extensions_Pack' ) ) {
 			Affronter_Fortress_Extensions_Pack::register();
+		}
+		if ( class_exists( 'Affronter_Fortress_Extensions_Pack_V32' ) ) {
+			Affronter_Fortress_Extensions_Pack_V32::register();
 		}
 	}
 
 	/**
-	 * Rich catalog metadata for all 35 built-in Fortress extensions (25 NEW v3.1 + 6 v3.0 + 4 Core).
+	 * Rich catalog metadata for all 50 built-in Fortress extensions (15 NEW v3.2 + 25 v3.1 + 6 v3.0 + 4 Core).
 	 *
 	 * @return array<string,array<string,mixed>>
 	 */
 	public static function builtin_catalog() {
+		$v32 = class_exists( 'Affronter_Fortress_Extensions_Pack_V32' ) ? Affronter_Fortress_Extensions_Pack_V32::catalog() : array();
 		$v31 = class_exists( 'Affronter_Fortress_Extensions_Pack' ) ? Affronter_Fortress_Extensions_Pack::catalog() : array();
 		$core_and_v30 = array(
 			// === 6 BRAND-NEW EXTENSIONS RELEASED IN v3.0.0 ===
@@ -392,7 +396,7 @@ final class Affronter_Fortress_Extensions {
 				'config_schema'    => array(),
 			),
 		);
-		return array_merge( $v31, $core_and_v30 );
+		return array_merge( $v32, $v31, $core_and_v30 );
 	}
 
 	/* =========================================================================
@@ -589,6 +593,12 @@ final class Affronter_Fortress_Extensions {
 			return new WP_Error( 'ext_not_found', 'Extension nicht gefunden.' );
 		}
 
+		if ( class_exists( 'Affronter_Fortress_Extensions_Pack_V32' ) ) {
+			$pack32 = Affronter_Fortress_Extensions_Pack_V32::run( $id, $action );
+			if ( null !== $pack32 ) {
+				return $pack32;
+			}
+		}
 		if ( class_exists( 'Affronter_Fortress_Extensions_Pack' ) ) {
 			$pack_res = Affronter_Fortress_Extensions_Pack::run( $id, $action );
 			if ( null !== $pack_res ) {
@@ -1100,6 +1110,7 @@ final class Affronter_Fortress_Extensions {
 			'active_extensions' => count( $active ),
 			'new_v3_count'      => count( array_filter( $exts, function( $e ) { return ! empty( $e['is_new'] ); } ) ),
 			'new_v31_count'     => count( array_filter( $exts, function( $e ) { return '3.1' === ( $e['release_wave'] ?? '' ); } ) ),
+			'new_v32_count'     => count( array_filter( $exts, function( $e ) { return '3.2' === ( $e['release_wave'] ?? '' ); } ) ),
 			'custom_count'      => count( array_filter( $exts, function( $e ) { return 'declarative' === ( $e['type'] ?? '' ); } ) ),
 		);
 	}

@@ -185,7 +185,7 @@
       const p = await api('security_posture');
       if ($('aff-mp-kpi-total')) $('aff-mp-kpi-total').textContent = String(p.total_extensions);
       if ($('aff-mp-kpi-active')) $('aff-mp-kpi-active').textContent = String(p.active_extensions);
-      if ($('aff-mp-kpi-new')) $('aff-mp-kpi-new').textContent = String(p.new_v31_count != null ? p.new_v31_count : p.new_v3_count);
+      if ($('aff-mp-kpi-new')) $('aff-mp-kpi-new').textContent = String(p.new_v32_count != null ? p.new_v32_count : p.new_v3_count);
       if ($('aff-mp-kpi-custom')) $('aff-mp-kpi-custom').textContent = String(p.custom_count);
       if ($('aff-mp-kpi-grade')) {
         const g = $('aff-mp-kpi-grade');
@@ -392,6 +392,7 @@
     const q = S.search.trim().toLowerCase();
     const cats = ['automation', 'collab', 'security', 'zero-trust', 'mcp-ai', 'threat-intel', 'compliance', 'growth', 'devops', 'operations', 'declarative'];
     let list = S.extensions.filter(x => {
+      if (S.filter === 'v32' && x.release_wave !== '3.2') return false;
       if (S.filter === 'v31' && x.release_wave !== '3.1') return false;
       if (S.filter === 'v30' && !(x.type === 'extension-v3')) return false;
       if (S.filter === 'enabled' && !x.enabled) return false;
@@ -409,9 +410,8 @@
 
     list.sort((a, b) => {
       if (S.sort === 'new') {
-        const ra = a.release_wave === '3.1' ? 2 : (a.is_new ? 1 : 0);
-        const rb = b.release_wave === '3.1' ? 2 : (b.is_new ? 1 : 0);
-        if (ra !== rb) return rb - ra;
+        const rank = x => x.release_wave === '3.2' ? 3 : (x.release_wave === '3.1' ? 2 : (x.is_new ? 1 : 0));
+        if (rank(a) !== rank(b)) return rank(b) - rank(a);
         return String(a.name).localeCompare(String(b.name));
       }
       if (S.sort === 'active') {
@@ -447,7 +447,8 @@
       const top = el('div', '', 'aff-mp-card-top');
       const pillsLeft = el('div', '', 'aff-pill-group');
       pillsLeft.append(el('span', x.category_label || 'Extension', 'aff-pill aff-pill--cat'));
-      if (x.release_wave === '3.1') pillsLeft.append(el('span', '🔥 NEU v3.1', 'aff-pill aff-pill--mars'));
+      if (x.release_wave === '3.2') pillsLeft.append(el('span', '🔥 NEU v3.2', 'aff-pill aff-pill--mars'));
+      else if (x.release_wave === '3.1') pillsLeft.append(el('span', '⚡ v3.1', 'aff-pill aff-pill--new'));
       else if (x.is_new) pillsLeft.append(el('span', '🆕 v3.0', 'aff-pill aff-pill--new'));
       if (x.requires_stepup) pillsLeft.append(el('span', '🔐 Step-up', 'aff-pill aff-pill--ochre'));
 
@@ -461,7 +462,7 @@
       const h3 = el('h3', x.name);
       const metaLine = el('div', '', 'aff-mp-meta-line');
       metaLine.append(el('span', 'v' + (x.version || '1.0.0'), 'aff-chip aff-chip--ver'));
-      const typeLabel = x.type === 'extension-v31' ? 'AI-Cloud v3.1 Pack' : (x.type === 'extension-v3' ? 'Official v3.0 Suite' : (x.type === 'declarative' ? 'Declarative ZIP' : 'Fortress Core'));
+      const typeLabel = x.type === 'extension-v32' ? 'Enterprise v3.2 Pack' : (x.type === 'extension-v31' ? 'AI-Cloud v3.1 Pack' : (x.type === 'extension-v3' ? 'Official v3.0 Suite' : (x.type === 'declarative' ? 'Declarative ZIP' : 'Fortress Core')));
       metaLine.append(el('span', typeLabel, 'aff-chip'));
       titleWrap.append(h3, metaLine);
       head.append(iconBox, titleWrap);

@@ -1,0 +1,17 @@
+{
+  "id": "affronter-claude-skills-pack-manager",
+  "name": "Affronter Claude.ai Skills & XML Prompt Library",
+  "description": "Verwaltet XML-strukturierte Claude.ai Enterprise Skills (<role>, <rules>, <output_format>) mit 6 vorinstallierten Affronter-Skills.",
+  "version": "1.0.0",
+  "capabilities": [
+    "claude-ai",
+    "wordpress-plugin",
+    "xml-skills",
+    "6-enterprise-packs",
+    "skill.md-ready",
+    "zero-secrets"
+  ],
+  "vendor": "Affronter II | AI-Development and Digital Services GmbH",
+  "headquarters": "Leopoldstraße 2–8, 32051 Herford, Deutschland",
+  "ecosystem": "Affronter Cloud AI-Ecosystem"
+}

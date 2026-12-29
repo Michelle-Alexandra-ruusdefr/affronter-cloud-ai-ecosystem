@@ -1,0 +1,22 @@
+.affc-wrap{max-width:1280px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.affc-hero{background:linear-gradient(135deg,#0B1530 0%,#14234A 60%,#7C2D12 100%);color:#fff;padding:20px 24px;border-radius:14px;border-bottom:3px solid #D97757;margin:16px 0;box-shadow:0 8px 24px rgba(11,21,48,.22)}
+.affc-hero h1{color:#fff;margin:6px 0 4px;font-size:22px}
+.affc-hero p{color:#dbeafe;margin:0;font-size:13.5px}
+.affc-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.affc-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:750;background:rgba(217,119,87,.25);border:1px solid #D97757;color:#ffedd5}
+.affc-pill--blue{background:#1e3a8a;border-color:#60a5fa;color:#dbeafe}
+.affc-pill--red{background:#c1272d;border-color:#fca5a5;color:#fff}
+.affc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:16px 0}
+.affc-card{background:#fff;border:1px solid #cbd5e1;border-top:4px solid #D97757;border-radius:12px;padding:18px;box-shadow:0 6px 16px rgba(11,21,48,.06);transition:transform .16s ease,box-shadow .16s ease}
+.affc-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(217,119,87,.16)}
+.affc-card h2,.affc-card h3{margin:0 0 10px;color:#0B1530}
+.affc-chip{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:650;background:#fff7ed;color:#9a3412;border:1px solid #fdba74;margin:2px 4px 2px 0}
+.affc-pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow:auto;max-height:420px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.affc-field{display:grid;gap:5px;margin-bottom:12px}
+.affc-field label{font-weight:650;color:#1e293b}
+.affc-field input[type=text],.affc-field input[type=password],.affc-field input[type=number],.affc-field select,.affc-field textarea{width:100%;max-width:100%;box-sizing:border-box}
+.affc-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.affc-table th{background:#7c2d12;color:#ffedd5;padding:8px 10px;text-align:left}
+.affc-table td{padding:8px 10px;border-bottom:1px solid #fed7aa}
+.affc-table tr:nth-child(odd){background:#fff7ed}
+.affc-footer{margin-top:18px;padding:11px 16px;border-radius:10px;background:#0B1530;color:#cbd5e1;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:3px solid #D97757}

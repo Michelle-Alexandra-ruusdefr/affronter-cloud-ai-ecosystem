@@ -76,6 +76,11 @@ final class Affronter_Fortress_Extensions_Pack {
 				'label' => '🛠️ DevOps & AI Cloud Pack',
 				'ids'   => array( 'github-ecosystem-sync', 'db-autoload-optimizer', 'api-rate-shield', 'edge-cache-guardian', 'fleet-multisite-commander' ),
 			),
+			'claude-enterprise' => array(
+				'id'    => 'claude-enterprise',
+				'label' => '🟠 Claude.ai & Enterprise Pack',
+				'ids'   => array( 'claude-anthropic-bridge', 'vector-rag-embeddings', 'pqc-tls-crypto-radar', 'eu-sovereign-cloud-audit', 'release-gate-scorer', 'error-log-ai-debugger' ),
+			),
 		);
 	}
 
