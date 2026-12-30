@@ -1,7 +1,7 @@
 <?php
 /**
- * Connectors Fleet Manager (Server-Side Paginated for 5,000+ Connectors & 401 Token Quick-Setup)
- * + 5,000 Curated MCP Connectors & Integrations Mega-Catalog (20 Categories x 250, Chunked Bulk SQL Install)
+ * Connectors Fleet Manager (Server-Side Paginated for 30,000+ Connectors & 401 Token Quick-Setup)
+ * + 30,000 Curated MCP Connectors & Cloud Productivity Integrations (30 Shards x 1,000, Chunked Bulk SQL Install)
  */
 
 if (!defined('ABSPATH')) {
@@ -15,7 +15,7 @@ $cat_sum = $ctx['catalog_summary'];
 <div class="wrap mcp-connector-wrap" data-mcp-theme="<?php echo esc_attr($theme); ?>">
     <?php include MCP_CONNECTOR_PLUGIN_DIR . 'admin/views/partials/header-banner.php'; ?>
 
-    <!-- FLEET TOOLBAR (Server-Side Paginated up to 5,000+ Connectors) -->
+    <!-- FLEET TOOLBAR (Server-Side Paginated up to 30,000+ Connectors) -->
     <section class="mcp-section">
         <div class="mcp-section-head">
             <h2>🔌 Installierte MCP-Connectors (<span id="mcp-fleet-count"><?php echo number_format_i18n(intval($total_fleet ?? count($connectors))); ?></span>)</h2>
@@ -42,7 +42,7 @@ $cat_sum = $ctx['catalog_summary'];
                 <input type="checkbox" id="mcp-select-all-visible" onchange="mcpToggleSelectAllVisible(this.checked)" />
                 Seite markieren
             </label>
-            <input type="search" id="mcp-fleet-search" placeholder="Alle 5.000+ installierten Connectors durchsuchen…" oninput="mcpDebouncedFleet()" />
+            <input type="search" id="mcp-fleet-search" placeholder="Alle 30.000+ installierten Connectors durchsuchen…" oninput="mcpDebouncedFleet()" />
             <select id="mcp-fleet-transport" onchange="mcpLoadFleet(1)">
                 <option value="all">Alle Transports</option>
                 <option value="streamable-http">Streamable HTTP</option>
@@ -175,15 +175,18 @@ $cat_sum = $ctx['catalog_summary'];
              data-pages="<?php echo intval($fleet_page['total_pages'] ?? 1); ?>"></div>
     </section>
 
-    <!-- 5,000 CURATED MCP CONNECTORS & INTEGRATIONS MEGA-CATALOG (Server-Side Queried!) -->
+    <!-- 30,000 CURATED MCP CONNECTORS & CLOUD PRODUCTIVITY SHARDED CATALOG (Server-Side Queried!) -->
     <section class="mcp-section" id="blueprints">
         <div class="mcp-section-head">
-            <h2>🌌 <?php echo number_format_i18n(intval($cat_sum['total'])); ?> MCP-Connectors &amp; Integrationen Mega-Katalog (<?php echo count($cat_sum['categories']); ?> Kategorien)</h2>
+            <h2>🌌 <?php echo number_format_i18n(intval($cat_sum['total'])); ?> MCP-Connectors &amp; Cloud-Integrationen Hyper-Scale Katalog (<?php echo count($cat_sum['categories']); ?> Shards)</h2>
             <div class="mcp-btn-row">
-                <button type="button" class="mcp-pill mcp-pill-small mcp-pill-success" onclick="mcpInstallBatch('zero_auth', '', this)">
-                    ⚡ <?php echo number_format_i18n(intval($cat_sum['zero_auth'])); ?> Zero-Auth installieren
+                <button type="button" class="mcp-pill mcp-pill-small mcp-pill-ochre" onclick="mcpInstallBatch('cloud_productivity', '', this)">
+                    ☁️ 7 Cloud-Suites (7.000)
                 </button>
-                <button type="button" class="mcp-pill mcp-pill-small mcp-pill-mars" onclick="mcpInstallBatch('all_5000', '', this)">
+                <button type="button" class="mcp-pill mcp-pill-small mcp-pill-success" onclick="mcpInstallBatch('zero_auth', '', this)">
+                    ⚡ <?php echo number_format_i18n(intval($cat_sum['zero_auth'])); ?> Zero-Auth
+                </button>
+                <button type="button" class="mcp-pill mcp-pill-small mcp-pill-mars" onclick="mcpInstallBatch('all_30000', '', this)">
                     🚀 Alle <?php echo number_format_i18n(intval($cat_sum['total'])); ?> installieren
                 </button>
             </div>
@@ -193,7 +196,7 @@ $cat_sum = $ctx['catalog_summary'];
 
         <!-- Server-Side Catalog Search, Auth Filter, Per-Page & Category Batch Install -->
         <div class="mcp-filter-bar">
-            <input type="search" id="mcp-cat-search" placeholder="Alle 5.000 MCP-Server &amp; Integrationen durchsuchen (z. B. github, cloudflare, mars, stripe, sap, n8n, ollama)…" oninput="mcpDebouncedCatalog()" />
+            <input type="search" id="mcp-cat-search" placeholder="Alle 30.000 MCP-Server &amp; Cloud-Integrationen durchsuchen (z. B. aws, bedrock, copilot, gemini, slack, jira, claude, chatgpt, mars)…" oninput="mcpDebouncedCatalog()" />
             <select id="mcp-cat-auth-filter" onchange="mcpQueryCatalog(1)">
                 <option value="all">Alle Auth-Arten (<?php echo number_format_i18n(intval($cat_sum['total'])); ?>)</option>
                 <option value="none">✅ Ohne Auth / Sofort testbar (<?php echo number_format_i18n(intval($cat_sum['zero_auth'])); ?>)</option>
@@ -214,26 +217,29 @@ $cat_sum = $ctx['catalog_summary'];
                 <option value="250">250 / Seite</option>
             </select>
             <button type="button" id="mcp-cat-install-category-btn" class="mcp-pill mcp-pill-small mcp-pill-ochre" hidden onclick="mcpInstallCurrentCategory(this)">
-                📦 Ganze Kategorie installieren (250)
+                📦 Ganzen Shard installieren (1.000)
             </button>
             <button type="button" id="mcp-cat-install-selected-btn" class="mcp-pill mcp-pill-small mcp-pill-navy" hidden onclick="mcpInstallSelectedCatalog(this)">
                 ✓ Ausgewählte installieren (<span id="mcp-cat-sel-count">0</span>)
             </button>
         </div>
 
-        <!-- 20 Category Pills (250 Connectors Each = 5,000!) -->
-        <div class="mcp-category-pills" id="mcp-catalog-cat-pills" role="group" aria-label="20 Katalog-Kategorien">
+        <!-- 30 Sharded Category Pills (1,000 Connectors Each = 30,000!) + 7 Flagship Cloud Suites Meta-Pill -->
+        <div class="mcp-category-pills" id="mcp-catalog-cat-pills" role="group" aria-label="30 Katalog-Shards">
             <button type="button" class="mcp-cat-pill is-active" data-cat="all" onclick="mcpSelectCatalogCategory('all', this)">
                 Alle (<?php echo number_format_i18n(intval($cat_sum['total'])); ?>)
             </button>
+            <button type="button" class="mcp-cat-pill" data-cat="cloud_productivity" onclick="mcpSelectCatalogCategory('cloud_productivity', this)">
+                ☁️ 7 Flagship Cloud-Suites (7.000)
+            </button>
             <?php foreach ($cat_sum['categories'] as $cname => $ccount) : ?>
                 <button type="button" class="mcp-cat-pill" data-cat="<?php echo esc_attr($cname); ?>" onclick="mcpSelectCatalogCategory('<?php echo esc_js($cname); ?>', this)">
-                    <?php echo esc_html($cname); ?> (<?php echo intval($ccount); ?>)
+                    <?php echo esc_html($cname); ?> (<?php echo number_format_i18n(intval($ccount)); ?>)
                 </button>
             <?php endforeach; ?>
         </div>
 
-        <div id="mcp-catalog-status-line" class="mcp-muted" style="margin-bottom:12px;">Lade 5.000-Connector Mega-Katalog…</div>
+        <div id="mcp-catalog-status-line" class="mcp-muted" style="margin-bottom:12px;">Lade 30.000-Connector Sharded Katalog…</div>
         <div class="mcp-blueprint-grid" id="mcp-blueprint-grid"></div>
         <div id="mcp-catalog-pagination" class="mcp-pagination-bar"></div>
     </section>

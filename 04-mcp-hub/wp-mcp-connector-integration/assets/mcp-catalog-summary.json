@@ -1,28 +1,320 @@
 {
-  "version": "2.2.0",
-  "total": 5000,
+  "version": "3.0.0",
+  "total": 30000,
+  "shard_count": 30,
   "categories": {
-    "Affronter Ecosystem & Mars Ops": 250,
-    "AI Models & LLM Gateways": 250,
-    "DevOps, Git & Code Hosting": 250,
-    "Cloud & Edge Infrastructure": 250,
-    "Databases, Vector & Analytics": 250,
-    "Automation, Workflows & iPaaS": 250,
-    "Productivity, Docs & Knowledge": 250,
-    "Communication & ChatOps": 250,
-    "Commerce, Payments & ERP": 250,
-    "CRM, Marketing & Growth": 250,
-    "Design, Media & Creative": 250,
-    "Browser, Testing & Scraping": 250,
-    "Security, Identity & Observability": 250,
-    "WordPress, CMS & Headless Web": 250,
-    "Science, Bio, Geo & Space Telemetry": 250,
-    "Finance, Banking & Crypto Web3": 250,
-    "HR, Legal & Compliance": 250,
-    "IoT, Smart Home & Edge Robotics": 250,
-    "Developer Reference & Local MCPs": 250,
-    "Logistics, Travel, Mobility & Enterprise": 250
+    "AWS Cloud & Productivity Suite": 1000,
+    "Microsoft 365, Azure & Copilot": 1000,
+    "Google Cloud, Workspace & Gemini": 1000,
+    "Slack, ChatOps & Team Messaging": 1000,
+    "Atlassian Jira, Confluence & Bitbucket": 1000,
+    "Claude.ai, Anthropic & Cowork": 1000,
+    "ChatGPT, OpenAI & GPT Actions": 1000,
+    "Affronter Cloud AI-Ecosystem & Mars Ops": 1000,
+    "Multi-LLM Gateways & Multimodal AI": 1000,
+    "GitHub, GitLab, CI/CD & Containers": 1000,
+    "Cloudflare, Vercel, Edge & Hosting": 1000,
+    "Databases, Vector DBs & Lakehouses": 1000,
+    "Automation, iPaaS & Zapier/Make Bridges": 1000,
+    "Notion, Coda, Airtable & Knowledge": 1000,
+    "E-Commerce, PrestaShop 9, Woo & ERP": 1000,
+    "Payments, Stripe, Banking & Billing": 1000,
+    "CRM, Sales Ops & Revenue Intelligence": 1000,
+    "Marketing, SEO, GEO & Analytics": 1000,
+    "Design, Media, Audio & Video Studios": 1000,
+    "Cybersecurity, SIEM, XDR & Zero-Trust IAM": 1000,
+    "Observability, APM, Logs & SRE": 1000,
+    "WordPress, CMS & Headless Publishing": 1000,
+    "Browser Automation, QA & Web Scraping": 1000,
+    "HR, Recruiting, Payroll & People Ops": 1000,
+    "LegalTech, DSGVO, EU AI Act & GRC": 1000,
+    "Customer Support, Helpdesk & CX": 1000,
+    "Science, Bio, Geo & Space Telemetry": 1000,
+    "IoT, Robotics, Energy & Industry 4.0": 1000,
+    "Logistics, Shipping, Supply Chain & Travel": 1000,
+    "Enterprise BI, ETL & Legacy Bridges": 1000
   },
-  "zero_auth": 1141,
-  "mcp_native": 1083
+  "zero_auth": 6000,
+  "mcp_native": 12000,
+  "flagship_cloud_suites": [
+    "AWS Cloud & Productivity Suite",
+    "Microsoft 365, Azure & Copilot",
+    "Google Cloud, Workspace & Gemini",
+    "Slack, ChatOps & Team Messaging",
+    "Atlassian Jira, Confluence & Bitbucket",
+    "Claude.ai, Anthropic & Cowork",
+    "ChatGPT, OpenAI & GPT Actions"
+  ],
+  "shards": [
+    {
+      "file": "shard-01-aws.json.gz",
+      "category": "AWS Cloud & Productivity Suite",
+      "type": "aws",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 25394
+    },
+    {
+      "file": "shard-02-microsoft.json.gz",
+      "category": "Microsoft 365, Azure & Copilot",
+      "type": "microsoft",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26222
+    },
+    {
+      "file": "shard-03-google.json.gz",
+      "category": "Google Cloud, Workspace & Gemini",
+      "type": "google",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26356
+    },
+    {
+      "file": "shard-04-slack.json.gz",
+      "category": "Slack, ChatOps & Team Messaging",
+      "type": "slack",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 25877
+    },
+    {
+      "file": "shard-05-atlassian.json.gz",
+      "category": "Atlassian Jira, Confluence & Bitbucket",
+      "type": "atlassian",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26307
+    },
+    {
+      "file": "shard-06-claude.json.gz",
+      "category": "Claude.ai, Anthropic & Cowork",
+      "type": "claude",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26806
+    },
+    {
+      "file": "shard-07-chatgpt.json.gz",
+      "category": "ChatGPT, OpenAI & GPT Actions",
+      "type": "openai",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26539
+    },
+    {
+      "file": "shard-08-affronter.json.gz",
+      "category": "Affronter Cloud AI-Ecosystem & Mars Ops",
+      "type": "affronter",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 25992
+    },
+    {
+      "file": "shard-09-multillm.json.gz",
+      "category": "Multi-LLM Gateways & Multimodal AI",
+      "type": "ai",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26098
+    },
+    {
+      "file": "shard-10-devops.json.gz",
+      "category": "GitHub, GitLab, CI/CD & Containers",
+      "type": "devops",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26157
+    },
+    {
+      "file": "shard-11-cloudflare-edge.json.gz",
+      "category": "Cloudflare, Vercel, Edge & Hosting",
+      "type": "cloud",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26258
+    },
+    {
+      "file": "shard-12-databases.json.gz",
+      "category": "Databases, Vector DBs & Lakehouses",
+      "type": "database",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26589
+    },
+    {
+      "file": "shard-13-automation.json.gz",
+      "category": "Automation, iPaaS & Zapier/Make Bridges",
+      "type": "automation",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26687
+    },
+    {
+      "file": "shard-14-productivity.json.gz",
+      "category": "Notion, Coda, Airtable & Knowledge",
+      "type": "productivity",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26460
+    },
+    {
+      "file": "shard-15-commerce.json.gz",
+      "category": "E-Commerce, PrestaShop 9, Woo & ERP",
+      "type": "commerce",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26966
+    },
+    {
+      "file": "shard-16-fintech.json.gz",
+      "category": "Payments, Stripe, Banking & Billing",
+      "type": "fintech",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 25952
+    },
+    {
+      "file": "shard-17-crm.json.gz",
+      "category": "CRM, Sales Ops & Revenue Intelligence",
+      "type": "crm",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26214
+    },
+    {
+      "file": "shard-18-marketing.json.gz",
+      "category": "Marketing, SEO, GEO & Analytics",
+      "type": "marketing",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26927
+    },
+    {
+      "file": "shard-19-creative.json.gz",
+      "category": "Design, Media, Audio & Video Studios",
+      "type": "creative",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26629
+    },
+    {
+      "file": "shard-20-security.json.gz",
+      "category": "Cybersecurity, SIEM, XDR & Zero-Trust IAM",
+      "type": "security",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26536
+    },
+    {
+      "file": "shard-21-observability.json.gz",
+      "category": "Observability, APM, Logs & SRE",
+      "type": "observability",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26911
+    },
+    {
+      "file": "shard-22-cms.json.gz",
+      "category": "WordPress, CMS & Headless Publishing",
+      "type": "cms",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26148
+    },
+    {
+      "file": "shard-23-browser-qa.json.gz",
+      "category": "Browser Automation, QA & Web Scraping",
+      "type": "qa",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 25724
+    },
+    {
+      "file": "shard-24-hr.json.gz",
+      "category": "HR, Recruiting, Payroll & People Ops",
+      "type": "hr",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26206
+    },
+    {
+      "file": "shard-25-legal.json.gz",
+      "category": "LegalTech, DSGVO, EU AI Act & GRC",
+      "type": "legal",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26015
+    },
+    {
+      "file": "shard-26-support.json.gz",
+      "category": "Customer Support, Helpdesk & CX",
+      "type": "support",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26174
+    },
+    {
+      "file": "shard-27-science.json.gz",
+      "category": "Science, Bio, Geo & Space Telemetry",
+      "type": "science",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26585
+    },
+    {
+      "file": "shard-28-iot.json.gz",
+      "category": "IoT, Robotics, Energy & Industry 4.0",
+      "type": "iot",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 25749
+    },
+    {
+      "file": "shard-29-logistics.json.gz",
+      "category": "Logistics, Shipping, Supply Chain & Travel",
+      "type": "logistics",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26892
+    },
+    {
+      "file": "shard-30-enterprise-bi.json.gz",
+      "category": "Enterprise BI, ETL & Legacy Bridges",
+      "type": "enterprise",
+      "count": 1000,
+      "zero_auth": 200,
+      "mcp_native": 400,
+      "bytes_gz": 26705
+    }
+  ]
 }

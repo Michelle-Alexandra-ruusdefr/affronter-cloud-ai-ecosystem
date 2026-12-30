@@ -359,12 +359,12 @@ class MCP_Connector_Database {
     }
 
     /**
-     * Fast query returning only connector IDs for chunked batch probing across up to 5,000+ rows.
+     * Fast query returning only connector IDs for chunked batch probing across up to 30,000+ rows.
      */
-    public static function get_all_connector_ids($status = 'all', $limit = 5000) {
+    public static function get_all_connector_ids($status = 'all', $limit = 30000) {
         global $wpdb;
         $table = $wpdb->prefix . 'mcp_connectors';
-        $limit = max(1, min(10000, intval($limit)));
+        $limit = max(1, min(35000, intval($limit)));
         if ($status && $status !== 'all') {
             return array_map('intval', $wpdb->get_col($wpdb->prepare(
                 "SELECT id FROM $table WHERE status = %s ORDER BY priority ASC, id DESC LIMIT %d",
@@ -379,8 +379,8 @@ class MCP_Connector_Database {
     }
 
     /**
-     * High-speed batched multi-row SQL INSERT (250 rows/query) with automatic deduplication.
-     * Inserts 5,000 connectors in under 1 second without hitting PHP max_execution_time.
+     * High-speed batched multi-row SQL INSERT (250 rows/query) with low-RAM MD5 deduplication.
+     * Scales smoothly to 30,000+ connectors without hitting PHP memory_limit or max_execution_time.
      */
     public static function bulk_insert_connectors($rows) {
         global $wpdb;
@@ -389,12 +389,10 @@ class MCP_Connector_Database {
             return array('installed' => 0, 'skipped' => 0);
         }
 
-        // Load existing (name|endpoint) pairs compactly
-        $existing = $wpdb->get_results("SELECT name, endpoint FROM $table", ARRAY_A);
-        $seen = array();
-        foreach ($existing as $ex) {
-            $seen[strtolower(trim($ex['name'])) . '|' . strtolower(trim($ex['endpoint']))] = true;
-        }
+        // Load compact 32-byte MD5 hashes of existing (name|endpoint) pairs directly from MySQL
+        $existing_hashes = $wpdb->get_col("SELECT MD5(CONCAT(LOWER(TRIM(name)), '|', LOWER(TRIM(endpoint)))) FROM $table");
+        $seen = is_array($existing_hashes) ? array_flip($existing_hashes) : array();
+        unset($existing_hashes);
 
         $to_insert = array();
         $skipped   = 0;
@@ -405,7 +403,7 @@ class MCP_Connector_Database {
             }
             $transport = self::sanitize_transport($bp['transport'] ?? 'streamable-http');
             $endpoint  = self::sanitize_endpoint($bp['endpoint'] ?? '', $transport);
-            $key       = strtolower(trim($name)) . '|' . strtolower(trim($endpoint));
+            $key       = md5(strtolower(trim($name)) . '|' . strtolower(trim($endpoint)));
             if (isset($seen[$key])) {
                 $skipped++;
                 continue;

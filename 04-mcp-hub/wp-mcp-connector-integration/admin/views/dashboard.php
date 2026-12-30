@@ -151,43 +151,46 @@ $theme = $ctx['theme'];
         <div id="mcp-batch-probe-bar" class="mcp-batch-result" hidden></div>
     </section>
 
-    <!-- 5,000 MCP CONNECTORS & INTEGRATIONS AI-WORKSPACE MEGA-CATALOG LAUNCHPAD -->
+    <!-- 30,000 MCP CONNECTORS & CLOUD PRODUCTIVITY SHARDED HYPER-SCALE LAUNCHPAD -->
     <?php $cat_sum = $ctx['catalog_summary']; ?>
     <section class="mcp-section mcp-catalog-launchpad">
         <div class="mcp-section-head">
-            <h2>🌌 <?php echo number_format_i18n(intval($cat_sum['total'])); ?> MCP-Connectors &amp; Integrationen — AI-Workspace Mega-Katalog (<?php echo count($cat_sum['categories']); ?> Kategorien)</h2>
-            <span class="mcp-chip mcp-chip-mars"><?php echo number_format_i18n(intval($cat_sum['zero_auth'])); ?> sofort ohne Auth testbar</span>
+            <h2>🌌 <?php echo number_format_i18n(intval($cat_sum['total'])); ?> MCP-Connectors &amp; Cloud-Integrationen — Hyper-Scale Katalog (<?php echo count($cat_sum['categories']); ?> Shards)</h2>
+            <span class="mcp-chip mcp-chip-mars"><?php echo number_format_i18n(intval($cat_sum['zero_auth'])); ?> Zero-Auth · 30 Shards</span>
         </div>
         <p class="mcp-muted" style="margin-top:0;">
-            Bereit für deinen eigenen AI-Workspace auf <strong>affronter-group.com</strong>: High-Speed Multi-Row Bulk-SQL + serverseitige Paginierung für <strong><?php echo number_format_i18n(intval($cat_sum['total'])); ?> kuratierte MCP-Server &amp; Integrationen</strong> (inkl. <?php echo number_format_i18n(intval($cat_sum['zero_auth'])); ?> Zero-Auth-Integrationen &amp; <?php echo number_format_i18n(intval($cat_sum['mcp_native'] ?? 0)); ?> nativen MCP-Modulen).
+            Premiere für deinen AI-Workspace auf <strong>affronter-group.com</strong>: <strong>30-Shard Streaming-Engine (&lt; 4 MB RAM)</strong> + High-Speed Bulk-SQL für <strong><?php echo number_format_i18n(intval($cat_sum['total'])); ?> kuratierte MCP-Server &amp; Cloud-Integrationen</strong> — inkl. <strong>7.000 Flagship Cloud-Productivity Connectors</strong> (AWS, Microsoft 365/Azure/Copilot, Google Cloud/Workspace/Gemini, Slack, Atlassian, Claude.ai, ChatGPT), <?php echo number_format_i18n(intval($cat_sum['zero_auth'])); ?> Zero-Auth-Integrationen &amp; <?php echo number_format_i18n(intval($cat_sum['mcp_native'] ?? 0)); ?> nativen MCP-Modulen.
         </p>
         <div class="mcp-btn-row" style="margin-top:12px;">
             <a href="<?php echo esc_url(admin_url('admin.php?page=mcp-connector-list#blueprints')); ?>" class="mcp-pill mcp-pill-mars">
-                🔎 Alle <?php echo number_format_i18n(intval($cat_sum['total'])); ?> MCP-Connectors durchsuchen
+                🔎 Alle <?php echo number_format_i18n(intval($cat_sum['total'])); ?> Connectors durchsuchen
             </a>
-            <button type="button" class="mcp-pill mcp-pill-success" onclick="mcpInstallBatch('zero_auth', '', this)">
-                ⚡ <?php echo number_format_i18n(intval($cat_sum['zero_auth'])); ?> Zero-Auth Connectors installieren
+            <button type="button" class="mcp-pill mcp-pill-ochre" onclick="mcpInstallBatch('cloud_productivity', '', this)">
+                ☁️ 7 Cloud-Suites installieren (7.000)
             </button>
-            <button type="button" class="mcp-pill mcp-pill-navy" onclick="mcpInstallBatch('all_5000', '', this)">
-                🚀 Alle <?php echo number_format_i18n(intval($cat_sum['total'])); ?> MCP-Connectors &amp; Integrationen installieren
+            <button type="button" class="mcp-pill mcp-pill-success" onclick="mcpInstallBatch('zero_auth', '', this)">
+                ⚡ <?php echo number_format_i18n(intval($cat_sum['zero_auth'])); ?> Zero-Auth installieren
+            </button>
+            <button type="button" class="mcp-pill mcp-pill-navy" onclick="mcpInstallBatch('all_30000', '', this)">
+                🚀 Alle <?php echo number_format_i18n(intval($cat_sum['total'])); ?> installieren
             </button>
         </div>
         <div id="mcp-install-progress-bar" class="mcp-batch-result" hidden></div>
     </section>
 
-    <!-- MARS-PALETTE EXCEL-STYLE CONNECTOR MATRIX (Server-Side Paginated for 5,000+ Connectors) -->
+    <!-- MARS-PALETTE EXCEL-STYLE CONNECTOR MATRIX (Server-Side Paginated for 30,000+ Connectors) -->
     <section class="mcp-section">
         <div class="mcp-section-head">
             <h2>📊 MCP-Flotten-Matrix (<span id="mcp-dash-total-count"><?php echo number_format_i18n(intval($total_fleet ?? count($connectors))); ?></span> installiert · Mars-Ocker Excel-Ansicht)</h2>
             <div class="mcp-btn-row">
-                <input type="search" id="mcp-dash-search" placeholder="Alle 5.000+ durchsuchen…" oninput="mcpDebouncedDashMatrix()" style="padding:6px 12px;border-radius:999px;border:1px solid var(--mcp-border);background:var(--mcp-surface-alt);color:var(--mcp-text);font-size:12px;min-width:210px;" />
+                <input type="search" id="mcp-dash-search" placeholder="Alle 30.000+ durchsuchen…" oninput="mcpDebouncedDashMatrix()" style="padding:6px 12px;border-radius:999px;border:1px solid var(--mcp-border);background:var(--mcp-surface-alt);color:var(--mcp-text);font-size:12px;min-width:210px;" />
                 <select id="mcp-dash-pagesize" onchange="mcpLoadDashMatrix(1)" style="padding:6px 10px;border-radius:999px;border:1px solid var(--mcp-border);background:var(--mcp-surface-alt);color:var(--mcp-text);font-size:12px;">
                     <option value="25" selected>25 / Seite</option>
                     <option value="50">50 / Seite</option>
                     <option value="100">100 / Seite</option>
                     <option value="250">250 / Seite</option>
                 </select>
-                <a href="<?php echo esc_url(admin_url('admin.php?page=mcp-connector-list')); ?>" class="mcp-pill mcp-pill-small mcp-pill-navy">Flotten-Manager &amp; 5.000-Katalog →</a>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=mcp-connector-list')); ?>" class="mcp-pill mcp-pill-small mcp-pill-navy">Flotten-Manager &amp; 30.000-Katalog →</a>
             </div>
         </div>
 
@@ -256,7 +259,7 @@ $theme = $ctx['theme'];
                         </tr>
                         <?php endforeach; ?>
                     <?php else : ?>
-                        <tr><td colspan="7" style="text-align:center;padding:28px;">Noch keine Connectors installiert — klicke oben auf <strong>⚡ Zero-Auth installieren</strong> oder <strong>🚀 Alle 5.000 installieren</strong>!</td></tr>
+                        <tr><td colspan="7" style="text-align:center;padding:28px;">Noch keine Connectors installiert — klicke oben auf <strong>☁️ 7 Cloud-Suites (7.000)</strong>, <strong>⚡ Zero-Auth (6.000)</strong> oder <strong>🚀 Alle 30.000 installieren</strong>!</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>

@@ -557,7 +557,7 @@
         });
     };
 
-    /* --- Chunked Async Batch Probe (Supports up to 5,000 Connectors without PHP Timeout!) --- */
+    /* --- Chunked Async Batch Probe (Supports up to 30,000 Connectors without PHP Timeout!) --- */
     let batchProbeAbort = false;
     window.mcpStopBatchProbe = function() {
         batchProbeAbort = true;
@@ -828,7 +828,7 @@
         });
     };
 
-    /* --- 5,000 CURATED MCP CONNECTORS & INTEGRATIONS SERVER-SIDE CATALOG ENGINE --- */
+    /* --- 30,000 CURATED MCP CONNECTORS & CLOUD PRODUCTIVITY SHARDED CATALOG ENGINE --- */
     let catalogCategory = 'all';
     let catalogPage = 1;
     let catalogDebounce = null;
@@ -858,7 +858,11 @@
         const catBtn = document.getElementById('mcp-cat-install-category-btn');
         if (catBtn) {
             catBtn.hidden = (catalogCategory === 'all');
-            catBtn.textContent = '📦 Kategorie „' + catalogCategory + '“ komplett installieren (250)';
+            if (catalogCategory === 'cloud_productivity') {
+                catBtn.textContent = '☁️ Alle 7 Cloud-Suites komplett installieren (7.000)';
+            } else {
+                catBtn.textContent = '📦 Shard „' + catalogCategory + '“ komplett installieren (1.000)';
+            }
         }
         mcpQueryCatalog(1);
     };
@@ -879,7 +883,7 @@
         if (!grid) return;
 
         const pageSize = parseInt($('#mcp-cat-pagesize').val() || '24', 10);
-        if (statusLine) statusLine.textContent = 'Durchsuche 5.000-Connector Mega-Katalog…';
+        if (statusLine) statusLine.textContent = 'Durchsuche 30.000-Connector Sharded Katalog…';
 
         $.post(mcpConnector.ajaxUrl, {
             action: 'mcp_query_catalog',
@@ -897,7 +901,7 @@
             }
             const d = resp.data;
             if (statusLine) {
-                statusLine.innerHTML = '<strong>' + Number(d.total).toLocaleString('de-DE') + '</strong> von <strong>' + Number(d.catalog_max).toLocaleString('de-DE') + '</strong> MCP-Connectors &amp; Integrationen passen zur Auswahl.';
+                statusLine.innerHTML = '<strong>' + Number(d.total).toLocaleString('de-DE') + '</strong> von <strong>' + Number(d.catalog_max).toLocaleString('de-DE') + '</strong> MCP-Connectors &amp; Cloud-Integrationen passen zur Auswahl.';
             }
             if (!d.items || !d.items.length) {
                 grid.innerHTML = '<div class="mcp-empty-state">Keine Treffer für diesen Filter.</div>';
@@ -944,9 +948,12 @@
         });
     };
 
-    /* --- High-Speed Chunked Bulk SQL Installer (Installs all 5,000 in 1,000-row chunks with Live Bar!) --- */
+    /* --- High-Speed Chunked Bulk SQL Installer (Installs up to 30,000 in 1,000-row sharded chunks with Live Bar!) --- */
     window.mcpInstallBatch = async function(mode, category, btn) {
-        if (mode === 'all_5000' && !confirm('Alle 5.000 MCP-Connectors & Integrationen per High-Speed Bulk-SQL installieren? (Bereits vorhandene werden automatisch übersprungen.)')) {
+        if ((mode === 'all_30000' || mode === 'all_5000') && !confirm('Alle 30.000 MCP-Connectors & Cloud-Integrationen per High-Speed Sharded Bulk-SQL (30 × 1.000 Chunks) installieren? (Bereits vorhandene werden per MD5 automatisch übersprungen.)')) {
+            return;
+        }
+        if (mode === 'cloud_productivity' && !confirm('Alle 7.000 Flagship Cloud-Productivity Connectors (AWS, Microsoft, Google, Slack, Atlassian, Claude.ai, ChatGPT) in 7 Chunks installieren?')) {
             return;
         }
         const orig = btn ? btn.textContent : '';
@@ -985,7 +992,7 @@
                     progBar.hidden = false;
                     progBar.innerHTML =
                         '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
-                        '<strong>🚀 Bulk-SQL Installation: ' + Number(d.processed).toLocaleString('de-DE') + ' / ' + Number(d.total).toLocaleString('de-DE') + ' (' + pct + '%)</strong>' +
+                        '<strong>🚀 Sharded Bulk-SQL Installation: ' + Number(d.processed).toLocaleString('de-DE') + ' / ' + Number(d.total).toLocaleString('de-DE') + ' (' + pct + '%)</strong>' +
                         '<span>✅ ' + totalInstalled.toLocaleString('de-DE') + ' neu · ⏭ ' + totalSkipped.toLocaleString('de-DE') + ' übersprungen</span>' +
                         '</div>' +
                         '<div class="mcp-progress-track"><div class="mcp-progress-fill" style="width:' + pct + '%"></div></div>';
@@ -1006,7 +1013,9 @@
     };
 
     window.mcpInstallCurrentCategory = function(btn) {
-        if (catalogCategory && catalogCategory !== 'all') {
+        if (catalogCategory === 'cloud_productivity') {
+            mcpInstallBatch('cloud_productivity', '', btn);
+        } else if (catalogCategory && catalogCategory !== 'all') {
             mcpInstallBatch('category', catalogCategory, btn);
         }
     };
@@ -1447,11 +1456,12 @@
      * 10. GEEK COMMAND PALETTE (⌘K / Ctrl+K)
      * ========================================================================= */
     const COMMANDS = [
-        { label: '🏠 Command Center Dashboard',                   key: 'dashboard home mars',              run: function() { location.href = mcpConnector.urls.dashboard; } },
-        { label: '🌌 5.000 MCP-Connectors & Mega-Katalog',        key: '5000 500 catalog connectors',      run: function() { location.href = mcpConnector.urls.connectors + '#blueprints'; } },
-        { label: '⚡ 1.141 Zero-Auth Connectors installieren',    key: 'zero auth free 1141 install',      run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpInstallBatch('zero_auth', '', null); } },
-        { label: '🚀 Alle 5.000 MCP-Connectors installieren',     key: 'all 5000 install batch bulk',      run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpInstallBatch('all_5000', '', null); } },
-        { label: '🧪 MCP JSON-RPC 2.0 Playground',                key: 'playground jsonrpc run',           run: function() { location.href = mcpConnector.urls.playground; } },
+        { label: '🏠 Command Center Dashboard',                       key: 'dashboard home mars',                    run: function() { location.href = mcpConnector.urls.dashboard; } },
+        { label: '🌌 30.000 MCP-Connectors & Sharded Katalog',        key: '30000 5000 catalog connectors shards',   run: function() { location.href = mcpConnector.urls.connectors + '#blueprints'; } },
+        { label: '☁️ 7 Cloud-Suites installieren (7.000: AWS/MS/Google/Slack/Atlassian/Claude/ChatGPT)', key: 'cloud aws microsoft google slack atlassian claude chatgpt 7000', run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpInstallBatch('cloud_productivity', '', null); } },
+        { label: '⚡ 6.000 Zero-Auth Connectors installieren',        key: 'zero auth free 6000 install',            run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpInstallBatch('zero_auth', '', null); } },
+        { label: '🚀 Alle 30.000 MCP-Connectors installieren',        key: 'all 30000 install batch bulk',           run: function() { mcpCloseDialog('mcp-cmd-dialog'); mcpInstallBatch('all_30000', '', null); } },
+        { label: '🧪 MCP JSON-RPC 2.0 Playground',                    key: 'playground jsonrpc run',                 run: function() { location.href = mcpConnector.urls.playground; } },
         { label: '⚡ Client Configs, Server & PowerShell Token',  key: 'config claude cursor powershell token', run: function() { location.href = mcpConnector.urls.configs; } },
         { label: '📊 Live-Telemetrie & Audit-Logs',               key: 'stats telemetry logs csv',         run: function() { location.href = mcpConnector.urls.stats; } },
         { label: '🪐 1400×650 Banner Studio & Settings',          key: 'banner settings studio',           run: function() { location.href = mcpConnector.urls.settings; } },

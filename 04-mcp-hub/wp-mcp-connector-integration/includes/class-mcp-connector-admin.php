@@ -35,7 +35,7 @@ class MCP_Connector_Admin {
         add_action('wp_ajax_mcp_test_all_connectors', array($this, 'ajax_test_all_connectors'));
         add_action('wp_ajax_mcp_playground_call', array($this, 'ajax_playground_call'));
 
-        // Blueprints (5,000 Catalog), Server-Side Pagination, Import/Export & Client Config Generator
+        // Blueprints (30,000 Sharded Catalog), Server-Side Pagination, Import/Export & Client Config Generator
         add_action('wp_ajax_mcp_install_blueprint', array($this, 'ajax_install_blueprint'));
         add_action('wp_ajax_mcp_install_blueprint_batch', array($this, 'ajax_install_blueprint_batch'));
         add_action('wp_ajax_mcp_quick_set_token', array($this, 'ajax_quick_set_token'));
@@ -481,8 +481,9 @@ class MCP_Connector_Admin {
     }
 
     /**
-     * High-speed chunked batch-install from the 5,000-connector catalog using multi-row SQL INSERT.
-     * Supports modes: all_5000, all_500 (alias), zero_auth, category, ids — with offset/limit chunking!
+     * High-speed chunked batch-install from the 30,000-connector sharded catalog using multi-row SQL INSERT.
+     * Supports modes: all_30000, cloud_productivity (7 flagship suites = 7,000), zero_auth (6,000),
+     * category (1,000), ids, plus legacy aliases all_5000 / all_500 — zero full-catalog RAM load!
      */
     public function ajax_install_blueprint_batch() {
         $this->verify_ajax_admin();
@@ -492,35 +493,17 @@ class MCP_Connector_Admin {
         $offset   = max(0, intval($_POST['offset'] ?? 0));
         $limit    = max(50, min(2000, intval($_POST['limit'] ?? 1000)));
 
-        $all = MCP_Connector_Presets::get_blueprints();
-        $selected = array();
+        $batch = MCP_Connector_Presets::slice_for_batch($mode, $category, $ids, $offset, $limit);
+        $total_selected = intval($batch['total'] ?? 0);
+        $slice          = is_array($batch['items'] ?? null) ? $batch['items'] : array();
 
-        if ($mode === 'all_5000' || $mode === 'all_500') {
-            $selected = $all;
-        } elseif ($mode === 'zero_auth') {
-            $selected = array_values(array_filter($all, function($b) {
-                return ($b['auth_type'] ?? '') === 'none';
-            }));
-        } elseif ($mode === 'category' && $category !== '') {
-            $selected = array_values(array_filter($all, function($b) use ($category) {
-                return ($b['category'] ?? '') === $category;
-            }));
-        } elseif (!empty($ids)) {
-            $id_set = array_flip($ids);
-            $selected = array_values(array_filter($all, function($b) use ($id_set) {
-                return isset($id_set[$b['id'] ?? '']);
-            }));
-        }
-
-        $total_selected = count($selected);
         if ($total_selected === 0) {
             wp_send_json_error(array('message' => 'Keine passenden Katalog-Einträge gefunden.'));
         }
 
-        $slice = array_slice($selected, $offset, $limit);
-        $res   = MCP_Connector_Database::bulk_insert_connectors($slice);
+        $res         = MCP_Connector_Database::bulk_insert_connectors($slice);
         $next_offset = $offset + count($slice);
-        $has_more    = $next_offset < $total_selected;
+        $has_more    = $next_offset < $total_selected && !empty($slice);
 
         wp_send_json_success(array(
             'installed'   => $res['installed'],
@@ -578,7 +561,7 @@ class MCP_Connector_Admin {
     }
 
     /**
-     * Server-side paginated search/filter over all 5,000 catalog blueprints (returns only current page!).
+     * Sharded server-side paginated search/filter over all 30,000 catalog blueprints (returns only current page!).
      */
     public function ajax_query_catalog() {
         $this->verify_ajax_admin();
@@ -594,7 +577,7 @@ class MCP_Connector_Admin {
     }
 
     /**
-     * Server-side paginated search/filter over up to 5,000+ installed connectors in MySQL.
+     * Server-side paginated search/filter over up to 30,000+ installed connectors in MySQL.
      */
     public function ajax_query_fleet() {
         $this->verify_ajax_admin();
@@ -644,24 +627,24 @@ class MCP_Connector_Admin {
     }
 
     /**
-     * Return connector IDs for chunked batch probing (active or all, up to 5,000).
+     * Return connector IDs for chunked batch probing (active or all, up to 30,000).
      */
     public function ajax_get_probe_ids() {
         $this->verify_ajax_admin();
         $status = sanitize_key($_POST['status'] ?? 'active');
-        $limit  = max(1, min(5000, intval($_POST['limit'] ?? 500)));
+        $limit  = max(1, min(30000, intval($_POST['limit'] ?? 500)));
         $ids    = MCP_Connector_Database::get_all_connector_ids($status, $limit);
         wp_send_json_success(array('ids' => $ids, 'count' => count($ids)));
     }
 
     /**
-     * Legacy summary endpoint (returns summary + first 100 items to stay lightweight).
+     * Lightweight summary endpoint (returns summary + first 100 items from shard 1 only).
      */
     public function ajax_get_catalog_json() {
         $this->verify_ajax_admin();
         wp_send_json_success(array(
             'summary' => MCP_Connector_Presets::get_catalog_summary(),
-            'items'   => array_slice(MCP_Connector_Presets::get_blueprints(), 0, 100),
+            'items'   => MCP_Connector_Presets::get_blueprints(100),
         ));
     }
 
