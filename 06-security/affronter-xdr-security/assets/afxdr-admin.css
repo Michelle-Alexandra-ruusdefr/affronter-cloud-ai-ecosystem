@@ -1,0 +1,148 @@
+/* Affronter XDR Security Suite v2.0.0 — Microsoft Defender XDR × Affronter Mars SOC Design System */
+.afxdr-wrap {
+	max-width: 1440px;
+	margin: 18px 20px 44px 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	color: #0B1530;
+}
+.afxdr-wrap *, .afxdr-wrap *::before, .afxdr-wrap *::after { box-sizing: border-box; }
+
+/* Corporate SOC Top Hero */
+.afxdr-hero {
+	background: linear-gradient(135deg, #0B1530 0%, #162447 58%, #C1272D 100%);
+	color: #F8FAFC;
+	border-radius: 16px;
+	padding: 22px 26px;
+	margin-bottom: 16px;
+	box-shadow: 0 14px 32px rgba(11, 21, 48, 0.2);
+}
+.afxdr-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.afxdr-hero h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.afxdr-hero-sub { margin: 0; font-size: 13.5px; color: #E2E8F0; line-height: 1.5; max-width: 920px; }
+.afxdr-badge-live { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(22, 163, 74, 0.22); border: 1px solid #4ADE80; color: #BBF7D0; font-size: 11.5px; font-weight: 700; }
+.afxdr-badge-alert { background: rgba(193, 39, 45, 0.35); border-color: #FCA5A5; color: #FEE2E2; }
+
+/* Nav Pills */
+.afxdr-nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.afxdr-nav-pill {
+	display: inline-flex; align-items: center; gap: 6px;
+	padding: 8px 15px; border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12); color: #F8FAFC;
+	text-decoration: none; font-size: 12.5px; font-weight: 700;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	transition: transform 0.15s ease, background 0.15s ease;
+}
+.afxdr-nav-pill:hover { background: rgba(255, 255, 255, 0.24); color: #fff; transform: translateY(-2px); }
+.afxdr-nav-pill.is-active { background: #C1272D; border-color: #FCA5A5; color: #fff; box-shadow: 0 6px 16px rgba(193, 39, 45, 0.4); }
+
+/* Compact Mars Sol Dashboard A Bar */
+.afxdr-mars-bar {
+	background: #FFF7ED;
+	border: 1px solid #FDBA74;
+	border-radius: 14px;
+	padding: 14px 16px;
+	margin-bottom: 18px;
+}
+.afxdr-mars-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: #9A3412; }
+.afxdr-mars-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.afxdr-mars-card {
+	background: #FFFFFF; border: 1px solid #FED7AA; border-top: 3px solid #D97706;
+	border-radius: 10px; padding: 10px 12px;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.afxdr-mars-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(124, 45, 18, 0.12); }
+.afxdr-mars-card .k { font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: #9A3412; letter-spacing: 0.04em; }
+.afxdr-mars-card .v { font-size: 15px; font-weight: 800; color: #0B1530; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.afxdr-mars-card .s { font-size: 11px; color: #475569; }
+.afxdr-clocks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.afxdr-clock {
+	background: #fff; border: 1px solid #FDBA74; border-left: 3px solid #D97706;
+	border-radius: 8px; padding: 5px 9px;
+	display: flex; justify-content: space-between; align-items: center; font-size: 11.5px;
+}
+.afxdr-clock strong { color: #9A3412; font-variant-numeric: tabular-nums; }
+
+/* Pills, Chips & Action Buttons */
+.afxdr-btn {
+	display: inline-flex; align-items: center; gap: 6px;
+	padding: 9px 16px; border-radius: 999px;
+	font-weight: 700; font-size: 12.5px; border: none; cursor: pointer;
+	text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.afxdr-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(11, 21, 48, 0.18); }
+.afxdr-btn-mars { background: #C1272D; color: #fff; }
+.afxdr-btn-navy { background: #0B1530; color: #fff; }
+.afxdr-btn-ochre { background: #D97706; color: #fff; }
+.afxdr-btn-green { background: #15803D; color: #fff; }
+.afxdr-btn-ghost { background: #E2E8F0; color: #0B1530; }
+.afxdr-btn-sm { padding: 5px 11px; font-size: 11.5px; }
+
+.afxdr-chip { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.afxdr-chip-critical { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+.afxdr-chip-high { background: #FFEDD5; color: #9A3412; border: 1px solid #FDBA74; }
+.afxdr-chip-medium { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+.afxdr-chip-low { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+.afxdr-chip-ok { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+.afxdr-chip-navy { background: #0B1530; color: #F8FAFC; }
+.afxdr-chip-mitre { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; font-family: monospace; }
+
+/* Magiccards Grids & Panels */
+.afxdr-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.afxdr-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.afxdr-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-bottom: 18px; }
+
+.afxdr-magiccard {
+	background: #FFFFFF;
+	border: 1px solid #E2E8F0;
+	border-top: 4px solid #0B1530;
+	border-radius: 14px;
+	padding: 16px 18px;
+	box-shadow: 0 4px 14px rgba(11, 21, 48, 0.05);
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.afxdr-magiccard:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(11, 21, 48, 0.11); }
+.afxdr-magiccard.is-mars { border-top-color: #C1272D; }
+.afxdr-magiccard.is-ochre { border-top-color: #D97706; }
+.afxdr-magiccard.is-green { border-top-color: #16A34A; }
+.afxdr-magiccard.is-cyan { border-top-color: #0284C7; }
+
+.afxdr-kpi-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; color: #64748B; }
+.afxdr-kpi-val { font-size: 30px; font-weight: 800; color: #0B1530; margin: 4px 0; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.afxdr-kpi-sub { font-size: 12px; color: #475569; }
+
+.afxdr-panel {
+	background: #FFFFFF;
+	border: 1px solid #E2E8F0;
+	border-radius: 14px;
+	padding: 20px 22px;
+	margin-bottom: 18px;
+	box-shadow: 0 4px 14px rgba(11, 21, 48, 0.04);
+}
+.afxdr-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.afxdr-panel-head h2 { margin: 0; font-size: 17px; font-weight: 800; color: #0B1530; }
+
+/* Mars-Ocker Excel Data Tables */
+.afxdr-excel-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid #FDBA74; }
+.afxdr-excel { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.afxdr-excel thead th { background: #7C2D12; color: #FFEDD5; text-align: left; padding: 9px 11px; border: 1px solid #9A3412; font-weight: 700; white-space: nowrap; }
+.afxdr-excel tbody td { padding: 8px 11px; border: 1px solid #FDBA74; color: #0B1530; vertical-align: middle; }
+.afxdr-excel tbody th.rn { background: #FED7AA; color: #7C2D12; font-weight: 800; text-align: center; width: 38px; border: 1px solid #FDBA74; }
+.afxdr-excel tbody tr:nth-child(5n+1) td { background: #FFF7ED; }
+.afxdr-excel tbody tr:nth-child(5n+2) td { background: #FFEDD5; }
+.afxdr-excel tbody tr:nth-child(5n+3) td { background: #FEF3C7; }
+.afxdr-excel tbody tr:nth-child(5n+4) td { background: #FEE2E2; }
+.afxdr-excel tbody tr:nth-child(5n+5) td { background: #FEF9C3; }
+
+.afxdr-notice-ok { background: #DCFCE7; border: 1px solid #86EFAC; color: #14532D; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-weight: 700; }
+.afxdr-notice-warn { background: #FEF3C7; border: 1px solid #FCD34D; color: #78350F; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-weight: 700; }
+
+.afxdr-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.afxdr-field label { display: block; font-weight: 700; font-size: 12.5px; color: #0B1530; margin-bottom: 5px; }
+.afxdr-field input[type=text], .afxdr-field input[type=url], .afxdr-field input[type=email], .afxdr-field input[type=number], .afxdr-field select, .afxdr-field textarea {
+	width: 100%; border: 1px solid #CBD5E1; border-radius: 9px; padding: 8px 10px; font-size: 13px; background: #fff;
+}
+
+@media (max-width: 1020px) {
+	.afxdr-mars-5, .afxdr-clocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.afxdr-grid-2 { grid-template-columns: 1fr; }
+}
