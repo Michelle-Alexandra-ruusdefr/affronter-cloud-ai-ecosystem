@@ -1,0 +1,1758 @@
+{
+  "schema_source": "Gemini_Hydrogen_Forum-Kategorien_cms-blogger.eu.md",
+  "status": "Entwurf",
+  "categories_count": 50,
+  "forums_count": 150,
+  "items": [
+    {
+      "category": {
+        "position": 1,
+        "title": "Amazon Web Services (AWS)",
+        "slug": "aws",
+        "description_one_sentence": "Architektur, Betrieb und Best Practices rund um die Cloud-Dienste von Amazon.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "AWS Grundlagen & Einstieg",
+          "slug": "aws-grundlagen",
+          "full_path": "aws/aws-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum richtet sich an alle, die ihre ersten Schritte in der AWS-Cloud machen. Es behandelt Konten, Regionen, Rechnungsgrundlagen und die wichtigsten Basisdienste wie EC2, S3 und VPC. Fragen von Einsteigern sind ausdrücklich willkommen und werden mit nachvollziehbaren Schritt-für-Schritt-Antworten beantwortet.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "AWS Architektur & Well-Architected",
+          "slug": "aws-architektur",
+          "full_path": "aws/aws-architektur",
+          "description_3_to_5_sentences": "Hier werden belastbare Architekturen auf AWS diskutiert, von Hochverfügbarkeit über Skalierung bis zur Kostenoptimierung. Grundlage ist das Well-Architected-Gedankengut mit seinen Säulen für Sicherheit, Zuverlässigkeit und Effizienz. Mitglieder teilen Referenzarchitekturen, Entscheidungsgründe und Erfahrungen aus realen Projekten.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "AWS Lambda, Event-getriebene Dienste & Praxisprojekte",
+          "slug": "aws-lambda-praxis",
+          "full_path": "aws/aws-lambda-praxis",
+          "description_3_to_5_sentences": "Dieses Forum bündelt Erfahrungen mit serverlosen Bausteinen wie Lambda, API Gateway, SQS, SNS und EventBridge. Besprochen werden Entwurfsmuster, Fehlersuche, Limits und sinnvolle Testansätze. Praxisprojekte und Code-Beispiele sind ausdrücklich erwünscht, sofern keine Zugangsdaten enthalten sind.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 2,
+        "title": "Microsoft Azure",
+        "slug": "azure",
+        "description_one_sentence": "Planung, Bereitstellung und Betrieb von Workloads in der Microsoft-Cloud.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Azure Grundlagen & Governance",
+          "slug": "azure-grundlagen-governance",
+          "full_path": "azure/azure-grundlagen-governance",
+          "description_3_to_5_sentences": "Im Mittelpunkt stehen Abonnements, Management-Gruppen, Ressourcengruppen, Richtlinien und Namenskonventionen. Das Forum hilft beim Aufbau einer sauberen Landing Zone von Beginn an. Fragen zu Rollen, Kostenstellen und Tagging-Strategien finden hier ihren Platz.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Azure Compute, Netzwerk & Speicher",
+          "slug": "azure-compute-netzwerk",
+          "full_path": "azure/azure-compute-netzwerk",
+          "description_3_to_5_sentences": "Dieses Forum behandelt virtuelle Maschinen, App Services, virtuelle Netzwerke, Load Balancer und Storage-Konten. Mitglieder tauschen sich zu Dimensionierung, Konnektivität und Fehleranalyse aus. Auch hybride Szenarien mit lokalen Netzen werden hier diskutiert.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Azure Functions, Logic Apps & Integration",
+          "slug": "azure-functions-logic-apps",
+          "full_path": "azure/azure-functions-logic-apps",
+          "description_3_to_5_sentences": "Hier geht es um ereignisgesteuerte Lösungen mit Azure Functions, Logic Apps, Service Bus und Event Grid. Das Forum vergleicht Low-Code- und Code-First-Ansätze und zeigt, wann welcher Weg sinnvoll ist. Praxisberichte zu Zuverlässigkeit, Wiederholungslogik und Überwachung sind besonders gefragt.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 3,
+        "title": "Google Cloud Platform (GCP)",
+        "slug": "google-cloud",
+        "description_one_sentence": "Dienste, Architekturen und Praxiswissen rund um die Google Cloud.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "GCP Grundlagen & Projektstruktur",
+          "slug": "gcp-grundlagen",
+          "full_path": "google-cloud/gcp-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum erklärt Organisationen, Ordner, Projekte, Abrechnung und die ersten Schritte in der Google Cloud Console. Es hilft Einsteigern, eine saubere Struktur von Anfang an aufzubauen. Fragen zur Region-Wahl und zu grundlegenden Quoten sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Compute Engine, Cloud Run & GKE",
+          "slug": "gcp-compute-cloud-run-gke",
+          "full_path": "google-cloud/gcp-compute-cloud-run-gke",
+          "description_3_to_5_sentences": "Hier werden Rechen- und Container-Dienste der Google Cloud besprochen, von virtuellen Maschinen bis zu verwalteten Kubernetes-Clustern. Schwerpunkte sind Bereitstellung, Skalierung und Kostenkontrolle. Mitglieder vergleichen Betriebsmodelle und teilen bewährte Konfigurationen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "BigQuery, Datenpipelines & Analytik",
+          "slug": "gcp-bigquery-analytik",
+          "full_path": "google-cloud/gcp-bigquery-analytik",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Datenanalyse mit BigQuery sowie Pipelines mit Pub/Sub und Dataflow. Besprochen werden Modellierung, Abfrageoptimierung und Kostenmanagement. Der Austausch richtet sich an Analysten, Dateningenieure und Architekten gleichermaßen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 4,
+        "title": "Microsoft 365 Plattform & Administration",
+        "slug": "microsoft-365-admin",
+        "description_one_sentence": "Einrichtung, Verwaltung und Absicherung von Microsoft 365 im Unternehmen.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Microsoft 365 Tenant-Einrichtung & Lizenzen",
+          "slug": "m365-tenant-lizenzen",
+          "full_path": "microsoft-365-admin/m365-tenant-lizenzen",
+          "description_3_to_5_sentences": "Dieses Forum behandelt die Erstkonfiguration eines Tenants, Domänen, Benutzerverwaltung und Lizenzzuweisung. Mitglieder diskutieren sinnvolle Lizenzmodelle und Migrationspfade. Ebenso willkommen sind Fragen zu Mehr-Tenant-Szenarien.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Admin Center, Intune & Geräteverwaltung",
+          "slug": "m365-admin-intune",
+          "full_path": "microsoft-365-admin/m365-admin-intune",
+          "description_3_to_5_sentences": "Hier geht es um das Microsoft 365 Admin Center und um die Geräteverwaltung mit Intune. Themen sind Richtlinien, Compliance-Regeln, Rollen und Bereichsmarkierungen. Das Forum unterstützt Administratoren dabei, Änderungen kontrolliert und nachvollziehbar einzuführen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Microsoft 365 Roadmap, Neuerungen & Änderungen",
+          "slug": "m365-neuerungen",
+          "full_path": "microsoft-365-admin/m365-neuerungen",
+          "description_3_to_5_sentences": "Dieses Forum sammelt Hinweise zu neuen Funktionen, geplanten Änderungen und Einstellungen von Diensten. Mitglieder bewerten die Auswirkungen auf den Arbeitsalltag und teilen Vorbereitungen für Änderungen. Bitte verlinkt stets die offizielle Herstellerquelle.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 5,
+        "title": "Google Workspace",
+        "slug": "google-workspace",
+        "description_one_sentence": "Zusammenarbeit, Administration und Produktivität mit Google Workspace.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Gmail, Kalender & Meet im Alltag",
+          "slug": "workspace-gmail-kalender-meet",
+          "full_path": "google-workspace/workspace-gmail-kalender-meet",
+          "description_3_to_5_sentences": "Dieses Forum behandelt die täglichen Werkzeuge für Kommunikation und Terminplanung. Es geht um Filter, Delegation, Freigaben und effiziente Besprechungen. Mitglieder teilen Routinen, die Zeit sparen und Postfächer übersichtlich halten.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Docs, Sheets, Slides & Drive",
+          "slug": "workspace-docs-sheets-drive",
+          "full_path": "google-workspace/workspace-docs-sheets-drive",
+          "description_3_to_5_sentences": "Hier werden gemeinsame Dokumente, Tabellen und Präsentationen sowie die Ablage in Drive besprochen. Schwerpunkte sind Vorlagen, Formeln, Freigabekonzepte und Versionsverwaltung. Auch der Umstieg von anderen Office-Lösungen wird thematisiert.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Workspace Administration & Sicherheit",
+          "slug": "workspace-admin-sicherheit",
+          "full_path": "google-workspace/workspace-admin-sicherheit",
+          "description_3_to_5_sentences": "Dieses Forum richtet sich an Administratoren, die Nutzer, Gruppen, Organisationseinheiten und Sicherheitsrichtlinien verwalten. Besprochen werden Zwei-Faktor-Anmeldung, Freigaberegeln und Datenverlustprävention. Erfahrungsberichte aus Migrationen und Konsolidierungen sind willkommen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 6,
+        "title": "Amazon Business- & Produktivitätsanwendungen",
+        "slug": "amazon-business-apps",
+        "description_one_sentence": "Business-Anwendungen und KI-Assistenten aus dem Amazon-Umfeld für den Arbeitsalltag.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Amazon Q & KI-Assistenz im Unternehmen",
+          "slug": "amazon-q-assistenz",
+          "full_path": "amazon-business-apps/amazon-q-assistenz",
+          "description_3_to_5_sentences": "Dieses Forum beleuchtet KI-Assistenten von Amazon für Entwicklung und Unternehmenswissen. Diskutiert werden Einsatzszenarien, Datenanbindung und Berechtigungskonzepte. Erfahrungsberichte helfen, Nutzen und Grenzen realistisch einzuschätzen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Amazon Connect & Kundenservice",
+          "slug": "amazon-connect-kundenservice",
+          "full_path": "amazon-business-apps/amazon-connect-kundenservice",
+          "description_3_to_5_sentences": "Hier geht es um Cloud-Kontaktcenter, Rufweiterleitung, Sprachflüsse und Automatisierung im Kundenservice. Mitglieder tauschen sich zu Integration, Qualitätssicherung und Kennzahlen aus. Auch Fragen zum Datenschutz bei Gesprächsaufzeichnungen gehören hierher.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Business Intelligence & Reporting auf AWS",
+          "slug": "amazon-bi-reporting",
+          "full_path": "amazon-business-apps/amazon-bi-reporting",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Dashboards, Berichte und Datenvisualisierung mit den Analysewerkzeugen von AWS. Schwerpunkte sind Datenquellen, Rollenkonzepte und die Weitergabe von Erkenntnissen. Beispiele aus realen Berichten sind ausdrücklich erwünscht.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 7,
+        "title": "Atlassian Cloud – Administration",
+        "slug": "atlassian-cloud-admin",
+        "description_one_sentence": "Organisation, Benutzerverwaltung und Sicherheit in der Atlassian Cloud.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Atlassian Organisation, Sites & Benutzer",
+          "slug": "atlassian-organisation-sites",
+          "full_path": "atlassian-cloud-admin/atlassian-organisation-sites",
+          "description_3_to_5_sentences": "Dieses Forum erklärt den Aufbau von Organisationen, Sites, Produktzugängen und Benutzergruppen. Es hilft bei der Planung von Berechtigungen und der Einbindung externer Mitarbeiter. Fragen zu Domänenverifizierung und Anmeldeverfahren sind hier richtig.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Atlassian Sicherheit & Compliance",
+          "slug": "atlassian-sicherheit-compliance",
+          "full_path": "atlassian-cloud-admin/atlassian-sicherheit-compliance",
+          "description_3_to_5_sentences": "Hier werden Richtlinien für Anmeldung, Datenresidenz, Audit-Protokolle und Datenschutz besprochen. Mitglieder diskutieren, wie sich Sicherheitsvorgaben in der Cloud praktisch umsetzen lassen. Hinweise auf offizielle Dokumentation sind ausdrücklich gewünscht.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Migration von Server & Data Center in die Cloud",
+          "slug": "atlassian-cloud-migration",
+          "full_path": "atlassian-cloud-admin/atlassian-cloud-migration",
+          "description_3_to_5_sentences": "Dieses Forum begleitet Umzüge bestehender Atlassian-Installationen in die Cloud. Besprochen werden Vorbereitung, Bereinigung, Testläufe und Fallstricke. Erfahrungsberichte helfen anderen, ihre Migration besser zu planen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 8,
+        "title": "Jira",
+        "slug": "jira",
+        "description_one_sentence": "Vorgangsverwaltung, Workflows und Projektsteuerung mit Jira.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Jira Grundlagen & Projektkonfiguration",
+          "slug": "jira-grundlagen",
+          "full_path": "jira/jira-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum erklärt Projekttypen, Vorgangstypen, Felder, Bildschirme und Berechtigungsschemata. Einsteiger finden hier Antworten auf typische Konfigurationsfragen. Gute Beispiele zeigen, wie man ein Projekt übersichtlich aufsetzt.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Jira Workflows & Automatisierungsregeln",
+          "slug": "jira-workflows-automatisierung",
+          "full_path": "jira/jira-workflows-automatisierung",
+          "description_3_to_5_sentences": "Hier geht es um Statusmodelle, Übergänge, Bedingungen und die integrierte Automatisierung. Mitglieder teilen Regeln, die manuelle Arbeit reduzieren, und besprechen Fehlerquellen. Bitte beschreibt Auslöser, Bedingung und Aktion so, dass andere sie nachbauen können.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Jira Filter, JQL, Dashboards & Berichte",
+          "slug": "jira-jql-dashboards",
+          "full_path": "jira/jira-jql-dashboards",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich der Suche mit JQL sowie Dashboards und Berichten. Besprochen werden Filter, Kennzahlen und Darstellungen für Teams und Management. Praxisnahe Abfragen und deren Erklärung sind besonders hilfreich.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 9,
+        "title": "Jira Service Management",
+        "slug": "jira-service-management",
+        "description_one_sentence": "IT-Service-Management, Kundenportale und Supportprozesse auf Basis von Jira Service Management.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Service-Projekte, Portale & Anfragetypen",
+          "slug": "jsm-portale-anfragetypen",
+          "full_path": "jira-service-management/jsm-portale-anfragetypen",
+          "description_3_to_5_sentences": "Dieses Forum behandelt die Einrichtung von Service-Projekten, Kundenportalen und Anfragetypen. Im Fokus stehen verständliche Formulare und klare Zuständigkeiten. Mitglieder tauschen sich zu Gestaltung und Benutzerführung aus.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "SLAs, Warteschlangen & Eskalation",
+          "slug": "jsm-sla-warteschlangen",
+          "full_path": "jira-service-management/jsm-sla-warteschlangen",
+          "description_3_to_5_sentences": "Hier werden Service-Level-Vereinbarungen, Warteschlangen und Eskalationsregeln besprochen. Schwerpunkte sind messbare Ziele und transparente Abläufe. Das Forum hilft, Supportprozesse zuverlässig und nachvollziehbar zu steuern.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Incident-, Problem- & Change-Management",
+          "slug": "jsm-incident-problem-change",
+          "full_path": "jira-service-management/jsm-incident-problem-change",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich den klassischen ITSM-Prozessen und deren Umsetzung in der Cloud. Diskutiert werden Vorlagen, Freigabeverfahren und Nachbereitung von Störungen. Praxisberichte aus IT-Abteilungen sind willkommen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 10,
+        "title": "Confluence",
+        "slug": "confluence",
+        "description_one_sentence": "Wissensmanagement, Dokumentation und Teamseiten mit Confluence.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Confluence Spaces, Seiten & Vorlagen",
+          "slug": "confluence-spaces-vorlagen",
+          "full_path": "confluence/confluence-spaces-vorlagen",
+          "description_3_to_5_sentences": "Dieses Forum behandelt die Gestaltung von Bereichen, Seitenstrukturen und Vorlagen. Es hilft, Wissen auffindbar und einheitlich zu dokumentieren. Mitglieder teilen Vorlagen für Besprechungsnotizen, Entscheidungen und Anleitungen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Confluence Makros, Datenbanken & Whiteboards",
+          "slug": "confluence-makros-datenbanken",
+          "full_path": "confluence/confluence-makros-datenbanken",
+          "description_3_to_5_sentences": "Hier werden Makros, Tabellen, Datenbanken und Whiteboards besprochen. Schwerpunkte sind die Darstellung von Daten und die Zusammenarbeit in Echtzeit. Beispiele mit kurzer Erklärung helfen anderen beim Nachbauen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Confluence & Jira im Zusammenspiel",
+          "slug": "confluence-jira-integration",
+          "full_path": "confluence/confluence-jira-integration",
+          "description_3_to_5_sentences": "Dieses Forum zeigt, wie sich Dokumentation und Vorgangsverwaltung sinnvoll verbinden lassen. Besprochen werden Verlinkungen, eingebettete Berichte und gemeinsame Arbeitsabläufe. So entsteht ein durchgängiger Weg von der Idee bis zur Umsetzung.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 11,
+        "title": "Bitbucket",
+        "slug": "bitbucket",
+        "description_one_sentence": "Quellcodeverwaltung, Pull Requests und Pipelines mit Bitbucket Cloud.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Bitbucket Repositories & Workflows",
+          "slug": "bitbucket-repositories",
+          "full_path": "bitbucket/bitbucket-repositories",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Repositories, Branching-Modelle und Berechtigungen in Bitbucket. Mitglieder diskutieren sinnvolle Verzweigungsstrategien und Regeln für Zusammenführungen. Einsteiger finden hier Hilfe bei den ersten Schritten.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Bitbucket Pipelines & CI/CD",
+          "slug": "bitbucket-pipelines",
+          "full_path": "bitbucket/bitbucket-pipelines",
+          "description_3_to_5_sentences": "Hier geht es um Build- und Deployment-Pipelines, Caching, Umgebungsvariablen und Laufzeitumgebungen. Besprochen werden Fehlersuche und Laufzeitoptimierung. Bitte entfernt Zugangsdaten aus Konfigurationsbeispielen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Pull Requests, Code-Review & Qualität",
+          "slug": "bitbucket-pull-requests-review",
+          "full_path": "bitbucket/bitbucket-pull-requests-review",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich einer guten Review-Kultur, Prüfregeln und Qualitätssicherung. Diskutiert werden Checklisten, Automatisierung und die Anbindung an Jira. Ziel ist, Änderungen nachvollziehbar und sicher in den Hauptzweig zu bringen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 12,
+        "title": "Atlassian Rovo & KI in Atlassian",
+        "slug": "atlassian-rovo-ki",
+        "description_one_sentence": "KI-gestützte Suche, Agenten und Assistenz innerhalb der Atlassian-Produkte.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Rovo Suche & Wissensassistenz",
+          "slug": "rovo-suche-wissen",
+          "full_path": "atlassian-rovo-ki/rovo-suche-wissen",
+          "description_3_to_5_sentences": "Dieses Forum behandelt die Suche über verbundene Anwendungen und den Einsatz von KI-Assistenz für Unternehmenswissen. Schwerpunkte sind Datenquellen, Berechtigungen und die Qualität der Antworten. Mitglieder teilen, wie sie Wissen für Teams auffindbar machen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Rovo Agenten & Automatisierung",
+          "slug": "rovo-agenten-automatisierung",
+          "full_path": "atlassian-rovo-ki/rovo-agenten-automatisierung",
+          "description_3_to_5_sentences": "Hier werden eigene Agenten, Anweisungen und Einbindung in Arbeitsabläufe besprochen. Diskutiert werden sinnvolle Aufgabenzuschnitte und Kontrolle durch Menschen. Praxisbeispiele helfen, Potenziale und Grenzen zu erkennen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "KI in Jira & Confluence im Alltag",
+          "slug": "atlassian-ki-alltag",
+          "full_path": "atlassian-rovo-ki/atlassian-ki-alltag",
+          "description_3_to_5_sentences": "Dieses Forum sammelt Erfahrungen mit KI-Funktionen in Vorgängen und Dokumentation. Besprochen werden Zusammenfassungen, Textvorschläge und Automatisierungen. Bitte benennt stets, welche Daten verarbeitet werden und wie der Datenschutz geregelt ist.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 13,
+        "title": "Atlassian Apps, Forge & Marketplace",
+        "slug": "atlassian-forge-marketplace",
+        "description_one_sentence": "Entwicklung, Veröffentlichung und Einsatz von Apps für Atlassian Cloud.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Forge App-Entwicklung",
+          "slug": "forge-app-entwicklung",
+          "full_path": "atlassian-forge-marketplace/forge-app-entwicklung",
+          "description_3_to_5_sentences": "Dieses Forum richtet sich an Entwickler, die Apps auf der Forge-Plattform bauen. Themen sind Manifest, Module, Berechtigungen, Speicher und Bereitstellung. Codebeispiele und Lösungen für typische Fehlermeldungen sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Marketplace-Apps auswählen & bewerten",
+          "slug": "atlassian-marketplace-apps",
+          "full_path": "atlassian-forge-marketplace/atlassian-marketplace-apps",
+          "description_3_to_5_sentences": "Hier diskutieren Mitglieder, welche Erweiterungen für Jira, Confluence und Bitbucket sinnvoll sind. Im Mittelpunkt stehen Funktionsumfang, Datenschutz und Wartung. Bitte begründet Empfehlungen sachlich und nennt eure Einsatzszenarien.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "App-Sicherheit, Datenschutz & Veröffentlichung",
+          "slug": "atlassian-app-sicherheit",
+          "full_path": "atlassian-forge-marketplace/atlassian-app-sicherheit",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Sicherheitsanforderungen, Datenverarbeitung und Veröffentlichungsprozessen für Apps. Besprochen werden Prüfverfahren, Transparenz gegenüber Kunden und sichere Entwicklung. Es unterstützt Anbieter dabei, Vertrauen aufzubauen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 14,
+        "title": "Slack",
+        "slug": "slack",
+        "description_one_sentence": "Kommunikation, Workflows und Integrationen in Slack.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Slack Grundlagen & Teamkommunikation",
+          "slug": "slack-grundlagen",
+          "full_path": "slack/slack-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Kanäle, Threads, Benachrichtigungen und Kommunikationsregeln. Es hilft Teams, Nachrichten übersichtlich zu halten und Unterbrechungen zu reduzieren. Mitglieder teilen bewährte Kanalstrukturen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Slack Workflows & Automatisierung",
+          "slug": "slack-workflows",
+          "full_path": "slack/slack-workflows",
+          "description_3_to_5_sentences": "Hier werden Workflow-Builder, Formulare und automatische Abläufe besprochen. Schwerpunkte sind wiederkehrende Aufgaben wie Genehmigungen und Statusmeldungen. Beispiele mit Auslöser und Ergebnis sind besonders hilfreich.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Slack Apps, Bots & API",
+          "slug": "slack-apps-bots-api",
+          "full_path": "slack/slack-apps-bots-api",
+          "description_3_to_5_sentences": "Dieses Forum richtet sich an Entwickler, die eigene Apps, Bots und Integrationen bauen. Themen sind Authentifizierung, Ereignisse, Befehle und Rate Limits. Bitte veröffentlicht keine Tokens oder geheimen Schlüssel.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 15,
+        "title": "Microsoft Teams",
+        "slug": "microsoft-teams",
+        "description_one_sentence": "Zusammenarbeit, Besprechungen und Anwendungen in Microsoft Teams.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Teams Besprechungen, Chat & Kanäle",
+          "slug": "teams-besprechungen-chat",
+          "full_path": "microsoft-teams/teams-besprechungen-chat",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Besprechungen, Chats, Kanäle und Benachrichtigungen. Es hilft, Zusammenarbeit klar zu strukturieren und Besprechungen effizient zu gestalten. Mitglieder teilen Vorgehen für hybride Teams.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Teams Apps, Tabs & Bots",
+          "slug": "teams-apps-tabs-bots",
+          "full_path": "microsoft-teams/teams-apps-tabs-bots",
+          "description_3_to_5_sentences": "Hier geht es um die Erweiterung von Teams durch Apps, Tabs und Bots. Besprochen werden Entwicklung, Bereitstellung und Berechtigungen. Praxisbeispiele für interne Werkzeuge sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Teams Administration & Richtlinien",
+          "slug": "teams-administration-richtlinien",
+          "full_path": "microsoft-teams/teams-administration-richtlinien",
+          "description_3_to_5_sentences": "Dieses Forum richtet sich an Administratoren, die Richtlinien, Teamerstellung und Gastzugriff steuern. Diskutiert werden Lebenszyklus, Benennung und Governance. Ziel ist eine übersichtliche und sichere Teams-Umgebung.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 16,
+        "title": "SharePoint & OneDrive",
+        "slug": "sharepoint-onedrive",
+        "description_one_sentence": "Dokumentenablage, Intranet und Dateisynchronisierung im Microsoft-Umfeld.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "SharePoint Sites, Listen & Bibliotheken",
+          "slug": "sharepoint-sites-listen",
+          "full_path": "sharepoint-onedrive/sharepoint-sites-listen",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Websites, Listen, Bibliotheken und Metadaten. Schwerpunkte sind eine klare Informationsarchitektur und gute Auffindbarkeit. Mitglieder teilen Strukturen, die sich im Alltag bewährt haben.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "SharePoint Berechtigungen & Governance",
+          "slug": "sharepoint-berechtigungen",
+          "full_path": "sharepoint-onedrive/sharepoint-berechtigungen",
+          "description_3_to_5_sentences": "Hier werden Freigaben, Gruppen, Vererbung und externer Zugriff besprochen. Im Mittelpunkt stehen das Prinzip der minimalen Rechte und nachvollziehbare Kontrolle. Das Forum hilft, Berechtigungschaos zu vermeiden.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "OneDrive Synchronisierung & Dateiverwaltung",
+          "slug": "onedrive-synchronisierung",
+          "full_path": "sharepoint-onedrive/onedrive-synchronisierung",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Synchronisierung, Ordnerumleitung, Wiederherstellung und Speicherverwaltung. Besprochen werden typische Fehlerbilder und deren Behebung. Auch Tipps für den sicheren Umgang mit großen Dateimengen sind willkommen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 17,
+        "title": "Outlook, Exchange & Kalender",
+        "slug": "outlook-exchange",
+        "description_one_sentence": "E-Mail, Termine und Postfachverwaltung mit Outlook und Exchange Online.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Outlook Produktivität, Regeln & Suche",
+          "slug": "outlook-produktivitaet",
+          "full_path": "outlook-exchange/outlook-produktivitaet",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Regeln, Kategorien, Suchordner und effiziente Postfachorganisation. Es hilft, die Flut an Nachrichten zu bewältigen. Mitglieder teilen ihre Routinen und Schnelltipps.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Exchange Online Administration",
+          "slug": "exchange-online-admin",
+          "full_path": "outlook-exchange/exchange-online-admin",
+          "description_3_to_5_sentences": "Hier geht es um Postfächer, Transportregeln, Freigaben und Aufbewahrung. Besprochen werden Konfiguration, Fehlersuche und Migration. Ein Schwerpunkt liegt auf sicherem und nachvollziehbarem Mailbetrieb.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "E-Mail-Authentifizierung: SPF, DKIM & DMARC",
+          "slug": "email-authentifizierung",
+          "full_path": "outlook-exchange/email-authentifizierung",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich der Absicherung von Domains gegen Missbrauch und der Zustellbarkeit von Nachrichten. Diskutiert werden schrittweise Einführung, Überwachung und typische Fehler. Erfahrungsberichte zu Hostern und Clouddiensten sind willkommen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 18,
+        "title": "Office-Apps: Word, Excel, PowerPoint & OneNote",
+        "slug": "office-apps",
+        "description_one_sentence": "Produktivität mit den Microsoft-Office-Anwendungen in der Cloud.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Excel Formeln, Power Query & Automatisierung",
+          "slug": "excel-formeln-power-query",
+          "full_path": "office-apps/excel-formeln-power-query",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Formeln, Tabellen, Power Query und Automatisierung in Excel. Besprochen werden Lösungswege für Auswertungen und Datenbereinigung. Bitte beschreibt Ausgangsdaten und gewünschtes Ergebnis möglichst genau.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Word & PowerPoint: Vorlagen, Design & Zusammenarbeit",
+          "slug": "word-powerpoint-vorlagen",
+          "full_path": "office-apps/word-powerpoint-vorlagen",
+          "description_3_to_5_sentences": "Hier geht es um professionelle Dokumente und Präsentationen, von Vorlagen bis zu gemeinsamer Bearbeitung. Schwerpunkte sind Formatvorlagen, Layout und Barrierefreiheit. Mitglieder teilen Vorgehensweisen für konsistente Ergebnisse.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "OneNote, Loop & Notizen im Team",
+          "slug": "onenote-loop-notizen",
+          "full_path": "office-apps/onenote-loop-notizen",
+          "description_3_to_5_sentences": "Dieses Forum behandelt digitale Notizen und gemeinsam genutzte Arbeitsbereiche. Diskutiert werden Strukturierung, Vorlagen und Einsatz in Projekten. Praxisbeispiele zeigen, wie Wissen im Team lebendig bleibt.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 19,
+        "title": "GitHub",
+        "slug": "github",
+        "description_one_sentence": "Zusammenarbeit, Automatisierung und Sicherheit auf GitHub.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "GitHub Grundlagen, Organisationen & Repositories",
+          "slug": "github-grundlagen",
+          "full_path": "github/github-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum erklärt Repositories, Organisationen, Teams und Berechtigungen. Einsteiger finden Hilfe bei ersten Schritten und Konventionen. Besprochen werden auch Branch-Schutzregeln und gute Projektstrukturen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "GitHub Actions & Automatisierung",
+          "slug": "github-actions",
+          "full_path": "github/github-actions",
+          "description_3_to_5_sentences": "Hier geht es um Workflows, Runner, Geheimnisse und wiederverwendbare Abläufe. Besprochen werden Fehlersuche, Laufzeit und sichere Konfiguration. Bitte veröffentlicht keine geheimen Werte in Beispielen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "GitHub Copilot & Entwicklerproduktivität",
+          "slug": "github-copilot",
+          "full_path": "github/github-copilot",
+          "description_3_to_5_sentences": "Dieses Forum behandelt den Einsatz von KI-Assistenz beim Programmieren. Diskutiert werden Arbeitsweisen, Qualitätssicherung und Grenzen der Vorschläge. Mitglieder teilen, wie sie generierten Code prüfen und sicher einsetzen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 20,
+        "title": "GitLab",
+        "slug": "gitlab",
+        "description_one_sentence": "Quellcodeverwaltung, CI/CD und DevSecOps mit GitLab.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "GitLab Grundlagen & Projektverwaltung",
+          "slug": "gitlab-grundlagen",
+          "full_path": "gitlab/gitlab-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Gruppen, Projekte, Merge Requests und Berechtigungen. Es unterstützt Einsteiger und Umsteiger bei der Organisation ihrer Projekte. Mitglieder tauschen Erfahrungen zu Selbstbetrieb und Cloud-Nutzung aus.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "GitLab CI/CD Pipelines & Runner",
+          "slug": "gitlab-ci-cd",
+          "full_path": "gitlab/gitlab-ci-cd",
+          "description_3_to_5_sentences": "Hier werden Pipeline-Konfigurationen, Runner, Artefakte und Umgebungen besprochen. Schwerpunkte sind Stabilität, Geschwindigkeit und Wiederverwendbarkeit. Beispiele mit kommentierter Konfiguration sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "GitLab Sicherheit & DevSecOps",
+          "slug": "gitlab-devsecops",
+          "full_path": "gitlab/gitlab-devsecops",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Sicherheitsprüfungen, Abhängigkeitsanalysen und Richtlinien in der Lieferkette. Diskutiert werden sinnvolle Prüfschritte und der Umgang mit Befunden. Ziel ist, Sicherheit früh in den Entwicklungsprozess einzubinden.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 21,
+        "title": "DevOps & CI/CD Praxis",
+        "slug": "devops-ci-cd",
+        "description_one_sentence": "Plattformübergreifende Methoden für Build, Test und Auslieferung.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Pipeline-Design & Release-Strategien",
+          "slug": "pipeline-design-releases",
+          "full_path": "devops-ci-cd/pipeline-design-releases",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Aufbau und Gestaltung von Auslieferungsprozessen. Besprochen werden Blue-Green-Bereitstellung, Feature-Schalter und Rückrollverfahren. Mitglieder vergleichen Strategien für unterschiedliche Teamgrößen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Testautomatisierung & Qualitätssicherung",
+          "slug": "testautomatisierung-qualitaet",
+          "full_path": "devops-ci-cd/testautomatisierung-qualitaet",
+          "description_3_to_5_sentences": "Hier geht es um automatisierte Tests, Testdaten und Qualitätskennzahlen. Diskutiert werden sinnvolle Testpyramiden und stabile Testumgebungen. Praxisberichte helfen, Testaufwand und Nutzen abzuwägen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Plattform Engineering & Entwicklerportale",
+          "slug": "plattform-engineering",
+          "full_path": "devops-ci-cd/plattform-engineering",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich internen Entwicklerplattformen und wiederverwendbaren Bausteinen. Besprochen werden Self-Service, Standards und Betriebsmodelle. Ziel ist, Teams schneller und sicherer arbeiten zu lassen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 22,
+        "title": "Infrastructure as Code",
+        "slug": "infrastructure-as-code",
+        "description_one_sentence": "Infrastruktur als versionierter, wiederholbarer Code.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Terraform & OpenTofu",
+          "slug": "terraform-opentofu",
+          "full_path": "infrastructure-as-code/terraform-opentofu",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Module, Zustandsverwaltung und Aufbau großer Konfigurationen. Besprochen werden Fehlersuche, Testverfahren und Teamarbeit. Mitglieder teilen Muster für mehrere Umgebungen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "AWS CloudFormation, CDK & Azure Bicep",
+          "slug": "cloudformation-cdk-bicep",
+          "full_path": "infrastructure-as-code/cloudformation-cdk-bicep",
+          "description_3_to_5_sentences": "Hier werden native Werkzeuge der Cloud-Anbieter verglichen und besprochen. Schwerpunkte sind Vorlagen, Parameter und sichere Bereitstellung. Erfahrungsberichte helfen bei der Werkzeugwahl.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Konfigurationsmanagement & GitOps",
+          "slug": "gitops-konfigurationsmanagement",
+          "full_path": "infrastructure-as-code/gitops-konfigurationsmanagement",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich deklarativen Abläufen, Abweichungserkennung und Änderungsfreigaben über Versionskontrolle. Diskutiert werden Werkzeuge, Rollen und Nachvollziehbarkeit. Ziel sind reproduzierbare und auditierbare Umgebungen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 23,
+        "title": "Container, Kubernetes & Cloud-Native",
+        "slug": "container-kubernetes",
+        "description_one_sentence": "Containerisierte Anwendungen und moderne Betriebsmodelle.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Docker & Container-Grundlagen",
+          "slug": "docker-container-grundlagen",
+          "full_path": "container-kubernetes/docker-container-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum erklärt Images, Container, Netzwerke und Speicher. Einsteiger erhalten Hilfe bei Dockerfiles und lokalen Entwicklungsumgebungen. Besprochen werden auch Grundlagen sicherer Images.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Kubernetes: EKS, AKS & GKE",
+          "slug": "kubernetes-eks-aks-gke",
+          "full_path": "container-kubernetes/kubernetes-eks-aks-gke",
+          "description_3_to_5_sentences": "Hier werden verwaltete Kubernetes-Dienste der großen Anbieter verglichen und besprochen. Themen sind Betrieb, Skalierung, Netzwerk und Aktualisierung. Mitglieder teilen Erfahrungen aus Produktionsumgebungen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Helm, Service Mesh & Cluster-Sicherheit",
+          "slug": "helm-service-mesh-sicherheit",
+          "full_path": "container-kubernetes/helm-service-mesh-sicherheit",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Paketierung, Kommunikation zwischen Diensten und Härtung von Clustern. Besprochen werden Richtlinien, Geheimnisse und Zugriffskontrolle. Ziel ist ein nachvollziehbarer und sicherer Clusterbetrieb.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 24,
+        "title": "Serverless & Cloud-Architektur",
+        "slug": "serverless-architektur",
+        "description_one_sentence": "Entwurfsmuster und Entscheidungen für moderne Cloud-Anwendungen.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Serverlose Muster & Ereignisarchitekturen",
+          "slug": "serverless-muster",
+          "full_path": "serverless-architektur/serverless-muster",
+          "description_3_to_5_sentences": "Dieses Forum behandelt ereignisgesteuerte Entwürfe, Warteschlangen und Orchestrierung. Besprochen werden Vor- und Nachteile gegenüber klassischen Servern. Beispiele aus Produktivsystemen helfen bei der Einordnung.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Microservices, Domänen & Schnittstellen",
+          "slug": "microservices-domaenen",
+          "full_path": "serverless-architektur/microservices-domaenen",
+          "description_3_to_5_sentences": "Hier geht es um Schnitt von Diensten, Datenhoheit und Kommunikation. Diskutiert werden Konsistenz, Versionierung und Betrieb. Mitglieder teilen auch Erfahrungen mit Rückschritten zu einfacheren Architekturen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Multi-Cloud & Anbieterunabhängigkeit",
+          "slug": "multi-cloud-strategie",
+          "full_path": "serverless-architektur/multi-cloud-strategie",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Strategien für mehrere Cloud-Anbieter und dem Umgang mit Abhängigkeiten. Besprochen werden Kosten, Komplexität und Portabilität. Ziel ist eine nüchterne, praxisnahe Abwägung.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 25,
+        "title": "APIs, Webhooks & Schnittstellen",
+        "slug": "apis-webhooks",
+        "description_one_sentence": "Entwurf, Absicherung und Nutzung von Schnittstellen.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "REST-APIs, OpenAPI & Design",
+          "slug": "rest-api-openapi",
+          "full_path": "apis-webhooks/rest-api-openapi",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Schnittstellenentwurf, Versionierung und Dokumentation. Besprochen werden Benennung, Fehlerbehandlung und Seitenumbruch. Mitglieder teilen Richtlinien für konsistente APIs.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Webhooks, Ereignisse & Zuverlässigkeit",
+          "slug": "webhooks-ereignisse",
+          "full_path": "apis-webhooks/webhooks-ereignisse",
+          "description_3_to_5_sentences": "Hier geht es um Signaturprüfung, Wiederholungen und idempotente Verarbeitung. Diskutiert werden sichere Empfänger und Fehleranalyse. Praxisbeispiele aus verschiedenen Plattformen sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "OAuth, Tokens & API-Sicherheit",
+          "slug": "oauth-tokens-api-sicherheit",
+          "full_path": "apis-webhooks/oauth-tokens-api-sicherheit",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Authentifizierung, Autorisierung und sicherem Umgang mit Zugangsdaten. Besprochen werden Gültigkeit, Rotation und minimale Rechte. Bitte teilt niemals echte Tokens oder Schlüssel.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 26,
+        "title": "Power Automate",
+        "slug": "power-automate",
+        "description_one_sentence": "Automatisierte Arbeitsabläufe mit Power Automate.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Power Automate Grundlagen & Cloud-Flows",
+          "slug": "power-automate-grundlagen",
+          "full_path": "power-automate/power-automate-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum erklärt Auslöser, Aktionen, Bedingungen und Schleifen. Einsteiger finden Hilfe beim Aufbau erster Abläufe. Mitglieder teilen einfache, nützliche Vorlagen für den Büroalltag.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Genehmigungen, Formulare & Teams-Workflows",
+          "slug": "power-automate-genehmigungen",
+          "full_path": "power-automate/power-automate-genehmigungen",
+          "description_3_to_5_sentences": "Hier werden Genehmigungsprozesse, Formulare und Benachrichtigungen in Teams und Outlook besprochen. Schwerpunkte sind klare Zuständigkeiten und Nachvollziehbarkeit. Beispiele mit Ablaufbeschreibung sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Power Automate Desktop, Fehlerbehandlung & Governance",
+          "slug": "power-automate-desktop-governance",
+          "full_path": "power-automate/power-automate-desktop-governance",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Desktop-Abläufen, Fehlerbehandlung und Verwaltung von Umgebungen. Diskutiert werden Lizenzen, Verbindungen und Datenverlustrichtlinien. Ziel sind stabile und kontrollierbare Automatisierungen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 27,
+        "title": "Power Apps & Dataverse",
+        "slug": "power-apps-dataverse",
+        "description_one_sentence": "Low-Code-Anwendungen und Datenmodelle mit der Power Platform.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Canvas-Apps & Benutzeroberflächen",
+          "slug": "power-apps-canvas",
+          "full_path": "power-apps-dataverse/power-apps-canvas",
+          "description_3_to_5_sentences": "Dieses Forum behandelt den Entwurf von Canvas-Apps, Formeln und Bedienkonzepten. Besprochen werden Leistung, Barrierefreiheit und Wiederverwendung. Mitglieder teilen Komponenten und Gestaltungsmuster.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Model-driven Apps & Dataverse-Modellierung",
+          "slug": "power-apps-model-driven",
+          "full_path": "power-apps-dataverse/power-apps-model-driven",
+          "description_3_to_5_sentences": "Hier geht es um Tabellen, Beziehungen, Sicherheitsrollen und Geschäftsregeln. Diskutiert werden saubere Datenmodelle und Berechtigungen. Das Forum hilft, Anwendungen wartbar aufzubauen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Power Platform ALM & Lösungsverwaltung",
+          "slug": "power-platform-alm",
+          "full_path": "power-apps-dataverse/power-platform-alm",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Lösungen, Umgebungen und Bereitstellungsprozessen. Besprochen werden Versionierung, Tests und Übergabe in die Produktion. Ziel ist ein professioneller Lebenszyklus für Low-Code-Anwendungen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 28,
+        "title": "Power BI & Datenvisualisierung",
+        "slug": "power-bi",
+        "description_one_sentence": "Datenmodelle, Berichte und Dashboards mit Power BI.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Power BI Einstieg & Berichtsgestaltung",
+          "slug": "power-bi-einstieg",
+          "full_path": "power-bi/power-bi-einstieg",
+          "description_3_to_5_sentences": "Dieses Forum erklärt Datenimport, Visualisierungen und Gestaltung verständlicher Berichte. Einsteiger finden Hilfe bei ersten Dashboards. Mitglieder teilen Gestaltungsprinzipien für klare Aussagen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "DAX, Datenmodelle & Performance",
+          "slug": "power-bi-dax-modelle",
+          "full_path": "power-bi/power-bi-dax-modelle",
+          "description_3_to_5_sentences": "Hier werden Kennzahlenberechnungen, Sternschemata und Abfrageoptimierung besprochen. Schwerpunkte sind korrekte Ergebnisse und schnelle Berichte. Beispiele mit Beschreibung des Datenmodells sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Power BI Service, Freigabe & Governance",
+          "slug": "power-bi-service-governance",
+          "full_path": "power-bi/power-bi-service-governance",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Arbeitsbereiche, Aktualisierung, Rollen und Zeilensicherheit. Diskutiert werden sichere Freigabe und Verwaltung im Unternehmen. Ziel ist, Daten sinnvoll und kontrolliert bereitzustellen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 29,
+        "title": "Microsoft Copilot & Copilot Studio",
+        "slug": "microsoft-copilot",
+        "description_one_sentence": "KI-Assistenz und eigene Agenten im Microsoft-Umfeld.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Microsoft 365 Copilot im Arbeitsalltag",
+          "slug": "m365-copilot-alltag",
+          "full_path": "microsoft-copilot/m365-copilot-alltag",
+          "description_3_to_5_sentences": "Dieses Forum sammelt Erfahrungen mit KI-Assistenz in Textverarbeitung, Tabellen, Präsentationen und Besprechungen. Besprochen werden wirksame Anfragen und realistische Erwartungen. Mitglieder teilen Anwendungsfälle mit messbarem Nutzen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Copilot Studio: Agenten & Themen",
+          "slug": "copilot-studio-agenten",
+          "full_path": "microsoft-copilot/copilot-studio-agenten",
+          "description_3_to_5_sentences": "Hier geht es um den Bau eigener Agenten mit Wissensquellen, Aktionen und Auslösern. Diskutiert werden Aufbau, Tests und Veröffentlichung. Praxisbeispiele helfen, Fehler frühzeitig zu vermeiden.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Copilot Governance, Datenschutz & Berechtigungen",
+          "slug": "copilot-governance",
+          "full_path": "microsoft-copilot/copilot-governance",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich sicherer Einführung und Steuerung von KI-Assistenz. Besprochen werden Berechtigungen, Schutz vertraulicher Inhalte und Nachweise. Ziel ist ein verantwortungsvoller und rechtskonformer Einsatz.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 30,
+        "title": "Gemini & Google KI",
+        "slug": "gemini-google-ki",
+        "description_one_sentence": "Generative KI und Werkzeuge aus dem Google-Umfeld.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Gemini im Alltag & in Workspace",
+          "slug": "gemini-alltag-workspace",
+          "full_path": "gemini-google-ki/gemini-alltag-workspace",
+          "description_3_to_5_sentences": "Dieses Forum behandelt den Einsatz von Gemini in Dokumenten, E-Mails und Besprechungen. Besprochen werden Anfragen, Qualität der Ergebnisse und Grenzen. Mitglieder teilen erprobte Arbeitsweisen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Vertex AI & KI-Entwicklung auf Google Cloud",
+          "slug": "vertex-ai-entwicklung",
+          "full_path": "gemini-google-ki/vertex-ai-entwicklung",
+          "description_3_to_5_sentences": "Hier geht es um Modelle, Bewertung, Bereitstellung und Anbindung an eigene Daten. Diskutiert werden Architektur, Kosten und Betrieb. Beispiele mit Code sind willkommen, sofern keine Zugangsdaten enthalten sind.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Gemini API, Agenten & Automatisierung",
+          "slug": "gemini-api-agenten",
+          "full_path": "gemini-google-ki/gemini-api-agenten",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich der Nutzung der Schnittstelle, Werkzeugaufrufen und Agenten-Abläufen. Besprochen werden Eingabegestaltung, Kontext und sichere Anbindung. Ziel ist, belastbare KI-Anwendungen zu entwickeln.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 31,
+        "title": "Amazon Bedrock & KI auf AWS",
+        "slug": "aws-ki-bedrock",
+        "description_one_sentence": "Generative KI und maschinelles Lernen in der Amazon-Cloud.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Amazon Bedrock & Foundation Models",
+          "slug": "bedrock-foundation-models",
+          "full_path": "aws-ki-bedrock/bedrock-foundation-models",
+          "description_3_to_5_sentences": "Dieses Forum behandelt den Zugriff auf Modelle, Leitplanken und Anbindung eigener Daten. Besprochen werden Auswahl, Kosten und Qualität. Mitglieder vergleichen Einsatzszenarien und Erfahrungen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "SageMaker & Machine-Learning-Betrieb",
+          "slug": "sagemaker-ml-betrieb",
+          "full_path": "aws-ki-bedrock/sagemaker-ml-betrieb",
+          "description_3_to_5_sentences": "Hier geht es um Training, Bereitstellung und Überwachung von Modellen. Diskutiert werden Pipelines, Versionierung und Kosten. Das Forum richtet sich an Datenwissenschaftler und Ingenieure.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "RAG, Wissensdatenbanken & KI-Agenten auf AWS",
+          "slug": "aws-rag-agenten",
+          "full_path": "aws-ki-bedrock/aws-rag-agenten",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Abrufverfahren, Vektorspeichern und agentischen Abläufen. Besprochen werden Datenaufbereitung, Antwortqualität und Sicherheit. Praxisberichte helfen bei der Architekturwahl.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 32,
+        "title": "Azure AI & Microsoft KI-Dienste",
+        "slug": "azure-ai",
+        "description_one_sentence": "KI-Dienste und Modelle in der Microsoft-Cloud.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Azure OpenAI & Modellnutzung",
+          "slug": "azure-openai-modelle",
+          "full_path": "azure-ai/azure-openai-modelle",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Bereitstellung, Kontingente und sichere Nutzung von Sprachmodellen in Azure. Besprochen werden Kosten, Latenz und Inhaltsfilter. Mitglieder teilen Erfahrungen aus Projekten.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Azure AI Search, RAG & Wissensanbindung",
+          "slug": "azure-ai-search-rag",
+          "full_path": "azure-ai/azure-ai-search-rag",
+          "description_3_to_5_sentences": "Hier geht es um Indizes, Vektorsuche und Anbindung eigener Dokumente an KI-Anwendungen. Diskutiert werden Datenqualität und Berechtigungen. Beispiele mit Architekturskizze sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Azure KI-Agenten & Orchestrierung",
+          "slug": "azure-ki-agenten",
+          "full_path": "azure-ai/azure-ki-agenten",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Agenten, Werkzeugen und Orchestrierung in Azure. Besprochen werden Aufbau, Tests und Überwachung. Ziel ist, Agenten kontrolliert und nachvollziehbar zu betreiben.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 33,
+        "title": "KI-Agenten & Agentic Workflows",
+        "slug": "ki-agenten",
+        "description_one_sentence": "Autonome und halbautonome KI-Systeme, die Aufgaben planen und ausführen.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Agenten-Architekturen & Frameworks",
+          "slug": "agenten-architekturen",
+          "full_path": "ki-agenten/agenten-architekturen",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Planung, Gedächtnis, Werkzeuge und Zusammenspiel mehrerer Agenten. Besprochen werden Frameworks und Entwurfsmuster. Mitglieder vergleichen Ansätze anhand konkreter Aufgaben.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Agenten-Sicherheit, Kontrolle & Freigaben",
+          "slug": "agenten-sicherheit",
+          "full_path": "ki-agenten/agenten-sicherheit",
+          "description_3_to_5_sentences": "Hier geht es um minimale Rechte, Freigabeschritte durch Menschen und Protokollierung. Diskutiert werden Risiken wie Prompt-Injection und unbeabsichtigte Aktionen. Ziel ist ein sicherer Einsatz in Unternehmensumgebungen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Praxisprojekte & Agenten-Vorlagen",
+          "slug": "agenten-praxisprojekte",
+          "full_path": "ki-agenten/agenten-praxisprojekte",
+          "description_3_to_5_sentences": "Dieses Forum sammelt funktionierende Beispiele und wiederverwendbare Vorlagen. Mitglieder beschreiben Aufgabe, Aufbau und Ergebnis. Auch gescheiterte Versuche sind willkommen, da sie anderen Zeit sparen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 34,
+        "title": "Model Context Protocol (MCP) & Connectors",
+        "slug": "mcp-connectors",
+        "description_one_sentence": "Anbindung von KI-Clients an Werkzeuge und Datenquellen über MCP und Konnektoren.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "MCP Grundlagen & Server-Entwicklung",
+          "slug": "mcp-grundlagen",
+          "full_path": "mcp-connectors/mcp-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum erklärt das Protokoll, Werkzeuge, Ressourcen und den Aufbau eigener Server. Einsteiger finden Hilfe bei ersten Implementierungen. Besprochen werden auch Transportarten und Tests.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "MCP-Sicherheit, Authentifizierung & Berechtigungen",
+          "slug": "mcp-sicherheit",
+          "full_path": "mcp-connectors/mcp-sicherheit",
+          "description_3_to_5_sentences": "Hier geht es um Zugriffskontrolle, Token-Verwaltung und den Schutz vor Missbrauch. Diskutiert werden nur lesende versus schreibende Werkzeuge und Freigabeprozesse. Bitte teilt niemals echte Zugangsdaten.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Connector-Katalog, Bewertung & Empfehlungen",
+          "slug": "mcp-connector-katalog",
+          "full_path": "mcp-connectors/mcp-connector-katalog",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich der Auswahl und Bewertung von Konnektoren und Servern. Besprochen werden Qualität, Pflege und Datenschutz. Mitglieder teilen Empfehlungen mit nachvollziehbarer Begründung.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 35,
+        "title": "AI-Automation & No-Code-Workflows",
+        "slug": "ai-automation-no-code",
+        "description_one_sentence": "Automatisierung von Geschäftsprozessen mit KI und No-Code-Werkzeugen.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "KI-gestützte Prozessautomatisierung",
+          "slug": "ki-prozessautomatisierung",
+          "full_path": "ai-automation-no-code/ki-prozessautomatisierung",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Klassifizierung, Zusammenfassung und Datenextraktion in automatisierten Abläufen. Besprochen werden Qualität, Kosten und Kontrollpunkte. Mitglieder teilen Fälle aus Verwaltung, Vertrieb und Support.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Workflow-Vorlagen & Best Practices",
+          "slug": "workflow-vorlagen",
+          "full_path": "ai-automation-no-code/workflow-vorlagen",
+          "description_3_to_5_sentences": "Hier werden bewährte Abläufe gesammelt und dokumentiert. Schwerpunkte sind Lesbarkeit, Fehlerbehandlung und Wartung. Vorlagen sollten Zweck, Voraussetzungen und Grenzen benennen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "ROI, Risiken & Einführung von Automatisierung",
+          "slug": "automatisierung-roi-risiken",
+          "full_path": "ai-automation-no-code/automatisierung-roi-risiken",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Nutzenbewertung, Änderungsmanagement und Risiken. Diskutiert werden Kennzahlen und sinnvolle Pilotprojekte. Ziel ist, Automatisierung nachhaltig und realistisch einzuführen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 36,
+        "title": "Prompt Engineering & Kontextdesign",
+        "slug": "prompt-engineering",
+        "description_one_sentence": "Wirksame Anweisungen und Kontextgestaltung für KI-Systeme.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Prompt-Grundlagen & Techniken",
+          "slug": "prompt-grundlagen",
+          "full_path": "prompt-engineering/prompt-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum erklärt Aufbau, Rollen, Beispiele und Formatvorgaben für Anweisungen. Einsteiger lernen, wie Ergebnisse präziser werden. Mitglieder teilen Techniken mit nachvollziehbaren Vorher-Nachher-Vergleichen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Prompt-Bibliothek nach Fachbereichen",
+          "slug": "prompt-bibliothek",
+          "full_path": "prompt-engineering/prompt-bibliothek",
+          "description_3_to_5_sentences": "Hier sammeln Mitglieder erprobte Anweisungen für Marketing, IT, Personal, Recht und weitere Bereiche. Jeder Beitrag nennt Zweck, Eingaben und Hinweise zur Prüfung. Bitte keine vertraulichen Daten in Beispielen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Systemanweisungen, Evaluation & Qualitätssicherung",
+          "slug": "prompt-evaluation",
+          "full_path": "prompt-engineering/prompt-evaluation",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Systemanweisungen, Testfällen und Bewertung von Antworten. Besprochen werden Messverfahren und Regressionstests. Ziel sind reproduzierbare und verlässliche Ergebnisse.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 37,
+        "title": "Integrationsplattformen & iPaaS",
+        "slug": "integrationsplattformen",
+        "description_one_sentence": "Anbindung von Anwendungen über Integrationsplattformen und Automatisierungsdienste.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Azure Logic Apps, EventBridge & Cloud-Integration",
+          "slug": "cloud-integration-dienste",
+          "full_path": "integrationsplattformen/cloud-integration-dienste",
+          "description_3_to_5_sentences": "Dieses Forum vergleicht Integrationsdienste der großen Anbieter. Besprochen werden Konnektoren, Ereignisse und Betrieb. Mitglieder teilen Architekturmuster für stabile Verbindungen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Zapier, Make & n8n im Vergleich",
+          "slug": "zapier-make-n8n",
+          "full_path": "integrationsplattformen/zapier-make-n8n",
+          "description_3_to_5_sentences": "Hier werden Automatisierungsplattformen nach Funktionsumfang, Kosten und Datenschutz verglichen. Diskutiert werden Selbstbetrieb und Cloud-Nutzung. Praxisberichte helfen bei der Werkzeugwahl.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Datenabgleich, Fehlerbehandlung & Überwachung",
+          "slug": "integration-fehlerbehandlung",
+          "full_path": "integrationsplattformen/integration-fehlerbehandlung",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Wiederholungen, Fehlerwarteschlangen und Überwachung von Schnittstellen. Besprochen werden Protokollierung und Alarmierung. Ziel sind robuste Integrationen im Dauerbetrieb.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 38,
+        "title": "Cloud-Sicherheit & Zero Trust",
+        "slug": "cloud-sicherheit",
+        "description_one_sentence": "Schutz von Cloud-Umgebungen nach dem Prinzip Security by Design.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Cloud-Sicherheitsgrundlagen & Shared Responsibility",
+          "slug": "cloud-sicherheit-grundlagen",
+          "full_path": "cloud-sicherheit/cloud-sicherheit-grundlagen",
+          "description_3_to_5_sentences": "Dieses Forum erklärt das Modell der geteilten Verantwortung und grundlegende Schutzmaßnahmen. Besprochen werden Konfiguration, Verschlüsselung und Protokollierung. Es richtet sich an Einsteiger und Fortgeschrittene.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Zero Trust & Netzwerksegmentierung",
+          "slug": "zero-trust-segmentierung",
+          "full_path": "cloud-sicherheit/zero-trust-segmentierung",
+          "description_3_to_5_sentences": "Hier geht es um Zugriff nach dem Prinzip der minimalen Rechte, Mikrosegmentierung und kontinuierliche Prüfung. Diskutiert werden Umsetzungsschritte. Erfahrungsberichte zeigen, wie Zero Trust schrittweise gelingt.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Schwachstellen, Hardening & Incident Response",
+          "slug": "hardening-incident-response",
+          "full_path": "cloud-sicherheit/hardening-incident-response",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Härtung, Schwachstellenmanagement und Reaktion auf Sicherheitsvorfälle. Besprochen werden Abläufe, Übungen und Nachbereitung. Bitte veröffentlicht keine ausnutzbaren Details zu fremden Systemen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 39,
+        "title": "Identität & Zugriff (IAM)",
+        "slug": "identitaet-zugriff",
+        "description_one_sentence": "Verwaltung von Identitäten, Rollen und Zugriffsrechten.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Microsoft Entra ID & Conditional Access",
+          "slug": "entra-id-conditional-access",
+          "full_path": "identitaet-zugriff/entra-id-conditional-access",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Benutzer, Gruppen, Anwendungen und Zugriffsrichtlinien. Besprochen werden Mehrfaktor-Anmeldung und Notfallkonten. Mitglieder teilen Richtlinienmuster mit Hinweisen zur sicheren Einführung.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "AWS IAM & Google Cloud IAM",
+          "slug": "aws-gcp-iam",
+          "full_path": "identitaet-zugriff/aws-gcp-iam",
+          "description_3_to_5_sentences": "Hier werden Rollen, Richtlinien und Dienstkonten der beiden Anbieter verglichen. Diskutiert werden minimale Rechte und Auswertung von Berechtigungen. Das Forum hilft, Rechtevergabe nachvollziehbar zu gestalten.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Single Sign-On, Passkeys & Föderation",
+          "slug": "sso-passkeys-foederation",
+          "full_path": "identitaet-zugriff/sso-passkeys-foederation",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Anmeldeverfahren wie SAML, OIDC und passwortlosen Methoden. Besprochen werden Einführung und Fallback-Szenarien. Ziel ist eine sichere und komfortable Anmeldung.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 40,
+        "title": "Microsoft Defender, Sentinel & Purview",
+        "slug": "defender-sentinel-purview",
+        "description_one_sentence": "Sicherheits- und Datenschutzwerkzeuge im Microsoft-Umfeld.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Defender XDR & Endpunktschutz",
+          "slug": "defender-xdr",
+          "full_path": "defender-sentinel-purview/defender-xdr",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Erkennung, Untersuchung und Reaktion auf Bedrohungen. Besprochen werden Richtlinien, Warnungen und Jagdabfragen. Mitglieder teilen Erfahrungen zur Auswertung von Vorfällen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Microsoft Sentinel & Log-Analyse",
+          "slug": "sentinel-log-analyse",
+          "full_path": "defender-sentinel-purview/sentinel-log-analyse",
+          "description_3_to_5_sentences": "Hier geht es um SIEM, Datenkonnektoren, Analyseregeln und Automatisierung. Diskutiert werden KQL-Abfragen und Kosten der Datenaufnahme. Beispiele mit Erklärung sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Microsoft Purview: Datenklassifizierung & DLP",
+          "slug": "purview-klassifizierung-dlp",
+          "full_path": "defender-sentinel-purview/purview-klassifizierung-dlp",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Vertraulichkeitsbezeichnungen, Aufbewahrung und Datenverlustprävention. Besprochen werden Richtlinien, Tests und Migration von Altlösungen. Ziel ist der kontrollierte Schutz sensibler Informationen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 41,
+        "title": "Compliance, DSGVO & EU-KI-Verordnung",
+        "slug": "compliance-dsgvo-ki",
+        "description_one_sentence": "Rechtliche und organisatorische Anforderungen an Cloud- und KI-Einsatz in Europa.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "DSGVO & Datenschutz in der Cloud",
+          "slug": "dsgvo-cloud",
+          "full_path": "compliance-dsgvo-ki/dsgvo-cloud",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Auftragsverarbeitung, Datenübermittlung und Betroffenenrechte im Cloud-Kontext. Es dient dem Erfahrungsaustausch und ersetzt keine Rechtsberatung. Bitte verweist auf offizielle Quellen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "EU-KI-Verordnung & KI-Governance",
+          "slug": "eu-ki-verordnung",
+          "full_path": "compliance-dsgvo-ki/eu-ki-verordnung",
+          "description_3_to_5_sentences": "Hier werden Pflichten, Risikoklassen und Transparenzanforderungen besprochen. Diskutiert werden praktische Schritte zur Umsetzung in Organisationen. Beiträge sind Orientierung und keine Rechtsberatung.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Audit, Zertifizierung & Nachweise",
+          "slug": "audit-zertifizierung",
+          "full_path": "compliance-dsgvo-ki/audit-zertifizierung",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Normen, Prüfungen und Nachweisführung, etwa zu Informationssicherheit. Besprochen werden Vorbereitung und Dokumentation. Erfahrungsberichte helfen, Aufwand realistisch einzuschätzen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 42,
+        "title": "Datenplattformen & Datenbanken",
+        "slug": "datenplattformen",
+        "description_one_sentence": "Speicherung, Verarbeitung und Analyse von Daten in der Cloud.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Relationale & NoSQL-Datenbanken in der Cloud",
+          "slug": "cloud-datenbanken",
+          "full_path": "datenplattformen/cloud-datenbanken",
+          "description_3_to_5_sentences": "Dieses Forum behandelt verwaltete Datenbanken wie Amazon RDS, Azure SQL und Cloud SQL sowie NoSQL-Dienste. Besprochen werden Auswahl, Sicherung und Leistung. Mitglieder teilen Erfahrungen aus Betrieb und Migration.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Data Warehouse, Lakehouse & Microsoft Fabric",
+          "slug": "data-warehouse-lakehouse",
+          "full_path": "datenplattformen/data-warehouse-lakehouse",
+          "description_3_to_5_sentences": "Hier geht es um analytische Plattformen, Datenmodelle und Verarbeitung großer Datenmengen. Diskutiert werden Architekturen und Kosten. Vergleiche zwischen Anbietern sind willkommen, sofern sie sachlich begründet sind.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Datenqualität, Katalog & Governance",
+          "slug": "datenqualitaet-governance",
+          "full_path": "datenplattformen/datenqualitaet-governance",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Herkunftsnachweisen, Katalogen und Qualitätsregeln. Besprochen werden Zuständigkeiten und Werkzeuge. Ziel sind verlässliche Daten als Grundlage für Entscheidungen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 43,
+        "title": "Cloud-Kosten & FinOps",
+        "slug": "finops",
+        "description_one_sentence": "Transparenz, Steuerung und Optimierung von Cloud-Ausgaben.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Kostenanalyse & Budgets",
+          "slug": "kostenanalyse-budgets",
+          "full_path": "finops/kostenanalyse-budgets",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Kostenzuordnung, Budgets und Warnungen. Besprochen werden Tagging und Berichte. Mitglieder teilen Vorgehen, um Überraschungen auf der Rechnung zu vermeiden.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Rightsizing, Reservierungen & Sparpläne",
+          "slug": "rightsizing-reservierungen",
+          "full_path": "finops/rightsizing-reservierungen",
+          "description_3_to_5_sentences": "Hier geht es um passende Dimensionierung und Preismodelle der Anbieter. Diskutiert werden Risiken langfristiger Bindungen. Beispiele mit Rechenweg sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "FinOps-Kultur & Zusammenarbeit",
+          "slug": "finops-kultur",
+          "full_path": "finops/finops-kultur",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Rollen, Prozessen und Zusammenarbeit zwischen Technik und Finanzen. Besprochen werden Kennzahlen und Verantwortlichkeiten. Ziel ist eine dauerhafte Kostenkultur.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 44,
+        "title": "Monitoring, Observability & Betrieb",
+        "slug": "observability-betrieb",
+        "description_one_sentence": "Überwachung, Fehleranalyse und stabiler Betrieb von Cloud-Systemen.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Metriken, Logs & Traces",
+          "slug": "metriken-logs-traces",
+          "full_path": "observability-betrieb/metriken-logs-traces",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Telemetrie und deren Auswertung. Besprochen werden Werkzeuge der Anbieter sowie offene Standards. Mitglieder teilen Dashboards und Abfragen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Alarmierung, SLOs & Bereitschaftsdienst",
+          "slug": "alarmierung-slos",
+          "full_path": "observability-betrieb/alarmierung-slos",
+          "description_3_to_5_sentences": "Hier geht es um sinnvolle Alarme, Service-Level-Ziele und Bereitschaftsorganisation. Diskutiert werden Alarmmüdigkeit und Eskalation. Praxisbeispiele helfen, Störungen schneller zu beheben.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Backup, Notfallwiederherstellung & Resilienz",
+          "slug": "backup-disaster-recovery",
+          "full_path": "observability-betrieb/backup-disaster-recovery",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Sicherungskonzepten, Wiederherstellungszielen und Notfallübungen. Besprochen werden Tests und Dokumentation. Ziel ist, im Ernstfall handlungsfähig zu bleiben.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 45,
+        "title": "Migration & Hybrid Cloud",
+        "slug": "migration-hybrid",
+        "description_one_sentence": "Umzug in die Cloud und Betrieb hybrider Umgebungen.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Migrationsplanung & Bewertung",
+          "slug": "migrationsplanung",
+          "full_path": "migration-hybrid/migrationsplanung",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Bestandsaufnahme, Strategien und Priorisierung. Besprochen werden Risiken und Zeitplanung. Mitglieder teilen Lehren aus abgeschlossenen Projekten.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Hybrid-Konnektivität & Identitäten",
+          "slug": "hybrid-konnektivitaet",
+          "full_path": "migration-hybrid/hybrid-konnektivitaet",
+          "description_3_to_5_sentences": "Hier geht es um VPN, dedizierte Leitungen und Verzeichnissynchronisierung. Diskutiert werden Ausfallsicherheit und Sicherheit. Praxisberichte helfen bei der Planung.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Mandantenwechsel & Konsolidierung",
+          "slug": "mandantenwechsel",
+          "full_path": "migration-hybrid/mandantenwechsel",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Zusammenführung und Umzug von Mandanten, Domänen und Postfächern. Besprochen werden Reihenfolge, Tests und Rückfallpläne. Ziel ist ein kontrollierter Übergang ohne Datenverlust.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 46,
+        "title": "Projektmanagement & Agile Methoden",
+        "slug": "projektmanagement-agile",
+        "description_one_sentence": "Planung und Steuerung von Projekten mit modernen Werkzeugen.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Scrum, Kanban & Teamorganisation",
+          "slug": "scrum-kanban",
+          "full_path": "projektmanagement-agile/scrum-kanban",
+          "description_3_to_5_sentences": "Dieses Forum behandelt agile Methoden und deren Umsetzung in Jira und anderen Werkzeugen. Besprochen werden Rituale und Kennzahlen. Mitglieder teilen, was in der Praxis funktioniert.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Microsoft Planner, To Do & Projektwerkzeuge",
+          "slug": "planner-todo-projekte",
+          "full_path": "projektmanagement-agile/planner-todo-projekte",
+          "description_3_to_5_sentences": "Hier geht es um Aufgabenverwaltung im Microsoft-Umfeld und ergänzende Werkzeuge. Diskutiert werden Vorlagen und Zusammenarbeit im Team. Vergleiche mit anderen Anbietern sind willkommen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Roadmaps, Reporting & Stakeholder-Kommunikation",
+          "slug": "roadmaps-reporting",
+          "full_path": "projektmanagement-agile/roadmaps-reporting",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Planung, Berichten und Abstimmung mit Beteiligten. Besprochen werden verständliche Darstellungen. Ziel ist Transparenz ohne unnötigen Aufwand.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 47,
+        "title": "Wissensmanagement & Dokumentation",
+        "slug": "wissensmanagement",
+        "description_one_sentence": "Strukturierung, Pflege und Nutzung von Unternehmenswissen.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Informationsarchitektur & Taxonomie",
+          "slug": "informationsarchitektur",
+          "full_path": "wissensmanagement/informationsarchitektur",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Strukturen, Begriffe und Metadaten für Wissensbestände. Besprochen werden Ordnungskonzepte über mehrere Werkzeuge hinweg. Mitglieder teilen erprobte Modelle.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Technische Dokumentation & Runbooks",
+          "slug": "technische-dokumentation",
+          "full_path": "wissensmanagement/technische-dokumentation",
+          "description_3_to_5_sentences": "Hier geht es um verständliche Anleitungen, Architekturdokumente und Betriebshandbücher. Diskutiert werden Vorlagen und Pflegeprozesse. Ziel ist Dokumentation, die im Alltag genutzt wird.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Wikis, Lernpfade & Onboarding",
+          "slug": "wikis-onboarding",
+          "full_path": "wissensmanagement/wikis-onboarding",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Wikis, Schulungsmaterial und Einarbeitung neuer Teammitglieder. Besprochen werden Aufbau und Aktualität. Praxisbeispiele zeigen, wie Wissen nachhaltig weitergegeben wird.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 48,
+        "title": "Google Apps Script, AppSheet & Workspace-Automatisierung",
+        "slug": "workspace-automatisierung",
+        "description_one_sentence": "Automatisierung und Low-Code im Google-Umfeld.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Google Apps Script",
+          "slug": "google-apps-script",
+          "full_path": "workspace-automatisierung/google-apps-script",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Skripte für Tabellen, Dokumente, Formulare und E-Mails. Besprochen werden Auslöser, Berechtigungen und Fehlersuche. Codebeispiele sind willkommen, sofern sie keine Zugangsdaten enthalten.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "AppSheet & Low-Code-Anwendungen",
+          "slug": "appsheet-low-code",
+          "full_path": "workspace-automatisierung/appsheet-low-code",
+          "description_3_to_5_sentences": "Hier geht es um den Bau von Anwendungen ohne klassische Programmierung. Diskutiert werden Datenquellen, Regeln und Freigabe. Mitglieder teilen Anwendungsfälle aus Fachbereichen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Looker Studio & Google-Datenberichte",
+          "slug": "looker-studio-berichte",
+          "full_path": "workspace-automatisierung/looker-studio-berichte",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Berichten, Datenquellen und Visualisierungen im Google-Umfeld. Besprochen werden Gestaltung und Aktualisierung. Ziel sind verständliche Dashboards für Teams.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 49,
+        "title": "Cloud-Zertifizierungen & Karriere",
+        "slug": "zertifizierungen-karriere",
+        "description_one_sentence": "Lernwege, Prüfungen und berufliche Entwicklung in der Cloud-Welt.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Zertifizierungen: AWS, Azure & Google Cloud",
+          "slug": "zertifizierungen-cloud",
+          "full_path": "zertifizierungen-karriere/zertifizierungen-cloud",
+          "description_3_to_5_sentences": "Dieses Forum behandelt Lernpläne, Prüfungsvorbereitung und Erfahrungen mit Zertifizierungen. Besprochen werden Reihenfolge und Lernmaterial. Bitte keine Prüfungsfragen oder geschützten Inhalte teilen.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Microsoft 365, Power Platform & Security-Zertifizierungen",
+          "slug": "zertifizierungen-microsoft",
+          "full_path": "zertifizierungen-karriere/zertifizierungen-microsoft",
+          "description_3_to_5_sentences": "Hier geht es um Wege zu Microsoft-Qualifikationen für Administratoren, Entwickler und Analysten. Diskutiert werden Vorbereitung und Nutzen. Erfahrungsberichte helfen bei der Auswahl.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Karrierewege, Bewerbung & Weiterbildung",
+          "slug": "karrierewege-weiterbildung",
+          "full_path": "zertifizierungen-karriere/karrierewege-weiterbildung",
+          "description_3_to_5_sentences": "Dieses Forum widmet sich Berufsbildern, Gehaltsgesprächen und Weiterbildung in Cloud, Sicherheit und KI. Besprochen werden Lebenslauf und Portfolio. Mitglieder unterstützen sich gegenseitig mit Erfahrungen.",
+          "status": "Entwurf"
+        }
+      ]
+    },
+    {
+      "category": {
+        "position": 50,
+        "title": "Community-Lounge & Ökosystem-News",
+        "slug": "community-lounge",
+        "description_one_sentence": "Vorstellung, Neuigkeiten und Austausch rund um Cloud-, KI- und Produktivitätsthemen.",
+        "status": "Entwurf"
+      },
+      "forums": [
+        {
+          "position": 1,
+          "title": "Willkommen & Vorstellungsrunde",
+          "slug": "willkommen-vorstellung",
+          "full_path": "community-lounge/willkommen-vorstellung",
+          "description_3_to_5_sentences": "Dieses Forum ist der Ort, um sich vorzustellen und die Community kennenzulernen. Neue Mitglieder erzählen, woran sie arbeiten und was sie interessiert. Die Regeln der Community werden hier freundlich erklärt.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 2,
+          "title": "Ökosystem-News, Ankündigungen & Roadmaps",
+          "slug": "oekosystem-news",
+          "full_path": "community-lounge/oekosystem-news",
+          "description_3_to_5_sentences": "Hier werden Neuerungen von Cloud-Anbietern und Plattformen gesammelt und eingeordnet. Bitte verlinkt stets die offizielle Quelle und trennt Fakten von Vermutungen. Diskussionen bleiben sachlich und belegt.",
+          "status": "Entwurf"
+        },
+        {
+          "position": 3,
+          "title": "Projekte zeigen, Feedback & Zusammenarbeit",
+          "slug": "projekte-feedback",
+          "full_path": "community-lounge/projekte-feedback",
+          "description_3_to_5_sentences": "Dieses Forum bietet Raum für eigene Projekte, Werkzeuge und Ideen. Mitglieder geben konstruktives Feedback und suchen Mitstreiter. Bitte beschreibt Ziel, Stand und gewünschte Unterstützung.",
+          "status": "Entwurf"
+        }
+      ]
+    }
+  ]
+}

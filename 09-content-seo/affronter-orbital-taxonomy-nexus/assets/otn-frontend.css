@@ -1,0 +1,270 @@
+/* Affronter Orbital Taxonomy Nexus v2.0.0 — Frontend Mars Sol & Category Pillar Styles */
+html { scroll-behavior: smooth; }
+
+.otn-cat-shell {
+	max-width: 1280px;
+	margin: 22px auto 30px;
+	padding: 0 16px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	color: #0B1530;
+	box-sizing: border-box;
+}
+.otn-cat-shell *, .otn-cat-shell *::before, .otn-cat-shell *::after { box-sizing: border-box; }
+
+/* Full-Width Canva Business+ Hero Banner */
+.otn-cat-hero {
+	border-radius: 18px;
+	background-size: cover;
+	background-position: center;
+	color: #F8FAFC;
+	padding: 36px 32px;
+	display: flex;
+	align-items: flex-end;
+	box-shadow: 0 16px 36px rgba(11, 21, 48, 0.22);
+	margin-bottom: 20px;
+	position: relative;
+	overflow: hidden;
+}
+.otn-cat-hero-inner { max-width: 860px; position: relative; z-index: 2; }
+.otn-hero-kicker {
+	display: inline-block;
+	padding: 5px 13px;
+	border-radius: 999px;
+	background: rgba(11, 21, 48, 0.78);
+	border: 1px solid rgba(248, 250, 252, 0.26);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	color: #F8FAFC;
+	margin-bottom: 12px;
+}
+.otn-hero-title {
+	margin: 0 0 10px;
+	font-size: clamp(26px, 3.6vw, 42px);
+	line-height: 1.15;
+	font-weight: 800;
+	color: #FFFFFF;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+.otn-hero-lead {
+	margin: 0 0 18px;
+	font-size: 16px;
+	line-height: 1.55;
+	color: #F1F5F9;
+	max-width: 760px;
+}
+.otn-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.otn-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 18px;
+	border-radius: 999px;
+	font-weight: 700;
+	font-size: 13.5px;
+	text-decoration: none;
+	transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.otn-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(11, 21, 48, 0.22); }
+.otn-pill-mars { background: #C1272D; color: #FFFFFF; }
+.otn-pill-glass { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(6px); }
+.otn-pill-small { padding: 5px 12px; font-size: 12px; background: #0B1530; color: #FFFFFF; }
+
+/* First Mars Sol Dashboard A (5 Magiccards + 10 World Clocks) */
+.otn-mars-sol {
+	background: #FFF7ED;
+	border: 1px solid #FDBA74;
+	border-radius: 16px;
+	padding: 18px 20px;
+	margin-bottom: 24px;
+	box-shadow: 0 6px 18px rgba(124, 45, 18, 0.08);
+}
+.otn-mars-sol-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 14px;
+}
+.otn-mars-badge {
+	background: #C1272D;
+	color: #FFFFFF;
+	font-weight: 800;
+	font-size: 12.5px;
+	padding: 4px 12px;
+	border-radius: 999px;
+}
+.otn-mars-context {
+	background: #0B1530;
+	color: #F8FAFC;
+	font-weight: 700;
+	font-size: 12px;
+	padding: 4px 11px;
+	border-radius: 999px;
+}
+.otn-mars-brand { margin-left: auto; font-size: 12px; font-weight: 700; color: #9A3412; }
+
+.otn-mars-grid-5 {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 12px;
+	margin-bottom: 12px;
+}
+.otn-mars-card {
+	background: #FFFFFF;
+	border: 1px solid #FED7AA;
+	border-top: 3px solid #D97706;
+	border-radius: 12px;
+	padding: 12px 14px;
+	transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.otn-mars-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(124, 45, 18, 0.12); }
+.otn-mars-card-accent { border-top-color: #C1272D; background: linear-gradient(180deg, #FFFFFF 0%, #FEF2F2 100%); }
+.otn-mc-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #9A3412; letter-spacing: 0.04em; }
+.otn-mc-val { font-size: 17px; font-weight: 800; color: #0B1530; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.otn-mc-sub { font-size: 11.5px; color: #475569; line-height: 1.35; }
+
+.otn-world-clocks {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 8px;
+}
+.otn-clock-card {
+	background: #FFFFFF;
+	border: 1px solid #FDBA74;
+	border-left: 4px solid #D97706;
+	border-radius: 10px;
+	padding: 8px 11px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 6px;
+}
+.otn-clock-city { font-size: 12px; font-weight: 700; color: #0B1530; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.otn-clock-time { font-size: 13px; font-weight: 800; color: #9A3412; font-variant-numeric: tabular-nums; }
+
+/* Auto-TOC & 20,000+ Char Pillar Guide */
+.otn-pillar-shell { margin-top: 32px; }
+.otn-toc {
+	background: #F8FAFC;
+	border: 1px solid #CBD5E1;
+	border-left: 5px solid #0B1530;
+	border-radius: 14px;
+	padding: 18px 22px;
+	margin-bottom: 24px;
+}
+.otn-toc-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.otn-toc-meta { font-size: 12px; font-weight: 700; color: #64748B; background: #E2E8F0; padding: 3px 10px; border-radius: 999px; }
+.otn-toc-list { margin: 0; padding-left: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 18px; }
+.otn-toc-list a { color: #0B1530; text-decoration: none; font-weight: 600; font-size: 14px; }
+.otn-toc-list a:hover { color: #C1272D; text-decoration: underline; }
+.otn-toc-lvl-3 { margin-left: 14px; font-size: 13px; }
+
+.otn-long-article {
+	background: #FFFFFF;
+	border: 1px solid #E2E8F0;
+	border-radius: 16px;
+	padding: 28px 32px;
+	line-height: 1.72;
+	font-size: 16px;
+	color: #1E293B;
+	box-shadow: 0 6px 20px rgba(11, 21, 48, 0.05);
+	margin-bottom: 26px;
+}
+.otn-sec-heading {
+	scroll-margin-top: 120px;
+	color: #0B1530;
+	margin-top: 26px;
+	padding-bottom: 6px;
+	border-bottom: 2px solid #F1F5F9;
+}
+.otn-back-top {
+	font-size: 12px;
+	text-decoration: none;
+	color: #C1272D;
+	margin-left: 8px;
+	font-weight: 700;
+}
+
+/* Mars-Ocker Excel-Style Resource Table */
+.otn-section-title { font-size: 21px; color: #0B1530; margin: 0 0 12px; font-weight: 800; }
+.otn-excel-section { margin-bottom: 26px; }
+.otn-excel-scroll { overflow-x: auto; border-radius: 12px; border: 1px solid #FDBA74; box-shadow: 0 4px 14px rgba(124, 45, 18, 0.08); }
+.otn-excel-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.otn-excel-table thead th { background: #7C2D12; color: #FFEDD5; text-align: left; padding: 10px 12px; border: 1px solid #9A3412; font-weight: 700; }
+.otn-excel-table tbody td { padding: 10px 12px; border: 1px solid #FDBA74; color: #0B1530; }
+.otn-excel-table .otn-rownum { background: #FED7AA; color: #7C2D12; font-weight: 800; text-align: center; width: 40px; border: 1px solid #FDBA74; }
+.otn-row-tint-0 td { background: #FFF7ED; }
+.otn-row-tint-1 td { background: #FFEDD5; }
+.otn-row-tint-2 td { background: #FEF3C7; }
+.otn-row-tint-3 td { background: #FEE2E2; }
+.otn-row-tint-4 td { background: #FEF9C3; }
+.otn-chip-mini { display: inline-block; background: #0B1530; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+
+/* Accessible FAQ Accordion */
+.otn-faq-section { margin-bottom: 26px; }
+.otn-faq-list { display: flex; flex-direction: column; gap: 10px; }
+.otn-faq-item {
+	background: #FFFFFF;
+	border: 1px solid #CBD5E1;
+	border-left: 4px solid #C1272D;
+	border-radius: 12px;
+	padding: 14px 18px;
+}
+.otn-faq-item summary { font-weight: 700; font-size: 15.5px; color: #0B1530; cursor: pointer; }
+.otn-faq-item p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: #334155; }
+
+/* Related Category Pills */
+.otn-related-section {
+	background: #0B1530;
+	color: #F8FAFC;
+	border-radius: 16px;
+	padding: 20px 22px;
+}
+.otn-related-title { margin: 0 0 12px; font-size: 16px; color: #FFFFFF; }
+.otn-related-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.otn-rel-pill {
+	display: inline-block;
+	padding: 6px 13px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12);
+	color: #F8FAFC;
+	text-decoration: none;
+	font-size: 12.5px;
+	font-weight: 600;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	transition: background 0.15s ease, transform 0.15s ease;
+}
+.otn-rel-pill:hover { background: #C1272D; transform: translateY(-2px); color: #FFFFFF; }
+
+/* Shortcode Directory Grid */
+.otn-dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+.otn-dir-card {
+	background: #FFFFFF;
+	border: 1px solid #E2E8F0;
+	border-top: 4px solid #C1272D;
+	border-radius: 14px;
+	overflow: hidden;
+	text-decoration: none;
+	color: #0B1530;
+	display: flex;
+	flex-direction: column;
+	box-shadow: 0 4px 14px rgba(11, 21, 48, 0.06);
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.otn-dir-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(11, 21, 48, 0.12); }
+.otn-dir-thumb { height: 120px; background-size: cover; background-position: center; }
+.otn-dir-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.otn-dir-chip { display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #0B1530; color: #F8FAFC; }
+.otn-dir-body h3 { margin: 2px 0 0; font-size: 16.5px; color: #0B1530; }
+.otn-dir-body p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #334155; }
+
+@media (max-width: 960px) {
+	.otn-mars-grid-5, .otn-world-clocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.otn-long-article { padding: 20px; }
+}
+@media (max-width: 560px) {
+	.otn-mars-grid-5, .otn-world-clocks { grid-template-columns: 1fr; }
+	.otn-cat-hero { padding: 24px 20px; }
+}
